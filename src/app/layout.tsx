@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import { Toaster } from "sonner";
 import { LanguageProvider } from "@/lib/i18n/context";
+import { LocalChangeSelector } from "@/components/dev/LocalChangeSelector";
 import { getPublicSettings } from "@/lib/queries";
 import "./globals.css";
 
@@ -64,6 +65,7 @@ export default function RootLayout({
         <LanguageProvider>
           {children}
           <Toaster position="top-right" richColors />
+          <LocalChangeSelector />
         </LanguageProvider>
       </body>
     </html>
