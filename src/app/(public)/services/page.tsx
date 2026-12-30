@@ -76,16 +76,16 @@ export default async function ServicesPage() {
 
   return (
     <main className="bg-white">
-      <section className="bg-[#111111] text-white py-16 relative overflow-hidden">
-        <div className="absolute inset-0 arch-grid pointer-events-none" />
+      <section className="surface-deep text-white py-16 relative overflow-hidden">
+        <div className="absolute inset-0 glass-sheen pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A7A9AC] mb-3">
+          <p className="eyebrow mb-3">
             Services
           </p>
           <h1 className="text-4xl font-semibold tracking-tight">
             Fabrication & Installation Services
           </h1>
-          <p className="mt-3 text-base text-[#E5E7EB]/85 max-w-2xl">
+          <p className="mt-3 text-base text-mist/85 max-w-2xl">
             Complete aluminium, glass, UPVC, and interior/exterior fabrication tailored to your
             project dimensions.
           </p>
@@ -97,12 +97,12 @@ export default async function ServicesPage() {
           {list.map((service, idx) => (
             <div
               key={service.name}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-16 border-b border-[#E5E7EB] last:border-b-0 last:pb-0"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-16 border-b border-line-soft last:border-b-0 last:pb-0"
             >
               <div
                 className={`lg:col-span-6 ${idx % 2 === 1 ? "lg:order-2" : ""}`}
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-[#DADDE1] bg-[#F7F7F7]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-tint">
                   <Image
                     src={service.image || "/images/service-windows.jpg"}
                     alt={service.name}
@@ -115,20 +115,20 @@ export default async function ServicesPage() {
               <div
                 className={`lg:col-span-6 space-y-4 ${idx % 2 === 1 ? "lg:order-1" : ""}`}
               >
-                <span className="text-xs font-semibold text-[#A7A9AC] tabular-nums">
+                <span className="text-xs font-semibold text-subtle tabular-nums">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-semibold text-[#111111]">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-ink">
                   {service.name}
                 </h2>
-                <p className="text-base text-[#52555A] leading-relaxed">
+                <p className="text-base text-body leading-relaxed">
                   {service.description || service.shortDescription}
                 </p>
                 {service.features?.length > 0 && (
                   <ul className="space-y-2 pt-2">
                     {service.features.map((feat) => (
-                      <li key={feat} className="flex items-center gap-2.5 text-sm text-[#242424]">
-                        <Check className="h-4 w-4 text-[#111111] shrink-0" />
+                      <li key={feat} className="flex items-center gap-2.5 text-sm text-ink">
+                        <Check className="h-4 w-4 text-ink shrink-0" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -137,7 +137,7 @@ export default async function ServicesPage() {
                 <div className="pt-4">
                   <Link
                     href={`/quote?category=${encodeURIComponent(service.name)}`}
-                    className="inline-flex h-11 items-center gap-2 rounded-sm bg-[#111111] px-6 text-sm font-medium text-white hover:bg-[#242424]"
+                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-white hover:bg-primary-hover"
                   >
                     Request a Quotation
                     <ArrowRight className="h-4 w-4" />

@@ -49,11 +49,11 @@ export default function AdminProfilePage() {
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-xl">
       <div>
-        <h1 className="text-2xl font-semibold text-[#111111]">Admin Profile</h1>
-        <p className="text-sm text-[#52555A]">Update your account details or change password.</p>
+        <h1 className="text-2xl font-semibold text-ink">Admin Profile</h1>
+        <p className="text-sm text-body">Update your account details or change password.</p>
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white p-6 space-y-5">
+      <div className="rounded-2xl border border-line bg-white p-6 space-y-5">
         <div className="space-y-1.5">
           <Label>Name</Label>
           <Input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -62,8 +62,8 @@ export default function AdminProfilePage() {
           <Label>Email</Label>
           <Input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         </div>
-        <div className="border-t border-[#E5E7EB] pt-4 space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#52555A]">
+        <div className="border-t border-line-soft pt-4 space-y-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-body">
             Change Password (optional)
           </p>
           <div className="space-y-1.5">

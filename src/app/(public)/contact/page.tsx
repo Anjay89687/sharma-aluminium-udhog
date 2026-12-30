@@ -23,15 +23,15 @@ export default async function ContactPage() {
   const embedUrl = safeUrl(settings.googleMapsEmbedUrl);
 
   return (
-    <main className="bg-[#F7F7F7]">
-      <section className="bg-[#111111] text-white py-16 relative overflow-hidden">
-        <div className="absolute inset-0 arch-grid pointer-events-none" />
+    <main className="bg-tint">
+      <section className="surface-deep text-white py-16 relative overflow-hidden">
+        <div className="absolute inset-0 glass-sheen pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A7A9AC] mb-3">
+          <p className="eyebrow mb-3">
             Contact
           </p>
           <h1 className="text-4xl font-semibold tracking-tight">Contact Us</h1>
-          <p className="mt-3 text-base text-[#E5E7EB]/85 max-w-2xl">
+          <p className="mt-3 text-base text-mist/85 max-w-2xl">
             Reach out for product inquiries, project discussions, or scheduling a site
             measurement.
           </p>
@@ -41,17 +41,17 @@ export default async function ContactPage() {
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-sm border border-[#DADDE1] bg-white p-7 space-y-6">
-              <h2 className="text-xl font-semibold text-[#111111]">Business Details</h2>
+            <div className="rounded-2xl border border-line bg-white p-7 space-y-6">
+              <h2 className="text-xl font-semibold text-ink">Business Details</h2>
 
               <div className="space-y-5 text-sm">
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-[#111111] shrink-0 mt-0.5" />
+                  <MapPin className="h-5 w-5 text-ink shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A7A9AC]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-subtle">
                       Address
                     </p>
-                    <p className="mt-0.5 text-[#242424]">
+                    <p className="mt-0.5 text-ink">
                       {settings.address || settings.city}
                     </p>
                   </div>
@@ -59,12 +59,12 @@ export default async function ContactPage() {
 
                 {settings.phone && (
                   <div className="flex items-start gap-3">
-                    <Phone className="h-5 w-5 text-[#111111] shrink-0 mt-0.5" />
+                    <Phone className="h-5 w-5 text-ink shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A7A9AC]">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-subtle">
                         Phone
                       </p>
-                      <a href={`tel:${settings.phone}`} className="mt-0.5 block text-[#242424] hover:underline">
+                      <a href={`tel:${settings.phone}`} className="mt-0.5 block text-ink hover:underline">
                         {settings.phone}
                       </a>
                     </div>
@@ -73,12 +73,12 @@ export default async function ContactPage() {
 
                 {settings.email && (
                   <div className="flex items-start gap-3">
-                    <Mail className="h-5 w-5 text-[#111111] shrink-0 mt-0.5" />
+                    <Mail className="h-5 w-5 text-ink shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A7A9AC]">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-subtle">
                         Email
                       </p>
-                      <a href={`mailto:${settings.email}`} className="mt-0.5 block text-[#242424] hover:underline">
+                      <a href={`mailto:${settings.email}`} className="mt-0.5 block text-ink hover:underline">
                         {settings.email}
                       </a>
                     </div>
@@ -87,12 +87,12 @@ export default async function ContactPage() {
 
                 {settings.businessHours && (
                   <div className="flex items-start gap-3">
-                    <Clock className="h-5 w-5 text-[#111111] shrink-0 mt-0.5" />
+                    <Clock className="h-5 w-5 text-ink shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A7A9AC]">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-subtle">
                         Business Hours
                       </p>
-                      <p className="mt-0.5 text-[#242424] whitespace-pre-line">
+                      <p className="mt-0.5 text-ink whitespace-pre-line">
                         {settings.businessHours}
                       </p>
                     </div>
@@ -106,7 +106,7 @@ export default async function ContactPage() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-sm bg-[#111111] text-sm font-medium text-white hover:bg-[#242424]"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-white hover:bg-primary-hover"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Message on WhatsApp
@@ -117,7 +117,7 @@ export default async function ContactPage() {
                     href={mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-[#DADDE1] text-sm font-medium text-[#111111] hover:border-[#111111]"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line text-sm font-medium text-ink hover:border-primary"
                   >
                     Open in Google Maps
                     <ExternalLink className="h-4 w-4" />
@@ -127,7 +127,7 @@ export default async function ContactPage() {
             </div>
 
             {embedUrl && (
-              <div className="overflow-hidden rounded-sm border border-[#DADDE1] bg-white h-64">
+              <div className="overflow-hidden rounded-2xl border border-line bg-white h-64">
                 <iframe
                   src={embedUrl}
                   title="Business location map"

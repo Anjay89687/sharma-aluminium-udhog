@@ -55,11 +55,11 @@ export default function AdminSeoPage() {
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="text-2xl font-semibold text-[#111111]">SEO Settings</h1>
-        <p className="text-sm text-[#52555A]">Configure site-wide metadata, local keywords, and social sharing preview.</p>
+        <h1 className="text-2xl font-semibold text-ink">SEO Settings</h1>
+        <p className="text-sm text-body">Configure site-wide metadata, local keywords, and social sharing preview.</p>
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white p-6 space-y-5">
+      <div className="rounded-2xl border border-line bg-white p-6 space-y-5">
         <div className="space-y-1.5">
           <Label>Meta Title</Label>
           <Input value={form.seoTitle} onChange={(e) => setForm({ ...form, seoTitle: e.target.value })} />

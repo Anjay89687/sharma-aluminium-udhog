@@ -80,8 +80,8 @@ export default function AdminGalleryPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#111111]">Gallery</h1>
-          <p className="text-sm text-[#52555A]">Manage public showcase images.</p>
+          <h1 className="text-2xl font-semibold text-ink">Gallery</h1>
+          <p className="text-sm text-body">Manage public showcase images.</p>
         </div>
         <Button onClick={() => setModalOpen(true)}>
           <Plus className="h-4 w-4" />
@@ -90,22 +90,22 @@ export default function AdminGalleryPage() {
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-sm border border-dashed border-[#DADDE1] bg-white px-6 py-12 text-center text-sm text-[#52555A]">
+        <div className="rounded-lg border border-dashed border-line bg-white px-6 py-12 text-center text-sm text-body">
           No gallery images uploaded yet.
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {items.map((item) => (
-            <div key={item._id} className="rounded-sm border border-[#DADDE1] bg-white overflow-hidden">
-              <div className="relative aspect-[4/3] bg-[#F7F7F7]">
+            <div key={item._id} className="rounded-2xl border border-line bg-white overflow-hidden">
+              <div className="relative aspect-[4/3] bg-tint">
                 <Image src={item.imageUrl} alt={item.title} fill className="object-cover" />
               </div>
               <div className="p-4 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-medium text-[#111111]">{item.title}</p>
-                  <p className="text-xs text-[#A7A9AC]">{item.category}</p>
+                  <p className="text-sm font-medium text-ink">{item.title}</p>
+                  <p className="text-xs text-subtle">{item.category}</p>
                 </div>
-                <button onClick={() => setDeleteId(item._id)} className="p-2 text-red-700 hover:bg-red-50 rounded-sm cursor-pointer">
+                <button onClick={() => setDeleteId(item._id)} className="p-2 text-red-700 hover:bg-red-50 rounded-lg cursor-pointer">
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
@@ -115,10 +115,10 @@ export default function AdminGalleryPage() {
       )}
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-lg rounded-sm border border-[#DADDE1] bg-white p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep/60 p-4">
+          <div className="w-full max-w-lg rounded-2xl border border-line bg-white p-6">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-semibold text-[#111111]">Add Gallery Image</h2>
+              <h2 className="text-lg font-semibold text-ink">Add Gallery Image</h2>
               <button onClick={() => setModalOpen(false)} className="cursor-pointer"><X className="h-5 w-5" /></button>
             </div>
             <form onSubmit={handleSave} className="space-y-4">
@@ -141,7 +141,7 @@ export default function AdminGalleryPage() {
                 multiple={false}
                 label="Image"
               />
-              <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E7EB]">
+              <div className="flex justify-end gap-3 pt-4 border-t border-line-soft">
                 <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>Cancel</Button>
                 <Button type="submit">Add to Gallery</Button>
               </div>

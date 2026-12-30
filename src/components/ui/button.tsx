@@ -3,17 +3,17 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A7A9AC] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
-        default: "bg-[#111111] text-white hover:bg-[#242424] border border-[#111111]",
-        silver: "bg-[#E5E7EB] text-[#111111] hover:bg-white border border-[#DADDE1]",
-        outline: "border border-[#DADDE1] bg-white text-[#111111] hover:bg-[#F7F7F7] hover:border-[#111111]",
-        outlineLight: "border border-white/40 bg-transparent text-white hover:bg-white hover:text-[#111111]",
-        ghost: "text-[#111111] hover:bg-[#F7F7F7]",
+        default: "bg-primary text-white hover:bg-primary-hover border border-primary",
+        silver: "bg-tint-strong text-ink hover:bg-white border border-line",
+        outline: "border border-line bg-white text-ink hover:bg-tint hover:border-primary",
+        outlineLight: "border border-white/40 bg-transparent text-white hover:bg-white hover:text-ink",
+        ghost: "text-ink hover:bg-tint",
         ghostLight: "text-white/90 hover:bg-white/10 hover:text-white",
-        destructive: "bg-[#B91C1C] text-white hover:bg-[#991B1B]",
+        destructive: "bg-destructive text-white hover:bg-destructive-hover",
       },
       size: {
         default: "h-10 px-5 py-2",

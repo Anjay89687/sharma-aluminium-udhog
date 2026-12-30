@@ -23,10 +23,10 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
           <button
             type="button"
             onClick={() => setSelected("all")}
-            className={`px-4 py-2 text-xs font-medium uppercase tracking-wider rounded-sm border cursor-pointer ${
+            className={`px-4 py-2 text-xs font-medium rounded-full border cursor-pointer ${
               selected === "all"
-                ? "bg-[#111111] text-white border-[#111111]"
-                : "bg-white text-[#52555A] border-[#DADDE1] hover:border-[#111111]"
+                ? "bg-primary text-white border-primary"
+                : "bg-white text-body border-line hover:border-primary"
             }`}
           >
             {t.gallery.all}
@@ -36,10 +36,10 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
               key={cat}
               type="button"
               onClick={() => setSelected(cat)}
-              className={`px-4 py-2 text-xs font-medium uppercase tracking-wider rounded-sm border cursor-pointer ${
+              className={`px-4 py-2 text-xs font-medium rounded-full border cursor-pointer ${
                 selected === cat
-                  ? "bg-[#111111] text-white border-[#111111]"
-                  : "bg-white text-[#52555A] border-[#DADDE1] hover:border-[#111111]"
+                  ? "bg-primary text-white border-primary"
+                  : "bg-white text-body border-line hover:border-primary"
               }`}
             >
               {cat}
@@ -57,7 +57,7 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
                 key={item._id}
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
-                className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-[#DADDE1] bg-[#111111] text-left cursor-zoom-in"
+                className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-primary text-left cursor-zoom-in"
               >
                 <Image
                   src={item.imageUrl}
@@ -66,13 +66,13 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5 text-white">
-                  <span className="text-[10px] uppercase tracking-widest text-[#E5E7EB]">
+                <div className="absolute inset-0 bg-gradient-to-t from-deep/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5 text-white">
+                  <span className="text-[10px] uppercase tracking-widest text-mist">
                     {item.category}
                   </span>
                   <p className="text-sm font-medium mt-0.5">{title}</p>
                 </div>
-                <span className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-sm bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-deep/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                   <Maximize2 className="h-3.5 w-3.5" />
                 </span>
               </button>
@@ -80,8 +80,8 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
           })}
         </div>
       ) : (
-        <div className="rounded-sm border border-dashed border-[#DADDE1] bg-[#F7F7F7] px-8 py-16 text-center">
-          <p className="text-sm text-[#52555A]">{t.gallery.noImages}</p>
+        <div className="rounded-2xl border border-dashed border-line bg-tint px-8 py-16 text-center">
+          <p className="text-sm text-body">{t.gallery.noImages}</p>
         </div>
       )}
 

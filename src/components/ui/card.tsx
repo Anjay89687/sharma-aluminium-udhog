@@ -5,7 +5,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        "rounded-sm border border-[#DADDE1] bg-white text-[#111111]",
+        "rounded-lg border border-line bg-white text-ink",
         className
       )}
       {...props}
@@ -16,7 +16,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("animate-pulse rounded-sm bg-[#E5E7EB]", className)}
+      className={cn("animate-pulse rounded-lg bg-tint-strong", className)}
       {...props}
     />
   );

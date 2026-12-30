@@ -20,16 +20,16 @@ export default async function AboutPage() {
 
   return (
     <main className="bg-white">
-      <section className="bg-[#111111] text-white py-20 relative overflow-hidden">
-        <div className="absolute inset-0 arch-grid pointer-events-none" />
+      <section className="surface-deep text-white py-20 relative overflow-hidden">
+        <div className="absolute inset-0 glass-sheen pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A7A9AC] mb-3">
+          <p className="eyebrow mb-3">
             About Us
           </p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight max-w-3xl">
             {settings.aboutTitle}
           </h1>
-          <p className="mt-4 text-base text-[#E5E7EB]/85 max-w-2xl">
+          <p className="mt-4 text-base text-mist/85 max-w-2xl">
             {settings.city}
           </p>
         </div>
@@ -38,7 +38,7 @@ export default async function AboutPage() {
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-[#DADDE1] bg-[#F7F7F7]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-tint">
               <Image
                 src={settings.aboutImageUrl || "/images/service-windows.jpg"}
                 alt={settings.businessName}
@@ -49,23 +49,23 @@ export default async function AboutPage() {
             </div>
           </div>
           <div className="lg:col-span-6 space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#111111]">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-ink">
               {settings.businessName}
             </h2>
-            <p className="text-base text-[#52555A] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-body leading-relaxed whitespace-pre-line">
               {settings.aboutBody}
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
                 href="/products"
-                className="inline-flex h-11 items-center gap-2 rounded-sm bg-[#111111] px-6 text-sm font-medium text-white hover:bg-[#242424]"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-white hover:bg-primary-hover"
               >
                 Explore Products
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/quote"
-                className="inline-flex h-11 items-center gap-2 rounded-sm border border-[#DADDE1] px-6 text-sm font-medium text-[#111111] hover:border-[#111111]"
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-6 text-sm font-medium text-ink hover:border-primary"
               >
                 Request a Quote
               </Link>
@@ -74,9 +74,9 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-[#F7F7F7] border-t border-[#E5E7EB]">
+      <section className="py-20 bg-tint border-t border-line-soft">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-[#111111] mb-12">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-ink mb-12">
             Our Focus
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -85,11 +85,11 @@ export default async function AboutPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-sm border border-[#DADDE1] bg-white p-7"
+                  className="rounded-2xl border border-line bg-white p-7"
                 >
-                  <Icon className="h-6 w-6 text-[#111111] mb-4" />
-                  <h3 className="text-base font-semibold text-[#111111]">{item.title}</h3>
-                  <p className="mt-2 text-sm text-[#52555A] leading-relaxed">
+                  <Icon className="h-6 w-6 text-ink mb-4" />
+                  <h3 className="text-base font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-2 text-sm text-body leading-relaxed">
                     {item.description}
                   </p>
                 </div>

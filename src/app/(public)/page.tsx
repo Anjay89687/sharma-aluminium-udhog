@@ -1,4 +1,5 @@
 import {
+  getActiveCategories,
   getApprovedTestimonials,
   getFeaturedProducts,
   getFeaturedProjects,
@@ -10,12 +11,13 @@ import { HomePageClient } from "@/components/public/HomePageClient";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [settings, services, featuredProducts, featuredProjects, testimonials] =
+  const [settings, services, categories, featuredProducts, featuredProjects, testimonials] =
     await Promise.all([
       getPublicSettings(),
       getPublishedServices(),
+      getActiveCategories(),
       getFeaturedProducts(6),
-      getFeaturedProjects(4),
+      getFeaturedProjects(5),
       getApprovedTestimonials(),
     ]);
 
@@ -23,6 +25,7 @@ export default async function HomePage() {
     <HomePageClient
       settings={settings}
       services={services}
+      categories={categories}
       featuredProducts={featuredProducts}
       featuredProjects={featuredProjects}
       testimonials={testimonials}

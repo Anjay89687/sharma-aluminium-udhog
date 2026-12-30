@@ -28,15 +28,15 @@ export default async function QuotePage({
   ]);
 
   return (
-    <main className="bg-[#F7F7F7]">
-      <section className="bg-[#111111] text-white py-16 relative overflow-hidden">
-        <div className="absolute inset-0 arch-grid pointer-events-none" />
+    <main className="bg-tint">
+      <section className="surface-deep text-white py-16 relative overflow-hidden">
+        <div className="absolute inset-0 glass-sheen pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A7A9AC] mb-3">
+          <p className="eyebrow mb-3">
             Quotation · NPR
           </p>
           <h1 className="text-4xl font-semibold tracking-tight">Request a Quotation</h1>
-          <p className="mt-3 text-base text-[#E5E7EB]/85 max-w-2xl">
+          <p className="mt-3 text-base text-mist/85 max-w-2xl">
             Share approximate measurements, location, and optional reference photos. We will
             prepare a clear quotation in Nepalese Rupees (NPR).
           </p>

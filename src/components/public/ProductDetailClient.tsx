@@ -46,23 +46,23 @@ export function ProductDetailClient({
   return (
     <div>
       {/* Breadcrumb */}
-      <nav className="mb-8 text-xs text-[#52555A] flex items-center gap-2">
-        <Link href="/" className="hover:text-[#111111]">
+      <nav className="mb-8 text-xs text-body flex items-center gap-2">
+        <Link href="/" className="hover:text-ink">
           {t.nav.home}
         </Link>
         <span>/</span>
-        <Link href="/products" className="hover:text-[#111111]">
+        <Link href="/products" className="hover:text-ink">
           {t.nav.products}
         </Link>
         <span>/</span>
-        <span className="text-[#111111] font-medium">{title}</span>
+        <span className="text-ink font-medium">{title}</span>
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* Gallery */}
         <div className="lg:col-span-6 space-y-4">
           <div
-            className="group relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#DADDE1] bg-[#F7F7F7] cursor-zoom-in"
+            className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-tint cursor-zoom-in"
             onClick={() => setLightboxIdx(selectedIdx)}
           >
             <Image
@@ -73,7 +73,7 @@ export function ProductDetailClient({
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
-            <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-sm bg-black/70 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-deep/70 text-white opacity-0 group-hover:opacity-100 transition-opacity">
               <Maximize2 className="h-4 w-4" />
             </span>
           </div>
@@ -85,8 +85,8 @@ export function ProductDetailClient({
                   key={`${img.url}-${idx}`}
                   type="button"
                   onClick={() => setSelectedIdx(idx)}
-                  className={`relative aspect-square overflow-hidden rounded-sm border cursor-pointer ${
-                    idx === selectedIdx ? "border-[#111111] ring-1 ring-[#111111]" : "border-[#DADDE1]"
+                  className={`relative aspect-square overflow-hidden rounded-lg border cursor-pointer ${
+                    idx === selectedIdx ? "border-primary ring-1 ring-primary" : "border-line"
                   }`}
                 >
                   <Image
@@ -105,36 +105,36 @@ export function ProductDetailClient({
         {/* Details */}
         <div className="lg:col-span-6 flex flex-col">
           {categoryName && (
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A7A9AC] mb-2">
+            <span className="eyebrow mb-2">
               {categoryName}
             </span>
           )}
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#111111]">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
             {title}
           </h1>
 
-          <div className="mt-4 inline-flex items-center self-start rounded-sm bg-[#F7F7F7] border border-[#DADDE1] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#111111]">
+          <div className="mt-4 inline-flex items-center self-start rounded-lg bg-tint border border-line px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink">
             {t.products.requestPrice} · Custom Size (NPR)
           </div>
 
           {description && (
-            <p className="mt-6 text-base text-[#52555A] leading-relaxed whitespace-pre-line">
+            <p className="mt-6 text-base text-body leading-relaxed whitespace-pre-line">
               {description}
             </p>
           )}
 
           {/* Colors / Materials / Dimensions */}
-          <div className="mt-8 space-y-5 border-t border-[#E5E7EB] pt-6">
+          <div className="mt-8 space-y-5 border-t border-line-soft pt-6">
             {product.materials?.length > 0 && (
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-[#111111] mb-2">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-ink mb-2">
                   {t.products.materials}
                 </h2>
                 <div className="flex flex-wrap gap-2">
                   {product.materials.map((m) => (
                     <span
                       key={m}
-                      className="rounded-sm border border-[#DADDE1] bg-[#F7F7F7] px-3 py-1 text-xs text-[#242424]"
+                      className="rounded-lg border border-line bg-tint px-3 py-1 text-xs text-ink"
                     >
                       {m}
                     </span>
@@ -145,14 +145,14 @@ export function ProductDetailClient({
 
             {product.colors?.length > 0 && (
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-[#111111] mb-2">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-ink mb-2">
                   {t.products.availableColors}
                 </h2>
                 <div className="flex flex-wrap gap-2">
                   {product.colors.map((c) => (
                     <span
                       key={c}
-                      className="rounded-sm border border-[#DADDE1] bg-white px-3 py-1 text-xs text-[#242424]"
+                      className="rounded-lg border border-line bg-white px-3 py-1 text-xs text-ink"
                     >
                       {c}
                     </span>
@@ -163,10 +163,10 @@ export function ProductDetailClient({
 
             {product.dimensions && (
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-[#111111] mb-1">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-ink mb-1">
                   {t.products.dimensions}
                 </h2>
-                <p className="text-sm text-[#52555A]">{product.dimensions}</p>
+                <p className="text-sm text-body">{product.dimensions}</p>
               </div>
             )}
           </div>
@@ -175,7 +175,7 @@ export function ProductDetailClient({
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
             <Link
               href={`/quote?product=${encodeURIComponent(product.name)}&productId=${product._id}&category=${encodeURIComponent(catObj?.name || "")}`}
-              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-sm bg-[#111111] px-6 text-sm font-semibold text-white hover:bg-[#242424] transition-colors"
+              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-white hover:bg-primary-hover transition-colors"
             >
               {t.products.requestQuote}
               <ArrowUpRight className="h-4 w-4" />
@@ -185,7 +185,7 @@ export function ProductDetailClient({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-sm border border-[#111111] px-6 text-sm font-semibold text-[#111111] hover:bg-[#F7F7F7] transition-colors"
+                className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-primary px-6 text-sm font-semibold text-ink hover:bg-tint transition-colors"
               >
                 <MessageCircle className="h-4 w-4" />
                 {t.products.whatsappInquiry}
@@ -197,19 +197,19 @@ export function ProductDetailClient({
 
       {/* Specifications Table */}
       {product.specifications?.length > 0 && (
-        <section className="mt-16 pt-12 border-t border-[#E5E7EB]">
-          <h2 className="text-xl font-semibold text-[#111111] mb-6">
+        <section className="mt-16 pt-12 border-t border-line-soft">
+          <h2 className="text-xl font-semibold text-ink mb-6">
             {t.products.specifications}
           </h2>
-          <div className="overflow-hidden rounded-sm border border-[#DADDE1]">
+          <div className="overflow-hidden rounded-2xl border border-line">
             <table className="w-full text-sm">
               <tbody>
                 {product.specifications.map((spec, i) => (
-                  <tr key={`${spec.label}-${i}`} className={i % 2 === 0 ? "bg-[#F7F7F7]" : "bg-white"}>
-                    <th className="w-1/3 px-5 py-3.5 text-left font-medium text-[#111111] border-b border-[#E5E7EB]">
+                  <tr key={`${spec.label}-${i}`} className={i % 2 === 0 ? "bg-tint" : "bg-white"}>
+                    <th className="w-1/3 px-5 py-3.5 text-left font-medium text-ink border-b border-line-soft">
                       {spec.label}
                     </th>
-                    <td className="px-5 py-3.5 text-[#52555A] border-b border-[#E5E7EB]">
+                    <td className="px-5 py-3.5 text-body border-b border-line-soft">
                       {spec.value}
                     </td>
                   </tr>
@@ -222,8 +222,8 @@ export function ProductDetailClient({
 
       {/* Related Products */}
       {related.length > 0 && (
-        <section className="mt-16 pt-12 border-t border-[#E5E7EB]">
-          <h2 className="text-xl font-semibold text-[#111111] mb-6">
+        <section className="mt-16 pt-12 border-t border-line-soft">
+          <h2 className="text-xl font-semibold text-ink mb-6">
             {t.products.relatedProducts}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

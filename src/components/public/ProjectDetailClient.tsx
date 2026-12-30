@@ -38,16 +38,16 @@ export function ProjectDetailClient({
 
   return (
     <div>
-      <nav className="mb-8 text-xs text-[#52555A] flex items-center gap-2">
-        <Link href="/" className="hover:text-[#111111]">
+      <nav className="mb-8 text-xs text-body flex items-center gap-2">
+        <Link href="/" className="hover:text-ink">
           {t.nav.home}
         </Link>
         <span>/</span>
-        <Link href="/projects" className="hover:text-[#111111]">
+        <Link href="/projects" className="hover:text-ink">
           {t.nav.projects}
         </Link>
         <span>/</span>
-        <span className="text-[#111111] font-medium">{title}</span>
+        <span className="text-ink font-medium">{title}</span>
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-14">
@@ -55,7 +55,7 @@ export function ProjectDetailClient({
           {images[0] && (
             <div
               onClick={() => setLightboxIdx(0)}
-              className="group relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#DADDE1] bg-[#111111] cursor-zoom-in"
+              className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-primary cursor-zoom-in"
             >
               <Image
                 src={images[0].url}
@@ -65,50 +65,50 @@ export function ProjectDetailClient({
                 sizes="(max-width: 1024px) 100vw, 66vw"
                 className="object-cover"
               />
-              <span className="absolute bottom-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-sm bg-black/70 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+              <span className="absolute bottom-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-deep/70 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                 <Maximize2 className="h-4 w-4" />
               </span>
             </div>
           )}
         </div>
 
-        <div className="lg:col-span-4 flex flex-col justify-between rounded-sm border border-[#DADDE1] bg-[#F7F7F7] p-7">
+        <div className="lg:col-span-4 flex flex-col justify-between rounded-2xl border border-line bg-tint p-7">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A7A9AC]">
+            <span className="eyebrow">
               {project.category}
             </span>
-            <h1 className="mt-2 text-2xl sm:text-3xl font-semibold text-[#111111]">
+            <h1 className="mt-2 text-2xl sm:text-3xl font-semibold text-ink">
               {title}
             </h1>
-            <dl className="mt-6 space-y-4 text-sm border-t border-[#DADDE1] pt-5">
+            <dl className="mt-6 space-y-4 text-sm border-t border-line pt-5">
               <div className="flex items-center gap-3">
-                <Tag className="h-4 w-4 text-[#A7A9AC]" />
+                <Tag className="h-4 w-4 text-subtle" />
                 <div>
-                  <dt className="text-[11px] uppercase tracking-wider text-[#52555A]">
+                  <dt className="text-[11px] uppercase tracking-wider text-body">
                     {t.projects.category}
                   </dt>
-                  <dd className="font-medium text-[#111111]">{project.category}</dd>
+                  <dd className="font-medium text-ink">{project.category}</dd>
                 </div>
               </div>
               {project.location && (
                 <div className="flex items-center gap-3">
-                  <MapPin className="h-4 w-4 text-[#A7A9AC]" />
+                  <MapPin className="h-4 w-4 text-subtle" />
                   <div>
-                    <dt className="text-[11px] uppercase tracking-wider text-[#52555A]">
+                    <dt className="text-[11px] uppercase tracking-wider text-body">
                       {t.projects.location}
                     </dt>
-                    <dd className="font-medium text-[#111111]">{project.location}</dd>
+                    <dd className="font-medium text-ink">{project.location}</dd>
                   </div>
                 </div>
               )}
               {project.completionDate && (
                 <div className="flex items-center gap-3">
-                  <Calendar className="h-4 w-4 text-[#A7A9AC]" />
+                  <Calendar className="h-4 w-4 text-subtle" />
                   <div>
-                    <dt className="text-[11px] uppercase tracking-wider text-[#52555A]">
+                    <dt className="text-[11px] uppercase tracking-wider text-body">
                       {t.projects.completedOn}
                     </dt>
-                    <dd className="font-medium text-[#111111]">
+                    <dd className="font-medium text-ink">
                       {formatDate(project.completionDate)}
                     </dd>
                   </div>
@@ -120,7 +120,7 @@ export function ProjectDetailClient({
           <div className="mt-8 space-y-3">
             <Link
               href={`/quote?category=${encodeURIComponent(project.category)}`}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm bg-[#111111] text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#242424]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary text-xs font-semibold uppercase tracking-wider text-white hover:bg-primary-hover"
             >
               {t.projects.inquireProject}
               <ArrowUpRight className="h-4 w-4" />
@@ -130,7 +130,7 @@ export function ProjectDetailClient({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm border border-[#111111] bg-white text-xs font-semibold uppercase tracking-wider text-[#111111] hover:bg-[#E5E7EB]"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-primary bg-white text-xs font-semibold uppercase tracking-wider text-ink hover:bg-tint-strong"
               >
                 <MessageCircle className="h-4 w-4" />
                 {t.products.whatsappInquiry}
@@ -142,7 +142,7 @@ export function ProjectDetailClient({
 
       {description && (
         <div className="max-w-3xl mb-14">
-          <p className="text-base text-[#52555A] leading-relaxed whitespace-pre-line">
+          <p className="text-base text-body leading-relaxed whitespace-pre-line">
             {description}
           </p>
         </div>
@@ -150,14 +150,14 @@ export function ProjectDetailClient({
 
       {images.length > 1 && (
         <section className="mb-16">
-          <h2 className="text-xl font-semibold text-[#111111] mb-6">{t.projects.gallery}</h2>
+          <h2 className="text-xl font-semibold text-ink mb-6">{t.projects.gallery}</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {images.map((img, idx) => (
               <button
                 key={`${img.url}-${idx}`}
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
-                className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-[#DADDE1] bg-[#F7F7F7] cursor-zoom-in"
+                className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-tint cursor-zoom-in"
               >
                 <Image
                   src={img.url}
@@ -173,8 +173,8 @@ export function ProjectDetailClient({
       )}
 
       {related.length > 0 && (
-        <section className="pt-12 border-t border-[#E5E7EB]">
-          <h2 className="text-xl font-semibold text-[#111111] mb-6">
+        <section className="pt-12 border-t border-line-soft">
+          <h2 className="text-xl font-semibold text-ink mb-6">
             {t.projects.relatedProjects}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -211,8 +211,8 @@ export default function AdminProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[#111111]">Products</h1>
-          <p className="text-sm text-[#52555A]">
+          <h1 className="text-2xl font-semibold text-ink">Products</h1>
+          <p className="text-sm text-body">
             Manage aluminium & glass products. Prices stay hidden (&quot;Request Price&quot;).
           </p>
         </div>
@@ -223,7 +223,7 @@ export default function AdminProductsPage() {
       </div>
 
       <div className="relative max-w-md">
-        <Search className="h-4 w-4 text-[#A7A9AC] absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <Search className="h-4 w-4 text-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -232,9 +232,9 @@ export default function AdminProductsPage() {
         />
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white overflow-x-auto">
+      <div className="rounded-lg border border-line bg-white overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-[#F7F7F7] border-b border-[#DADDE1] text-left text-[11px] uppercase tracking-wider text-[#52555A]">
+          <thead className="bg-tint border-b border-line text-left text-[11px] uppercase tracking-wider text-body">
             <tr>
               <th className="px-4 py-3">Product</th>
               <th className="px-4 py-3">Category</th>
@@ -243,25 +243,25 @@ export default function AdminProductsPage() {
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E5E7EB]">
+          <tbody className="divide-y divide-line-soft">
             {loading ? (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-[#52555A]">
+                <td colSpan={5} className="px-4 py-10 text-center text-body">
                   Loading products...
                 </td>
               </tr>
             ) : products.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-[#52555A]">
+                <td colSpan={5} className="px-4 py-10 text-center text-body">
                   No products yet. Click &quot;Add Product&quot; to create one.
                 </td>
               </tr>
             ) : (
               products.map((p) => (
-                <tr key={p._id} className="hover:bg-[#FAFAFA]">
+                <tr key={p._id} className="hover:bg-tint">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <div className="relative h-11 w-14 rounded-sm overflow-hidden border border-[#E5E7EB] bg-[#F7F7F7] shrink-0">
+                      <div className="relative h-11 w-14 rounded-lg overflow-hidden border border-line-soft bg-tint shrink-0">
                         <Image
                           src={p.images?.[0]?.url || "/images/service-windows.jpg"}
                           alt={p.name}
@@ -270,12 +270,12 @@ export default function AdminProductsPage() {
                         />
                       </div>
                       <div>
-                        <p className="font-medium text-[#111111]">{p.name}</p>
-                        <p className="text-xs text-[#A7A9AC]">{p.slug}</p>
+                        <p className="font-medium text-ink">{p.name}</p>
+                        <p className="text-xs text-subtle">{p.slug}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-[#52555A]">
+                  <td className="px-4 py-3 text-body">
                     {typeof p.category === "object" ? p.category?.name : "—"}
                   </td>
                   <td className="px-4 py-3">
@@ -293,8 +293,8 @@ export default function AdminProductsPage() {
                     <button
                       type="button"
                       onClick={() => toggleField(p, "featured")}
-                      className={`p-1.5 rounded-sm cursor-pointer ${
-                        p.featured ? "text-amber-600" : "text-[#A7A9AC]"
+                      className={`p-1.5 rounded-lg cursor-pointer ${
+                        p.featured ? "text-amber-600" : "text-subtle"
                       }`}
                       title="Toggle featured"
                     >
@@ -306,7 +306,7 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => toggleField(p, "published")}
-                        className="p-2 text-[#52555A] hover:text-[#111111] cursor-pointer"
+                        className="p-2 text-body hover:text-ink cursor-pointer"
                         title="Toggle publish"
                       >
                         {p.published ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -314,7 +314,7 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => openEdit(p)}
-                        className="p-2 text-[#52555A] hover:text-[#111111] cursor-pointer"
+                        className="p-2 text-body hover:text-ink cursor-pointer"
                         title="Edit"
                       >
                         <Pencil className="h-4 w-4" />
@@ -322,7 +322,7 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => setDeleteId(p._id)}
-                        className="p-2 text-red-700 hover:bg-red-50 rounded-sm cursor-pointer"
+                        className="p-2 text-red-700 hover:bg-red-50 rounded-lg cursor-pointer"
                         title="Delete"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -338,16 +338,16 @@ export default function AdminProductsPage() {
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
-          <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-sm border border-[#DADDE1] bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#E5E7EB]">
-              <h2 className="text-lg font-semibold text-[#111111]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep/60 p-4 overflow-y-auto">
+          <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-white p-6 shadow-2xl">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-line-soft">
+              <h2 className="text-lg font-semibold text-ink">
                 {editingId ? "Edit Product" : "New Product"}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1 text-[#52555A] hover:text-[#111111] cursor-pointer"
+                className="p-1 text-body hover:text-ink cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -448,7 +448,7 @@ export default function AdminProductsPage() {
               </div>
 
               <div className="flex items-center gap-6 pt-1">
-                <label className="inline-flex items-center gap-2 text-sm text-[#111111] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-sm text-ink cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.published}
@@ -456,7 +456,7 @@ export default function AdminProductsPage() {
                   />
                   Published
                 </label>
-                <label className="inline-flex items-center gap-2 text-sm text-[#111111] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-sm text-ink cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.featured}
@@ -466,7 +466,7 @@ export default function AdminProductsPage() {
                 </label>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E7EB]">
+              <div className="flex justify-end gap-3 pt-4 border-t border-line-soft">
                 <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>
                   Cancel
                 </Button>

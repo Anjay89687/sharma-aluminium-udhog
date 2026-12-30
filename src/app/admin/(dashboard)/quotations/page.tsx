@@ -116,15 +116,15 @@ export default function AdminQuotationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-[#111111]">Quotations</h1>
-        <p className="text-sm text-[#52555A]">
+        <h1 className="text-2xl font-semibold text-ink">Quotations</h1>
+        <p className="text-sm text-body">
           Review customer requests, calculate NPR pricing, update statuses, and export PDF quotations.
         </p>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="h-4 w-4 text-[#A7A9AC] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="h-4 w-4 text-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by ref, name, phone..." className="pl-10" />
         </div>
         <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="sm:w-64">
@@ -133,9 +133,9 @@ export default function AdminQuotationsPage() {
         </Select>
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white overflow-x-auto">
+      <div className="rounded-lg border border-line bg-white overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-[#F7F7F7] border-b border-[#DADDE1] text-left text-[11px] uppercase tracking-wider text-[#52555A]">
+          <thead className="bg-tint border-b border-line text-left text-[11px] uppercase tracking-wider text-body">
             <tr>
               <th className="px-4 py-3">Reference</th>
               <th className="px-4 py-3">Customer</th>
@@ -145,27 +145,27 @@ export default function AdminQuotationsPage() {
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E5E7EB]">
+          <tbody className="divide-y divide-line-soft">
             {quotations.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-10 text-center text-[#52555A]">No quotation requests found.</td>
+                <td colSpan={6} className="px-4 py-10 text-center text-body">No quotation requests found.</td>
               </tr>
             ) : (
               quotations.map((q) => (
-                <tr key={q._id} className="hover:bg-[#FAFAFA]">
-                  <td className="px-4 py-3 font-medium text-[#111111] tabular-nums">{q.reference}</td>
+                <tr key={q._id} className="hover:bg-tint">
+                  <td className="px-4 py-3 font-medium text-ink tabular-nums">{q.reference}</td>
                   <td className="px-4 py-3">
-                    <p className="font-medium text-[#111111]">{q.fullName}</p>
-                    <p className="text-xs text-[#52555A]">{q.phone}</p>
+                    <p className="font-medium text-ink">{q.fullName}</p>
+                    <p className="text-xs text-body">{q.phone}</p>
                   </td>
-                  <td className="px-4 py-3 text-[#52555A]">{q.serviceCategory}</td>
-                  <td className="px-4 py-3 tabular-nums text-[#111111]">
+                  <td className="px-4 py-3 text-body">{q.serviceCategory}</td>
+                  <td className="px-4 py-3 tabular-nums text-ink">
                     {q.estimatedTotal > 0 ? formatNPR(q.estimatedTotal) : "Pending"}
                   </td>
                   <td className="px-4 py-3"><Badge variant="silver">{q.status}</Badge></td>
                   <td className="px-4 py-3 text-right space-x-2">
                     <Button variant="outline" size="sm" onClick={() => setActive(q)}>Manage</Button>
-                    <button onClick={() => setDeleteId(q._id)} className="p-2 text-red-700 hover:bg-red-50 rounded-sm cursor-pointer">
+                    <button onClick={() => setDeleteId(q._id)} className="p-2 text-red-700 hover:bg-red-50 rounded-lg cursor-pointer">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </td>
@@ -178,12 +178,12 @@ export default function AdminQuotationsPage() {
 
       {/* Detail & PDF Editor Modal */}
       {active && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
-          <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-sm border border-[#DADDE1] bg-white p-6 space-y-6">
-            <div className="flex items-start justify-between border-b border-[#E5E7EB] pb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep/60 p-4 overflow-y-auto">
+          <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-line bg-white p-6 space-y-6">
+            <div className="flex items-start justify-between border-b border-line-soft pb-4">
               <div>
-                <h2 className="text-xl font-semibold text-[#111111]">{active.reference}</h2>
-                <p className="text-xs text-[#52555A] mt-0.5">Submitted {formatDate(active.createdAt)}</p>
+                <h2 className="text-xl font-semibold text-ink">{active.reference}</h2>
+                <p className="text-xs text-body mt-0.5">Submitted {formatDate(active.createdAt)}</p>
               </div>
               <div className="flex items-center gap-2">
                 <Button
@@ -202,27 +202,27 @@ export default function AdminQuotationsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm bg-[#F7F7F7] p-4 rounded-sm border border-[#E5E7EB]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm bg-tint p-4 rounded-lg border border-line-soft">
               <div>
-                <p><strong className="text-[#111111]">Customer:</strong> {active.fullName}</p>
-                <p><strong className="text-[#111111]">Phone:</strong> {active.phone}</p>
-                {active.email && <p><strong className="text-[#111111]">Email:</strong> {active.email}</p>}
-                <p><strong className="text-[#111111]">Preferred Contact:</strong> {active.preferredContact}</p>
+                <p><strong className="text-ink">Customer:</strong> {active.fullName}</p>
+                <p><strong className="text-ink">Phone:</strong> {active.phone}</p>
+                {active.email && <p><strong className="text-ink">Email:</strong> {active.email}</p>}
+                <p><strong className="text-ink">Preferred Contact:</strong> {active.preferredContact}</p>
               </div>
               <div>
-                <p><strong className="text-[#111111]">Location:</strong> {active.projectLocation}</p>
-                <p><strong className="text-[#111111]">Category:</strong> {active.serviceCategory}</p>
-                {active.productName && <p><strong className="text-[#111111]">Product:</strong> {active.productName}</p>}
+                <p><strong className="text-ink">Location:</strong> {active.projectLocation}</p>
+                <p><strong className="text-ink">Category:</strong> {active.serviceCategory}</p>
+                {active.productName && <p><strong className="text-ink">Product:</strong> {active.productName}</p>}
                 <p>
-                  <strong className="text-[#111111]">Dimensions:</strong>{" "}
+                  <strong className="text-ink">Dimensions:</strong>{" "}
                   {active.width && active.height ? `${active.width} x ${active.height} ${active.unit}` : "Not specified"} (Qty: {active.quantity})
                 </p>
               </div>
             </div>
 
             {active.description && (
-              <div className="text-sm text-[#52555A]">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#111111] mb-1">Customer Description</p>
+              <div className="text-sm text-body">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink mb-1">Customer Description</p>
                 <p>{active.description}</p>
               </div>
             )}
@@ -315,7 +315,7 @@ export default function AdminQuotationsPage() {
                 </div>
               ))}
 
-              <p className="text-right text-sm font-semibold text-[#111111]">
+              <p className="text-right text-sm font-semibold text-ink">
                 Total:{" "}
                 {formatNPR(
                   (active.lineItems || []).reduce((acc, li) => acc + li.quantity * li.unitPrice, 0)
@@ -334,19 +334,19 @@ export default function AdminQuotationsPage() {
             </div>
 
             {active.history?.length > 0 && (
-              <div className="border-t border-[#E5E7EB] pt-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#111111] mb-2">History</p>
-                <div className="space-y-1.5 text-xs text-[#52555A]">
+              <div className="border-t border-line-soft pt-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink mb-2">History</p>
+                <div className="space-y-1.5 text-xs text-body">
                   {active.history.map((h, i) => (
                     <p key={i}>
-                      <strong className="text-[#111111]">{h.status}</strong> — {h.note} ({h.updatedBy}, {formatDate(h.updatedAt)})
+                      <strong className="text-ink">{h.status}</strong> — {h.note} ({h.updatedBy}, {formatDate(h.updatedAt)})
                     </p>
                   ))}
                 </div>
               </div>
             )}
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E7EB]">
+            <div className="flex justify-end gap-3 pt-4 border-t border-line-soft">
               <Button variant="outline" onClick={() => setActive(null)}>Close</Button>
               <Button onClick={saveActive} disabled={saving}>{saving ? "Saving..." : "Save Changes"}</Button>
             </div>

@@ -104,8 +104,8 @@ export default function AdminCategoriesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#111111]">Categories</h1>
-          <p className="text-sm text-[#52555A]">Organize product catalogue categories.</p>
+          <h1 className="text-2xl font-semibold text-ink">Categories</h1>
+          <p className="text-sm text-body">Organize product catalogue categories.</p>
         </div>
         <Button onClick={openNew}>
           <Plus className="h-4 w-4" />
@@ -113,9 +113,9 @@ export default function AdminCategoriesPage() {
         </Button>
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white overflow-x-auto">
+      <div className="rounded-lg border border-line bg-white overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-[#F7F7F7] border-b border-[#DADDE1] text-left text-[11px] uppercase tracking-wider text-[#52555A]">
+          <thead className="bg-tint border-b border-line text-left text-[11px] uppercase tracking-wider text-body">
             <tr>
               <th className="px-4 py-3">Order</th>
               <th className="px-4 py-3">Name</th>
@@ -124,29 +124,29 @@ export default function AdminCategoriesPage() {
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E5E7EB]">
+          <tbody className="divide-y divide-line-soft">
             {items.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-[#52555A]">
+                <td colSpan={5} className="px-4 py-10 text-center text-body">
                   No categories yet. Run `npm run seed` or add one manually.
                 </td>
               </tr>
             ) : (
               items.map((item) => (
                 <tr key={item._id}>
-                  <td className="px-4 py-3 text-[#52555A] tabular-nums">{item.order}</td>
-                  <td className="px-4 py-3 font-medium text-[#111111]">{item.name}</td>
-                  <td className="px-4 py-3 text-[#52555A]">{item.nameNe || "—"}</td>
+                  <td className="px-4 py-3 text-body tabular-nums">{item.order}</td>
+                  <td className="px-4 py-3 font-medium text-ink">{item.name}</td>
+                  <td className="px-4 py-3 text-body">{item.nameNe || "—"}</td>
                   <td className="px-4 py-3">
                     <Badge variant={item.isActive ? "success" : "outline"}>
                       {item.isActive ? "Active" : "Hidden"}
                     </Badge>
                   </td>
                   <td className="px-4 py-3 text-right space-x-1">
-                    <button onClick={() => openEdit(item)} className="p-2 text-[#52555A] hover:text-[#111111] cursor-pointer">
+                    <button onClick={() => openEdit(item)} className="p-2 text-body hover:text-ink cursor-pointer">
                       <Pencil className="h-4 w-4" />
                     </button>
-                    <button onClick={() => setDeleteId(item._id)} className="p-2 text-red-700 hover:bg-red-50 rounded-sm cursor-pointer">
+                    <button onClick={() => setDeleteId(item._id)} className="p-2 text-red-700 hover:bg-red-50 rounded-lg cursor-pointer">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </td>
@@ -158,10 +158,10 @@ export default function AdminCategoriesPage() {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-lg rounded-sm border border-[#DADDE1] bg-white p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep/60 p-4">
+          <div className="w-full max-w-lg rounded-2xl border border-line bg-white p-6">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-semibold text-[#111111]">
+              <h2 className="text-lg font-semibold text-ink">
                 {editing ? "Edit Category" : "New Category"}
               </h2>
               <button onClick={() => setModalOpen(false)} className="cursor-pointer">
@@ -191,7 +191,7 @@ export default function AdminCategoriesPage() {
                   Active
                 </label>
               </div>
-              <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E7EB]">
+              <div className="flex justify-end gap-3 pt-4 border-t border-line-soft">
                 <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>Cancel</Button>
                 <Button type="submit">Save</Button>
               </div>

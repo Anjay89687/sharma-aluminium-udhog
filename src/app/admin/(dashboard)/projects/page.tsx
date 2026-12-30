@@ -135,8 +135,8 @@ export default function AdminProjectsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#111111]">Projects</h1>
-          <p className="text-sm text-[#52555A]">Manage completed architectural project portfolio.</p>
+          <h1 className="text-2xl font-semibold text-ink">Projects</h1>
+          <p className="text-sm text-body">Manage completed architectural project portfolio.</p>
         </div>
         <Button onClick={openNew}>
           <Plus className="h-4 w-4" />
@@ -144,9 +144,9 @@ export default function AdminProjectsPage() {
         </Button>
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white overflow-x-auto">
+      <div className="rounded-lg border border-line bg-white overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-[#F7F7F7] border-b border-[#DADDE1] text-left text-[11px] uppercase tracking-wider text-[#52555A]">
+          <thead className="bg-tint border-b border-line text-left text-[11px] uppercase tracking-wider text-body">
             <tr>
               <th className="px-4 py-3">Title</th>
               <th className="px-4 py-3">Category</th>
@@ -156,29 +156,29 @@ export default function AdminProjectsPage() {
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E5E7EB]">
+          <tbody className="divide-y divide-line-soft">
             {projects.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-10 text-center text-[#52555A]">No projects yet.</td>
+                <td colSpan={6} className="px-4 py-10 text-center text-body">No projects yet.</td>
               </tr>
             ) : (
               projects.map((p) => (
                 <tr key={p._id}>
-                  <td className="px-4 py-3 font-medium text-[#111111] flex items-center gap-2">
+                  <td className="px-4 py-3 font-medium text-ink flex items-center gap-2">
                     {p.featured && <Star className="h-3.5 w-3.5 text-amber-500 fill-amber-500" />}
                     {p.title}
                   </td>
-                  <td className="px-4 py-3 text-[#52555A]">{p.category}</td>
-                  <td className="px-4 py-3 text-[#52555A]">{p.location || "—"}</td>
-                  <td className="px-4 py-3 text-[#52555A]">{formatDate(p.completionDate)}</td>
+                  <td className="px-4 py-3 text-body">{p.category}</td>
+                  <td className="px-4 py-3 text-body">{p.location || "—"}</td>
+                  <td className="px-4 py-3 text-body">{formatDate(p.completionDate)}</td>
                   <td className="px-4 py-3">
                     <Badge variant={p.published ? "success" : "outline"}>
                       {p.published ? "Published" : "Draft"}
                     </Badge>
                   </td>
                   <td className="px-4 py-3 text-right space-x-1">
-                    <button onClick={() => openEdit(p)} className="p-2 text-[#52555A] hover:text-[#111111] cursor-pointer"><Pencil className="h-4 w-4" /></button>
-                    <button onClick={() => setDeleteId(p._id)} className="p-2 text-red-700 hover:bg-red-50 rounded-sm cursor-pointer"><Trash2 className="h-4 w-4" /></button>
+                    <button onClick={() => openEdit(p)} className="p-2 text-body hover:text-ink cursor-pointer"><Pencil className="h-4 w-4" /></button>
+                    <button onClick={() => setDeleteId(p._id)} className="p-2 text-red-700 hover:bg-red-50 rounded-lg cursor-pointer"><Trash2 className="h-4 w-4" /></button>
                   </td>
                 </tr>
               ))
@@ -188,10 +188,10 @@ export default function AdminProjectsPage() {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
-          <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-sm border border-[#DADDE1] bg-white p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep/60 p-4 overflow-y-auto">
+          <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-white p-6">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-semibold text-[#111111]">{editing ? "Edit Project" : "New Project"}</h2>
+              <h2 className="text-lg font-semibold text-ink">{editing ? "Edit Project" : "New Project"}</h2>
               <button onClick={() => setModalOpen(false)} className="cursor-pointer"><X className="h-5 w-5" /></button>
             </div>
             <form onSubmit={handleSave} className="space-y-4">
@@ -245,7 +245,7 @@ export default function AdminProjectsPage() {
                   <input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} /> Featured on Homepage
                 </label>
               </div>
-              <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E7EB]">
+              <div className="flex justify-end gap-3 pt-4 border-t border-line-soft">
                 <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>Cancel</Button>
                 <Button type="submit">Save Project</Button>
               </div>

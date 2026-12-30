@@ -41,19 +41,19 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#111111] flex flex-col items-center justify-center px-4 arch-grid">
+    <div className="min-h-screen surface-deep flex flex-col items-center justify-center px-4 glass-sheen">
       <div className="mb-8">
         <BrandLogo businessName="Sharma Aluminium Udhog" variant="light" href="/" />
       </div>
 
-      <div className="w-full max-w-md rounded-sm border border-[#242424] bg-white p-8 shadow-2xl">
+      <div className="w-full max-w-md rounded-2xl border border-deep-line surface-light p-8 shadow-2xl">
         <div className="flex items-center gap-2.5 mb-6">
-          <div className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-[#111111] text-white">
+          <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
             <Lock className="h-4 w-4" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold text-[#111111]">Admin Sign In</h1>
-            <p className="text-xs text-[#52555A]">Authorized personnel only</p>
+            <h1 className="text-lg font-semibold text-ink">Admin Sign In</h1>
+            <p className="text-xs text-body">Authorized personnel only</p>
           </div>
         </div>
 
@@ -89,8 +89,8 @@ export default function AdminLoginPage() {
           </Button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-[#E5E7EB] text-center">
-          <Link href="/" className="text-xs text-[#52555A] hover:text-[#111111]">
+        <div className="mt-6 pt-5 border-t border-line-soft text-center">
+          <Link href="/" className="text-xs text-body hover:text-ink">
             ← Return to Public Website
           </Link>
         </div>

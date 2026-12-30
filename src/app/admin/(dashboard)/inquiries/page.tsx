@@ -69,25 +69,25 @@ export default function AdminInquiriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-[#111111]">Inquiries</h1>
-        <p className="text-sm text-[#52555A]">Messages submitted from the Contact Us page.</p>
+        <h1 className="text-2xl font-semibold text-ink">Inquiries</h1>
+        <p className="text-sm text-body">Messages submitted from the Contact Us page.</p>
       </div>
 
       <div className="space-y-4">
         {items.length === 0 ? (
-          <div className="rounded-sm border border-dashed border-[#DADDE1] bg-white px-6 py-12 text-center text-sm text-[#52555A]">
+          <div className="rounded-lg border border-dashed border-line bg-white px-6 py-12 text-center text-sm text-body">
             No contact inquiries yet.
           </div>
         ) : (
           items.map((inq) => (
-            <div key={inq._id} className="rounded-sm border border-[#DADDE1] bg-white p-5 space-y-3">
+            <div key={inq._id} className="rounded-2xl border border-line bg-white p-5 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-base font-semibold text-[#111111]">{inq.subject}</h2>
+                    <h2 className="text-base font-semibold text-ink">{inq.subject}</h2>
                     <Badge variant={inq.status === "New" ? "default" : "outline"}>{inq.status}</Badge>
                   </div>
-                  <p className="text-xs text-[#52555A] mt-0.5">
+                  <p className="text-xs text-body mt-0.5">
                     {inq.name} · {inq.phone} {inq.email ? `· ${inq.email}` : ""} · {formatDate(inq.createdAt)}
                   </p>
                 </div>
@@ -104,13 +104,13 @@ export default function AdminInquiriesPage() {
                   </Select>
                   <button
                     onClick={() => setDeleteId(inq._id)}
-                    className="p-2 text-red-700 hover:bg-red-50 rounded-sm cursor-pointer"
+                    className="p-2 text-red-700 hover:bg-red-50 rounded-lg cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
               </div>
-              <p className="text-sm text-[#242424] whitespace-pre-line">{inq.message}</p>
+              <p className="text-sm text-ink whitespace-pre-line">{inq.message}</p>
             </div>
           ))
         )}

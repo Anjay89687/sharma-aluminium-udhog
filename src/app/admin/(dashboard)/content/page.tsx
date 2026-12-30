@@ -56,12 +56,12 @@ export default function AdminContentPage() {
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-semibold text-[#111111]">Website Content</h1>
-        <p className="text-sm text-[#52555A]">Edit homepage hero, about section, and quotation terms.</p>
+        <h1 className="text-2xl font-semibold text-ink">Website Content</h1>
+        <p className="text-sm text-body">Edit homepage hero, about section, and quotation terms.</p>
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white p-6 space-y-5">
-        <h2 className="text-base font-semibold text-[#111111] border-b border-[#E5E7EB] pb-3">Hero Section</h2>
+      <div className="rounded-2xl border border-line bg-white p-6 space-y-5">
+        <h2 className="text-base font-semibold text-ink border-b border-line-soft pb-3">Hero Section</h2>
         <div className="space-y-1.5">
           <Label>Eyebrow Location Text</Label>
           <Input value={form.heroEyebrow} onChange={(e) => setForm({ ...form, heroEyebrow: e.target.value })} />
@@ -95,8 +95,8 @@ export default function AdminContentPage() {
         />
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white p-6 space-y-5">
-        <h2 className="text-base font-semibold text-[#111111] border-b border-[#E5E7EB] pb-3">About Section</h2>
+      <div className="rounded-2xl border border-line bg-white p-6 space-y-5">
+        <h2 className="text-base font-semibold text-ink border-b border-line-soft pb-3">About Section</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <Label>Title (EN)</Label>
@@ -126,8 +126,8 @@ export default function AdminContentPage() {
         />
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white p-6 space-y-4">
-        <h2 className="text-base font-semibold text-[#111111] border-b border-[#E5E7EB] pb-3">Default Quotation Terms (PDF)</h2>
+      <div className="rounded-2xl border border-line bg-white p-6 space-y-4">
+        <h2 className="text-base font-semibold text-ink border-b border-line-soft pb-3">Default Quotation Terms (PDF)</h2>
         <Textarea value={form.quotationTerms} onChange={(e) => setForm({ ...form, quotationTerms: e.target.value })} />
       </div>
 

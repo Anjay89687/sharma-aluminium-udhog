@@ -1,10 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  ExternalLink,
+} from "lucide-react";
 import { BrandLogo } from "./Logo";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  YouTubeIcon,
+  TikTokIcon,
+} from "./SocialIcons";
 import { useLanguage } from "@/lib/i18n/context";
-import { buildWhatsAppUrl, safeUrl } from "@/lib/utils";
+import { safeUrl } from "@/lib/utils";
 import type { PublicSettings, ServiceDTO } from "@/lib/queries";
 
 export function Footer({
@@ -15,67 +27,70 @@ export function Footer({
   services: ServiceDTO[];
 }) {
   const { t, locale } = useLanguage();
-  const whatsappUrl = buildWhatsAppUrl(
-    settings.whatsappNumber,
-    `Hello ${settings.businessName}, I would like to request a quotation for my project.`
-  );
 
   const socials = [
-    { label: "Facebook", url: safeUrl(settings.facebookUrl) },
-    { label: "Instagram", url: safeUrl(settings.instagramUrl) },
-    { label: "TikTok", url: safeUrl(settings.tiktokUrl) },
-    { label: "YouTube", url: safeUrl(settings.youtubeUrl) },
-  ].filter((s): s is { label: string; url: string } => Boolean(s.url));
+    { label: "Facebook", url: safeUrl(settings.facebookUrl), Icon: FacebookIcon },
+    { label: "Instagram", url: safeUrl(settings.instagramUrl), Icon: InstagramIcon },
+    { label: "YouTube", url: safeUrl(settings.youtubeUrl), Icon: YouTubeIcon },
+    { label: "TikTok", url: safeUrl(settings.tiktokUrl), Icon: TikTokIcon },
+  ].filter((s) => Boolean(s.url));
 
   const year = new Date().getFullYear();
+  const mapHref =
+    safeUrl(settings.googleMapsUrl) ||
+    "https://www.google.com/maps/search/Janakpur,+Madhesh+Province,+Nepal";
+  const embedUrl = safeUrl(settings.googleMapsEmbedUrl);
 
   return (
-    <footer className="bg-[#111111] text-white border-t border-[#242424]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Business details */}
-          <div className="space-y-4">
+    <footer className="bg-[#0D0E10] text-white">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
+          {/* Brand */}
+          <div className="lg:col-span-3 space-y-4">
             <BrandLogo
               businessName={settings.businessName}
               logoUrl={settings.logoUrl}
               variant="light"
             />
-            <p className="text-sm text-[#A7A9AC] leading-relaxed">
-              {settings.footerContent || t.brand.tagline}
+            <p className="text-[13px] text-[#B5BAC2] leading-relaxed max-w-xs">
+              {settings.footerContent ||
+                "Complete aluminium, glass, UPVC and custom fabrication solutions in Janakpur."}
             </p>
-            {whatsappUrl && (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm border border-white/20 px-3.5 py-2 text-xs font-medium text-white hover:bg-white hover:text-[#111111] transition-colors"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                <span>{t.contact.chatWhatsApp}</span>
-              </a>
+            {socials.length > 0 && (
+              <div className="flex items-center gap-3 pt-1">
+                {socials.map(({ label, url, Icon }) => (
+                  <a
+                    key={label}
+                    href={url!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/80 hover:bg-white hover:text-[#111214] transition-colors"
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                  </a>
+                ))}
+              </div>
             )}
           </div>
 
-          {/* Navigation */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A7A9AC] mb-5">
-              {t.footer.navigation}
-            </h3>
-            <ul className="space-y-2.5 text-sm text-[#E5E7EB]">
+          {/* Quick Links */}
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-semibold text-white mb-4">Quick Links</h3>
+            <ul className="space-y-2 text-[13px] text-[#C5CAD1]">
               {[
                 { href: "/", label: t.nav.home },
                 { href: "/about", label: t.nav.about },
                 { href: "/products", label: t.nav.products },
+                { href: "/services", label: t.nav.services },
                 { href: "/projects", label: t.nav.projects },
-                { href: "/gallery", label: t.nav.gallery },
-                { href: "/quote", label: t.nav.quote },
-                { href: "/contact", label: t.nav.contact },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
                   >
+                    <span className="h-1 w-1 rounded-full bg-white/50" />
                     {link.label}
                   </Link>
                 </li>
@@ -83,98 +98,113 @@ export function Footer({
             </ul>
           </div>
 
-          {/* Services */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A7A9AC] mb-5">
+          {/* Our Services */}
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-semibold text-white mb-4">
               {t.footer.services}
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#E5E7EB]">
+            <ul className="space-y-2 text-[13px] text-[#C5CAD1]">
               {(services.length > 0
-                ? services.slice(0, 6).map((s) => ({
+                ? services.slice(0, 5).map((s) => ({
                     label: locale === "ne" && s.nameNe ? s.nameNe : s.name,
                     href: "/services",
                   }))
                 : [
-                    { label: "Aluminium Windows & Doors", href: "/services" },
-                    { label: "Glass Partitions & Glazing", href: "/services" },
-                    { label: "ACP Cladding & Railings", href: "/services" },
-                    { label: "Aluminium Kitchen Cabinets", href: "/services" },
-                    { label: "Shower Glass Enclosures", href: "/services" },
-                    { label: "UPVC Windows & Doors", href: "/services" },
+                    { label: "Aluminium Fabrication", href: "/services" },
+                    { label: "Glass Work", href: "/services" },
+                    { label: "UPVC Solutions", href: "/services" },
+                    { label: "Steel Fabrication", href: "/services" },
+                    { label: "Custom Works", href: "/services" },
                   ]
               ).map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
                   >
-                    {item.label}
+                    <span className="h-1 w-1 rounded-full bg-white/50" />
+                    <span className="truncate">{item.label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A7A9AC] mb-5">
+          {/* Contact Us */}
+          <div className="lg:col-span-3">
+            <h3 className="text-sm font-semibold text-white mb-4">
               {t.footer.contact}
             </h3>
-            <ul className="space-y-3 text-sm text-[#E5E7EB]">
+            <ul className="space-y-2.5 text-[13px] text-[#C5CAD1]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#A7A9AC] shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-white/80 shrink-0 mt-0.5" />
                 <span>{settings.address || settings.city || t.brand.location}</span>
               </li>
               {settings.phone && (
                 <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-[#A7A9AC] shrink-0" />
-                  <a href={`tel:${settings.phone}`} className="hover:text-white">
+                  <Phone className="h-4 w-4 text-white/80 shrink-0" />
+                  <a href={`tel:${settings.phone}`} className="hover:text-white tabular-nums">
                     {settings.phone}
                   </a>
                 </li>
               )}
               {settings.email && (
                 <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-[#A7A9AC] shrink-0" />
-                  <a href={`mailto:${settings.email}`} className="hover:text-white">
+                  <Mail className="h-4 w-4 text-white/80 shrink-0" />
+                  <a href={`mailto:${settings.email}`} className="hover:text-white truncate">
                     {settings.email}
                   </a>
                 </li>
               )}
               {settings.businessHours && (
                 <li className="flex items-start gap-2.5">
-                  <Clock className="h-4 w-4 text-[#A7A9AC] shrink-0 mt-0.5" />
+                  <Clock className="h-4 w-4 text-white/80 shrink-0 mt-0.5" />
                   <span>{settings.businessHours}</span>
                 </li>
               )}
             </ul>
+          </div>
 
-            {socials.length > 0 && (
-              <div className="mt-5 pt-4 border-t border-[#242424]">
-                <p className="text-[11px] uppercase tracking-wider text-[#A7A9AC] mb-2">
-                  {t.footer.followUs}
-                </p>
-                <div className="flex flex-wrap gap-3 text-xs text-[#E5E7EB]">
-                  {socials.map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-white underline-offset-4 hover:underline"
-                    >
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
+          {/* Map card */}
+          <div className="lg:col-span-2">
+            {embedUrl ? (
+              <div className="overflow-hidden rounded-lg border border-white/15 bg-white h-28">
+                <iframe
+                  src={embedUrl}
+                  title={`${settings.businessName} location map`}
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
+            ) : (
+              <a
+                href={mapHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative flex h-28 w-full items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-[#EEF1F4] text-[#111214] shadow-sm transition-transform hover:scale-[1.02]"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(28deg, transparent 42%, #ffffff 42% 46%, transparent 46%), linear-gradient(-38deg, transparent 30%, #dce4ec 30% 35%, transparent 35%), linear-gradient(90deg, transparent 60%, #e4e9ee 60% 64%, transparent 64%), radial-gradient(circle at 22% 72%, #d4ead7 0 22%, transparent 23%)",
+                }}
+              >
+                <div className="relative z-10 flex flex-col items-center rounded-md bg-white/95 px-2.5 py-1.5 shadow text-center">
+                  <div className="flex items-center gap-1 text-[10px] font-bold text-[#111214]">
+                    <MapPin className="h-3.5 w-3.5 text-[#DC2626] fill-[#DC2626]/20" />
+                    <span>Janakpur</span>
+                  </div>
+                  <span className="mt-0.5 inline-flex items-center gap-0.5 text-[9px] font-medium text-[#4B5058] group-hover:text-[#111214]">
+                    Open Map <ExternalLink className="h-2.5 w-2.5" />
+                  </span>
+                </div>
+              </a>
             )}
           </div>
         </div>
       </div>
 
-      <div className="border-t border-[#242424]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A7A9AC]">
+      <div className="border-t border-white/10">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#8E95A0]">
           <p>
             © {year} {settings.businessName}. {t.footer.rights}
           </p>

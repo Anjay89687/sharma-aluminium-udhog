@@ -53,10 +53,10 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="rounded-sm border border-[#DADDE1] bg-white p-8 text-center">
-        <CheckCircle2 className="h-10 w-10 text-[#111111] mx-auto mb-3" />
-        <h3 className="text-lg font-semibold text-[#111111]">{t.contact.sentTitle}</h3>
-        <p className="mt-2 text-sm text-[#52555A]">{t.contact.sentMessage}</p>
+      <div className="rounded-2xl border border-line bg-white p-8 text-center">
+        <CheckCircle2 className="h-10 w-10 text-ink mx-auto mb-3" />
+        <h3 className="text-lg font-semibold text-ink">{t.contact.sentTitle}</h3>
+        <p className="mt-2 text-sm text-body">{t.contact.sentMessage}</p>
         <Button variant="outline" className="mt-5" onClick={() => setSent(false)}>
           Send Another Message
         </Button>
@@ -67,9 +67,9 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-sm border border-[#DADDE1] bg-white p-6 sm:p-8 space-y-5"
+      className="rounded-2xl border border-line bg-white p-6 sm:p-8 space-y-5"
     >
-      <h2 className="text-xl font-semibold text-[#111111]">{t.contact.formTitle}</h2>
+      <h2 className="text-xl font-semibold text-ink">{t.contact.formTitle}</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="space-y-2">

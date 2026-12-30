@@ -1,7 +1,11 @@
 import { Header } from "@/components/public/Header";
 import { Footer } from "@/components/public/Footer";
 import { FloatingWhatsApp } from "@/components/public/FloatingWhatsApp";
-import { getPublicSettings, getPublishedServices } from "@/lib/queries";
+import {
+  getActiveCategories,
+  getPublicSettings,
+  getPublishedServices,
+} from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -10,9 +14,10 @@ export default async function PublicLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [settings, services] = await Promise.all([
+  const [settings, services, categories] = await Promise.all([
     getPublicSettings(),
     getPublishedServices(),
+    getActiveCategories(),
   ]);
 
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -40,7 +45,7 @@ export default async function PublicLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
-      <Header settings={settings} />
+      <Header settings={settings} categories={categories} />
       <div className="flex-1">{children}</div>
       <Footer settings={settings} services={services} />
       <FloatingWhatsApp settings={settings} />

@@ -66,13 +66,13 @@ export function AdminShell({
   }
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#111111] text-white border-r border-[#242424]">
-      <div className="flex h-[70px] items-center justify-between px-5 border-b border-[#242424]">
+    <div className="flex h-full flex-col surface-deep text-white border-r border-deep-line">
+      <div className="flex h-[70px] items-center justify-between px-5 border-b border-deep-line">
         <BrandLogo businessName="SAU Admin" variant="light" href="/admin" />
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden text-[#A7A9AC] hover:text-white cursor-pointer"
+          className="lg:hidden text-subtle hover:text-white cursor-pointer"
           aria-label="Close sidebar"
         >
           <X className="h-5 w-5" />
@@ -91,10 +91,10 @@ export function AdminShell({
               href={item.href}
               onClick={() => setSidebarOpen(false)}
               className={cn(
-                "flex items-center gap-3 rounded-sm px-3 py-2.5 text-[13px] font-medium transition-colors",
+                "flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors",
                 active
-                  ? "bg-white text-[#111111]"
-                  : "text-[#A7A9AC] hover:bg-[#242424] hover:text-white"
+                  ? "bg-accent text-accent-foreground"
+                  : "text-subtle hover:bg-deep-raised hover:text-white"
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -104,11 +104,11 @@ export function AdminShell({
         })}
       </nav>
 
-      <div className="border-t border-[#242424] p-3 space-y-1">
+      <div className="border-t border-deep-line p-3 space-y-1">
         <Link
           href="/"
           target="_blank"
-          className="flex items-center gap-3 rounded-sm px-3 py-2 text-xs text-[#A7A9AC] hover:bg-[#242424] hover:text-white"
+          className="flex items-center gap-3 rounded-lg px-3 py-2 text-xs text-subtle hover:bg-deep-raised hover:text-white"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           <span>View Public Website</span>
@@ -116,7 +116,7 @@ export function AdminShell({
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-sm px-3 py-2 text-xs font-medium text-red-300 hover:bg-red-950/50 hover:text-red-200 cursor-pointer"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-red-300 hover:bg-red-950/50 hover:text-red-200 cursor-pointer"
         >
           <LogOut className="h-4 w-4" />
           <span>Logout</span>
@@ -126,7 +126,7 @@ export function AdminShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F7F7] flex">
+    <div className="min-h-screen bg-tint flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
         {sidebarContent}
@@ -137,7 +137,7 @@ export function AdminShell({
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="w-64 h-full">{sidebarContent}</div>
           <div
-            className="flex-1 bg-black/60"
+            className="flex-1 bg-deep/60"
             onClick={() => setSidebarOpen(false)}
           />
         </div>
@@ -145,25 +145,25 @@ export function AdminShell({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-[70px] items-center justify-between border-b border-[#DADDE1] bg-white px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-[70px] items-center justify-between border-b border-line bg-white px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#DADDE1] text-[#111111] cursor-pointer"
+              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink cursor-pointer"
               aria-label="Open menu"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <span className="text-sm font-medium text-[#52555A] hidden sm:inline">
+            <span className="text-sm font-medium text-body hidden sm:inline">
               Sharma Aluminium Udhog · Management Console
             </span>
           </div>
 
           <div className="flex items-center gap-3 text-right">
             <div>
-              <p className="text-xs font-semibold text-[#111111]">{session.name}</p>
-              <p className="text-[11px] uppercase tracking-wider text-[#A7A9AC]">
+              <p className="text-xs font-semibold text-ink">{session.name}</p>
+              <p className="text-[11px] uppercase tracking-wider text-subtle">
                 {session.role.replace("_", " ")}
               </p>
             </div>

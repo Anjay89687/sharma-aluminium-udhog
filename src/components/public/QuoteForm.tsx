@@ -156,15 +156,15 @@ export function QuoteForm({
       `Hello ${settings.businessName}, I submitted a quotation request (Ref: ${submitted.reference}) for ${submitted.serviceCategory}. Please share the next steps.`
     );
     return (
-      <div className="rounded-sm border border-[#DADDE1] bg-white p-10 text-center max-w-xl mx-auto">
-        <CheckCircle2 className="h-12 w-12 text-[#111111] mx-auto mb-5" />
-        <h2 className="text-2xl font-semibold text-[#111111]">{t.quote.successTitle}</h2>
-        <p className="mt-3 text-sm text-[#52555A]">{t.quote.successSubtitle}</p>
-        <div className="mt-6 rounded-sm border border-[#DADDE1] bg-[#F7F7F7] p-4">
-          <p className="text-[11px] uppercase tracking-widest text-[#52555A]">
+      <div className="rounded-2xl border border-line bg-white p-10 text-center max-w-xl mx-auto">
+        <CheckCircle2 className="h-12 w-12 text-ink mx-auto mb-5" />
+        <h2 className="text-2xl font-semibold text-ink">{t.quote.successTitle}</h2>
+        <p className="mt-3 text-sm text-body">{t.quote.successSubtitle}</p>
+        <div className="mt-6 rounded-lg border border-line bg-tint p-4">
+          <p className="text-[11px] uppercase tracking-widest text-body">
             {t.quote.referenceLabel}
           </p>
-          <p className="mt-1 text-xl font-semibold tracking-wider text-[#111111] tabular-nums">
+          <p className="mt-1 text-xl font-semibold tracking-wider text-ink tabular-nums">
             {submitted.reference}
           </p>
         </div>
@@ -174,7 +174,7 @@ export function QuoteForm({
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-sm bg-[#111111] px-6 text-sm font-medium text-white hover:bg-[#242424]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-white hover:bg-primary-hover"
             >
               <MessageCircle className="h-4 w-4" />
               {t.quote.whatsappAction}
@@ -198,7 +198,7 @@ export function QuoteForm({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-sm border border-[#DADDE1] bg-white p-6 sm:p-10 space-y-6"
+      className="rounded-2xl border border-line bg-white p-6 sm:p-10 space-y-6"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
@@ -324,20 +324,20 @@ export function QuoteForm({
         <div className="space-y-2">
           <Label>{t.quote.referenceImage} ({t.common.optional})</Label>
           {refImage ? (
-            <div className="relative h-28 w-44 rounded-sm border border-[#DADDE1] overflow-hidden bg-[#F7F7F7]">
+            <div className="relative h-28 w-44 rounded-2xl border border-line overflow-hidden bg-tint">
               <Image src={refImage.url} alt="Reference upload" fill className="object-cover" />
               <button
                 type="button"
                 onClick={() => setRefImage(null)}
-                className="absolute top-1.5 right-1.5 rounded-sm bg-black/70 p-1 text-white cursor-pointer"
+                className="absolute top-1.5 right-1.5 rounded-lg bg-deep/70 p-1 text-white cursor-pointer"
                 aria-label="Remove image"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
           ) : (
-            <label className="flex cursor-pointer items-center gap-3 rounded-sm border border-dashed border-[#DADDE1] bg-[#F7F7F7] px-4 py-3 text-sm text-[#52555A] hover:border-[#111111] transition-colors">
-              <Upload className="h-4 w-4 text-[#111111]" />
+            <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-line bg-tint px-4 py-3 text-sm text-body hover:border-primary transition-colors">
+              <Upload className="h-4 w-4 text-ink" />
               <span>{uploading ? "Uploading..." : t.quote.uploadHint}</span>
               <input
                 type="file"

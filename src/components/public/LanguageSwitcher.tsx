@@ -8,7 +8,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-sm border border-[#DADDE1] bg-[#F7F7F7] p-0.5 text-[11px] font-medium",
+        "inline-flex items-center rounded-lg border border-line bg-tint p-0.5 text-[11px] font-medium",
         className
       )}
       role="group"
@@ -18,8 +18,8 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         type="button"
         onClick={() => setLocale("en")}
         className={cn(
-          "px-2 py-1 rounded-[2px] transition-colors cursor-pointer",
-          locale === "en" ? "bg-[#111111] text-white" : "text-[#52555A] hover:text-[#111111]"
+          "px-2 py-1 rounded-md transition-colors cursor-pointer",
+          locale === "en" ? "bg-primary text-white" : "text-body hover:text-ink"
         )}
       >
         EN
@@ -28,8 +28,8 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         type="button"
         onClick={() => setLocale("ne")}
         className={cn(
-          "px-2 py-1 rounded-[2px] transition-colors cursor-pointer",
-          locale === "ne" ? "bg-[#111111] text-white" : "text-[#52555A] hover:text-[#111111]"
+          "px-2 py-1 rounded-md transition-colors cursor-pointer",
+          locale === "ne" ? "bg-primary text-white" : "text-body hover:text-ink"
         )}
       >
         नेपाली

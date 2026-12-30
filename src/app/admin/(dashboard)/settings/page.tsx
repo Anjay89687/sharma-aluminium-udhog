@@ -62,13 +62,13 @@ export default function AdminSettingsPage() {
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-semibold text-[#111111]">Business Settings</h1>
-        <p className="text-sm text-[#52555A]">
+        <h1 className="text-2xl font-semibold text-ink">Business Settings</h1>
+        <p className="text-sm text-body">
           All contact details, WhatsApp number, logo, and social links update dynamically across the site.
         </p>
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white p-6 space-y-5">
+      <div className="rounded-2xl border border-line bg-white p-6 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <Label>Business Name *</Label>
@@ -127,8 +127,8 @@ export default function AdminSettingsPage() {
         </div>
       </div>
 
-      <div className="rounded-sm border border-[#DADDE1] bg-white p-6 space-y-4">
-        <h2 className="text-base font-semibold text-[#111111]">Social Links</h2>
+      <div className="rounded-2xl border border-line bg-white p-6 space-y-4">
+        <h2 className="text-base font-semibold text-ink">Social Links</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <Label>Facebook URL</Label>

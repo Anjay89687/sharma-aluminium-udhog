@@ -68,9 +68,9 @@ export function ProductsCatalogClient({
   return (
     <div>
       {/* Filter Toolbar */}
-      <div className="mb-10 flex flex-col md:flex-row gap-4 rounded-sm border border-[#DADDE1] bg-[#F7F7F7] p-4">
+      <div className="mb-10 flex flex-col md:flex-row gap-4 rounded-lg border border-line bg-tint p-4">
         <div className="relative flex-1">
-          <Search className="h-4 w-4 text-[#A7A9AC] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="h-4 w-4 text-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
           <Input
             value={search}
             onChange={(e) => {
@@ -124,10 +124,10 @@ export function ProductsCatalogClient({
               setCategory("all");
               setPage(1);
             }}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-sm border transition-colors cursor-pointer ${
+            className={`px-3.5 py-1.5 text-xs font-medium rounded-full border transition-colors cursor-pointer ${
               category === "all"
-                ? "bg-[#111111] text-white border-[#111111]"
-                : "bg-white text-[#52555A] border-[#DADDE1] hover:border-[#111111]"
+                ? "bg-primary text-white border-primary"
+                : "bg-white text-body border-line hover:border-primary"
             }`}
           >
             {t.products.allCategories}
@@ -140,10 +140,10 @@ export function ProductsCatalogClient({
                 setCategory(cat.slug);
                 setPage(1);
               }}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-sm border transition-colors cursor-pointer ${
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-full border transition-colors cursor-pointer ${
                 category === cat.slug
-                  ? "bg-[#111111] text-white border-[#111111]"
-                  : "bg-white text-[#52555A] border-[#DADDE1] hover:border-[#111111]"
+                  ? "bg-primary text-white border-primary"
+                  : "bg-white text-body border-line hover:border-primary"
               }`}
             >
               {locale === "ne" && cat.nameNe ? cat.nameNe : cat.name}
@@ -156,7 +156,7 @@ export function ProductsCatalogClient({
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-96 rounded-sm bg-[#F7F7F7] border border-[#E5E7EB] animate-pulse" />
+            <div key={i} className="h-96 rounded-lg bg-tint border border-line-soft animate-pulse" />
           ))}
         </div>
       ) : products.length > 0 ? (
@@ -178,7 +178,7 @@ export function ProductsCatalogClient({
                 <ChevronLeft className="h-4 w-4" />
                 {t.products.previous}
               </Button>
-              <span className="text-xs font-medium text-[#52555A]">
+              <span className="text-xs font-medium text-body">
                 {t.products.pageOf} {page} / {totalPages}
               </span>
               <Button
@@ -194,9 +194,9 @@ export function ProductsCatalogClient({
           )}
         </>
       ) : (
-        <div className="rounded-sm border border-dashed border-[#DADDE1] bg-[#F7F7F7] px-8 py-16 text-center">
-          <p className="text-base font-medium text-[#111111]">{t.products.noProducts}</p>
-          <p className="mt-2 text-sm text-[#52555A] max-w-lg mx-auto">
+        <div className="rounded-2xl border border-dashed border-line bg-tint px-8 py-16 text-center">
+          <p className="text-base font-medium text-ink">{t.products.noProducts}</p>
+          <p className="mt-2 text-sm text-body max-w-lg mx-auto">
             {t.products.noProductsHint}
           </p>
         </div>

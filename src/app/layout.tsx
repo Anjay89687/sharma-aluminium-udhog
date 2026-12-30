@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_Devanagari } from "next/font/google";
+import { Anek_Latin, Hanken_Grotesk, Noto_Sans_Devanagari } from "next/font/google";
 import { Toaster } from "sonner";
 import { LanguageProvider } from "@/lib/i18n/context";
 import { LocalChangeSelector } from "@/components/dev/LocalChangeSelector";
 import { getPublicSettings } from "@/lib/queries";
 import "./globals.css";
 
-const inter = Inter({
+const body = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-body",
+  display: "swap",
+});
+
+const heading = Anek_Latin({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -60,8 +67,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${devanagari.variable}`}>
-      <body className="min-h-screen bg-white text-[#111111] antialiased">
+    <html lang="en" className={`${body.variable} ${heading.variable} ${devanagari.variable}`}>
+      <body className="min-h-screen bg-white text-ink antialiased">
         <LanguageProvider>
           {children}
           <Toaster position="top-right" richColors />
