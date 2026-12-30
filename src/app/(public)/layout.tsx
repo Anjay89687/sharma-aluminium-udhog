@@ -45,7 +45,7 @@ export default async function PublicLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
-      <Header settings={settings} categories={categories} />
+      <Header settings={settings} categories={categories} services={services} />
       <div className="flex-1">{children}</div>
       <Footer settings={settings} services={services} />
       <FloatingWhatsApp settings={settings} />

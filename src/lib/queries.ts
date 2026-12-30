@@ -7,6 +7,29 @@ import { GalleryItem } from "@/models/GalleryItem";
 import { Testimonial } from "@/models/Testimonial";
 import { WebsiteSettings } from "@/models/WebsiteSettings";
 
+export interface HeroSlideDTO {
+  image: string;
+  eyebrow: string;
+  headline: string;
+  headlineNe: string;
+  highlight: string;
+  highlightNe: string;
+  subtext: string;
+  subtextNe: string;
+}
+
+export interface SimpleLabelDTO {
+  title: string;
+  titleNe: string;
+}
+
+export interface ProcessStepDTO {
+  title: string;
+  titleNe: string;
+  subtitle: string;
+  subtitleNe: string;
+}
+
 export interface PublicSettings {
   businessName: string;
   tagline: string;
@@ -28,14 +51,28 @@ export interface PublicSettings {
   heroEyebrow: string;
   heroHeadline: string;
   heroHeadlineNe: string;
+  heroHeadlineHighlight: string;
+  heroHeadlineHighlightNe: string;
   heroSubtext: string;
   heroSubtextNe: string;
   heroImageUrl: string;
+  heroSlides: HeroSlideDTO[];
+  heroTrustItems: SimpleLabelDTO[];
   aboutTitle: string;
   aboutTitleNe: string;
   aboutBody: string;
   aboutBodyNe: string;
   aboutImageUrl: string;
+  aboutBadgeValue: string;
+  aboutBadgeLabel: string;
+  aboutHighlights: SimpleLabelDTO[];
+  workingProcess: ProcessStepDTO[];
+  ctaTitle: string;
+  ctaTitleNe: string;
+  ctaHighlight: string;
+  ctaHighlightNe: string;
+  ctaSubtitle: string;
+  ctaSubtitleNe: string;
   whyChooseUs: Array<{
     title: string;
     titleNe: string;
@@ -69,21 +106,51 @@ export const DEFAULT_SETTINGS: PublicSettings = {
     "Aluminium fabrication, glass installations, UPVC systems, and architectural interior/exterior solutions in Janakpur, Madhesh Province, Nepal.",
   footerContent:
     "Custom architectural aluminium fabrication and glass solutions built to exact project specifications.",
-  heroEyebrow: "Janakpur, Madhesh Province, Nepal",
-  heroHeadline: "Precision Aluminium Solutions. Built to Last.",
-  heroHeadlineNe: "सटीक आल्मुनियम समाधान। टिकाउ निर्माण।",
+  heroEyebrow: "ALUMINIUM  |  GLASS  |  UPVC  |  FABRICATION",
+  heroHeadline: "Precision Aluminium Solutions.",
+  heroHeadlineNe: "सटीक आल्मुनियम समाधान।",
+  heroHeadlineHighlight: "Built to Last.",
+  heroHeadlineHighlightNe: "टिकाउ निर्माण।",
   heroSubtext:
     "Premium aluminium fabrication, glass installations and architectural solutions designed for modern spaces.",
   heroSubtextNe:
     "आधुनिक आवासीय तथा व्यावसायिक स्थानका लागि गुणस्तरीय आल्मुनियम फ्याब्रिकेसन, ग्लास जडान र आर्किटेक्चरल समाधान।",
   heroImageUrl: "/images/hero-aluminium.jpg",
-  aboutTitle: "Architectural Aluminium & Glass Craftsmanship",
-  aboutTitleNe: "आर्किटेक्चरल आल्मुनियम र ग्लास कार्य",
+  heroSlides: [],
+  heroTrustItems: [
+    { title: "Durable & Reliable", titleNe: "टिकाउ र भरपर्दो" },
+    { title: "Custom Fabrication", titleNe: "कस्टम निर्माण" },
+    { title: "Professional Installation", titleNe: "दक्ष जडान" },
+  ],
+  aboutTitle: "Sharma Aluminium Udhog",
+  aboutTitleNe: "शर्मा आल्मुनियम उद्योग",
   aboutBody:
-    "Sharma Aluminium Udhog delivers custom aluminium fabrication, architectural glass installations, UPVC window and door systems, and interior/exterior metal solutions for homes, offices, and commercial properties in Janakpur and across Madhesh Province, Nepal.",
+    "A trusted name in aluminium fabrication and glass solutions in Janakpur. We provide high-quality aluminium, glass, UPVC and custom fabrication works for residential, commercial and industrial projects.",
   aboutBodyNe:
     "Sharma Aluminium Udhog ले जनकपुर तथा मधेश प्रदेश, नेपालमा घर, कार्यालय र व्यावसायिक भवनहरूका लागि कस्टम आल्मुनियम फ्याब्रिकेसन, आर्किटेक्चरल ग्लास जडान, UPVC झ्याल-ढोका र इन्टेरियर/एक्सटेरियर समाधानहरू प्रदान गर्दछ।",
   aboutImageUrl: "/images/service-windows.jpg",
+  aboutBadgeValue: "Janakpur",
+  aboutBadgeLabel: "Custom Fabrication",
+  aboutHighlights: [
+    { title: "Quality Materials", titleNe: "गुणस्तरीय सामग्री" },
+    { title: "Skilled Team", titleNe: "दक्ष टोली" },
+    { title: "Customer Support", titleNe: "ग्राहक सहयोग" },
+  ],
+  workingProcess: [
+    { title: "1. Inquiry", titleNe: "१. सोधपुछ", subtitle: "Share Your Requirement", subtitleNe: "आवश्यकता पठाउनुहोस्" },
+    { title: "2. Discussion", titleNe: "२. छलफल", subtitle: "Project & Design", subtitleNe: "प्रोजेक्ट र डिजाइन" },
+    { title: "3. Measurement", titleNe: "३. नापजाँच", subtitle: "On-Site / As Needed", subtitleNe: "साइटमा नाप" },
+    { title: "4. Quotation", titleNe: "४. कोटेशन", subtitle: "Get Best Estimate", subtitleNe: "सही अनुमान प्राप्त गर्नुहोस्" },
+    { title: "5. Fabrication", titleNe: "५. निर्माण", subtitle: "In Our Workshop", subtitleNe: "हाम्रो वर्कशपमा" },
+    { title: "6. Installation", titleNe: "६. जडान", subtitle: "Professional Setup", subtitleNe: "व्यावसायिक जडान" },
+  ],
+  ctaTitle: "Need a",
+  ctaTitleNe: "के तपाईंलाई",
+  ctaHighlight: "Custom Solution?",
+  ctaHighlightNe: "कस्टम समाधान चाहिन्छ?",
+  ctaSubtitle: "Get a free quotation for your aluminium, glass or fabrication project today.",
+  ctaSubtitleNe:
+    "तपाईंको आल्मुनियम, ग्लास वा फ्याब्रिकेसन परियोजनाको लागि आजै निःशुल्क कोटेशन लिनुहोस्।",
   whyChooseUs: [
     {
       title: "Material Quality",
@@ -137,6 +204,20 @@ export async function getPublicSettings(): Promise<PublicSettings> {
     return {
       ...DEFAULT_SETTINGS,
       ...serializeDoc(doc),
+      heroSlides:
+        Array.isArray(doc.heroSlides) ? serializeDoc(doc.heroSlides) : DEFAULT_SETTINGS.heroSlides,
+      heroTrustItems:
+        Array.isArray(doc.heroTrustItems) && doc.heroTrustItems.length > 0
+          ? serializeDoc(doc.heroTrustItems)
+          : DEFAULT_SETTINGS.heroTrustItems,
+      aboutHighlights:
+        Array.isArray(doc.aboutHighlights) && doc.aboutHighlights.length > 0
+          ? serializeDoc(doc.aboutHighlights)
+          : DEFAULT_SETTINGS.aboutHighlights,
+      workingProcess:
+        Array.isArray(doc.workingProcess) && doc.workingProcess.length > 0
+          ? serializeDoc(doc.workingProcess)
+          : DEFAULT_SETTINGS.workingProcess,
       whyChooseUs:
         Array.isArray(doc.whyChooseUs) && doc.whyChooseUs.length > 0
           ? serializeDoc(doc.whyChooseUs)

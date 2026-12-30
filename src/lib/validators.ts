@@ -1,17 +1,17 @@
 import { z } from "zod";
 
 export const loginSchema = z.object({
-  email: z.string().trim().email("Please enter a valid email address."),
-  password: z.string().min(6, "Password must be at least 6 characters."),
+  email: z.string().trim().min(1, "Please enter your Admin ID or email."),
+  password: z.string().min(4, "Password must be at least 4 characters."),
 });
 
 export const profileUpdateSchema = z.object({
   name: z.string().trim().min(2).max(100),
-  email: z.string().trim().email(),
+  email: z.string().trim().min(2).max(140),
   currentPassword: z.string().optional(),
   newPassword: z
     .string()
-    .min(8, "New password must be at least 8 characters.")
+    .min(4, "New password must be at least 4 characters.")
     .optional()
     .or(z.literal("")),
 });
@@ -222,14 +222,64 @@ export const settingsSchema = z.object({
   heroEyebrow: z.string().trim().max(140).optional(),
   heroHeadline: z.string().trim().max(200).optional(),
   heroHeadlineNe: z.string().trim().max(260).optional(),
+  heroHeadlineHighlight: z.string().trim().max(120).optional(),
+  heroHeadlineHighlightNe: z.string().trim().max(160).optional(),
   heroSubtext: z.string().trim().max(400).optional(),
   heroSubtextNe: z.string().trim().max(500).optional(),
   heroImageUrl: z.string().trim().optional(),
+  heroSlides: z
+    .array(
+      z.object({
+        image: z.string().trim().min(1),
+        eyebrow: z.string().trim().max(160).optional().default(""),
+        headline: z.string().trim().min(1).max(200),
+        headlineNe: z.string().trim().max(240).optional().default(""),
+        highlight: z.string().trim().max(120).optional().default(""),
+        highlightNe: z.string().trim().max(160).optional().default(""),
+        subtext: z.string().trim().max(400).optional().default(""),
+        subtextNe: z.string().trim().max(500).optional().default(""),
+      })
+    )
+    .optional(),
+  heroTrustItems: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1).max(80),
+        titleNe: z.string().trim().max(100).optional().default(""),
+      })
+    )
+    .optional(),
   aboutTitle: z.string().trim().max(180).optional(),
   aboutTitleNe: z.string().trim().max(220).optional(),
   aboutBody: z.string().trim().max(4000).optional(),
   aboutBodyNe: z.string().trim().max(5000).optional(),
   aboutImageUrl: z.string().trim().optional(),
+  aboutBadgeValue: z.string().trim().max(40).optional(),
+  aboutBadgeLabel: z.string().trim().max(100).optional(),
+  aboutHighlights: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1).max(80),
+        titleNe: z.string().trim().max(100).optional().default(""),
+      })
+    )
+    .optional(),
+  workingProcess: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1).max(80),
+        titleNe: z.string().trim().max(100).optional().default(""),
+        subtitle: z.string().trim().max(120).optional().default(""),
+        subtitleNe: z.string().trim().max(160).optional().default(""),
+      })
+    )
+    .optional(),
+  ctaTitle: z.string().trim().max(120).optional(),
+  ctaTitleNe: z.string().trim().max(160).optional(),
+  ctaHighlight: z.string().trim().max(120).optional(),
+  ctaHighlightNe: z.string().trim().max(160).optional(),
+  ctaSubtitle: z.string().trim().max(300).optional(),
+  ctaSubtitleNe: z.string().trim().max(360).optional(),
   whyChooseUs: z
     .array(
       z.object({

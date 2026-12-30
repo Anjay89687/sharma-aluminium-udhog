@@ -7,6 +7,29 @@ export interface IWhyChooseItem {
   descriptionNe: string;
 }
 
+export interface IHeroSlide {
+  image: string;
+  eyebrow: string;
+  headline: string;
+  headlineNe: string;
+  highlight: string;
+  highlightNe: string;
+  subtext: string;
+  subtextNe: string;
+}
+
+export interface ISimpleLabelItem {
+  title: string;
+  titleNe: string;
+}
+
+export interface IProcessStepItem {
+  title: string;
+  titleNe: string;
+  subtitle: string;
+  subtitleNe: string;
+}
+
 export interface IWebsiteSettings extends Document {
   singletonKey: string;
   businessName: string;
@@ -30,14 +53,28 @@ export interface IWebsiteSettings extends Document {
   heroEyebrow: string;
   heroHeadline: string;
   heroHeadlineNe: string;
+  heroHeadlineHighlight: string;
+  heroHeadlineHighlightNe: string;
   heroSubtext: string;
   heroSubtextNe: string;
   heroImageUrl: string;
+  heroSlides: IHeroSlide[];
+  heroTrustItems: ISimpleLabelItem[];
   aboutTitle: string;
   aboutTitleNe: string;
   aboutBody: string;
   aboutBodyNe: string;
   aboutImageUrl: string;
+  aboutBadgeValue: string;
+  aboutBadgeLabel: string;
+  aboutHighlights: ISimpleLabelItem[];
+  workingProcess: IProcessStepItem[];
+  ctaTitle: string;
+  ctaTitleNe: string;
+  ctaHighlight: string;
+  ctaHighlightNe: string;
+  ctaSubtitle: string;
+  ctaSubtitleNe: string;
   whyChooseUs: IWhyChooseItem[];
   seoTitle: string;
   seoDescription: string;
@@ -53,6 +90,38 @@ const WhyItemSchema = new Schema<IWhyChooseItem>(
     titleNe: { type: String, default: "", trim: true },
     description: { type: String, required: true, trim: true },
     descriptionNe: { type: String, default: "", trim: true },
+  },
+  { _id: false }
+);
+
+const HeroSlideSchema = new Schema<IHeroSlide>(
+  {
+    image: { type: String, required: true, trim: true },
+    eyebrow: { type: String, default: "", trim: true },
+    headline: { type: String, required: true, trim: true },
+    headlineNe: { type: String, default: "", trim: true },
+    highlight: { type: String, default: "", trim: true },
+    highlightNe: { type: String, default: "", trim: true },
+    subtext: { type: String, default: "", trim: true },
+    subtextNe: { type: String, default: "", trim: true },
+  },
+  { _id: false }
+);
+
+const SimpleLabelSchema = new Schema<ISimpleLabelItem>(
+  {
+    title: { type: String, required: true, trim: true },
+    titleNe: { type: String, default: "", trim: true },
+  },
+  { _id: false }
+);
+
+const ProcessStepSchema = new Schema<IProcessStepItem>(
+  {
+    title: { type: String, required: true, trim: true },
+    titleNe: { type: String, default: "", trim: true },
+    subtitle: { type: String, default: "", trim: true },
+    subtitleNe: { type: String, default: "", trim: true },
   },
   { _id: false }
 );
@@ -89,18 +158,32 @@ const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
     footerContent: {
       type: String,
       default:
-        "Custom architectural aluminium fabrication and glass solutions built to exact project specifications.",
+        "Complete aluminium, glass, UPVC and custom fabrication solutions in Janakpur.",
       trim: true,
     },
-    heroEyebrow: { type: String, default: "Janakpur, Madhesh Province, Nepal", trim: true },
+    heroEyebrow: {
+      type: String,
+      default: "ALUMINIUM  |  GLASS  |  UPVC  |  FABRICATION",
+      trim: true,
+    },
     heroHeadline: {
       type: String,
-      default: "Precision Aluminium Solutions. Built to Last.",
+      default: "Precision Aluminium Solutions.",
       trim: true,
     },
     heroHeadlineNe: {
       type: String,
-      default: "सटीक आल्मुनियम समाधान। टिकाउ निर्माण।",
+      default: "सटीक आल्मुनियम समाधान।",
+      trim: true,
+    },
+    heroHeadlineHighlight: {
+      type: String,
+      default: "Built to Last.",
+      trim: true,
+    },
+    heroHeadlineHighlightNe: {
+      type: String,
+      default: "टिकाउ निर्माण।",
       trim: true,
     },
     heroSubtext: {
@@ -116,20 +199,29 @@ const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
       trim: true,
     },
     heroImageUrl: { type: String, default: "/images/hero-aluminium.jpg", trim: true },
+    heroSlides: { type: [HeroSlideSchema], default: [] },
+    heroTrustItems: {
+      type: [SimpleLabelSchema],
+      default: [
+        { title: "Durable & Reliable", titleNe: "टिकाउ र भरपर्दो" },
+        { title: "Custom Fabrication", titleNe: "कस्टम निर्माण" },
+        { title: "Professional Installation", titleNe: "दक्ष जडान" },
+      ],
+    },
     aboutTitle: {
       type: String,
-      default: "Architectural Aluminium & Glass Craftsmanship",
+      default: "Sharma Aluminium Udhog",
       trim: true,
     },
     aboutTitleNe: {
       type: String,
-      default: "आर्किटेक्चरल आल्मुनियम र ग्लास कार्य",
+      default: "शर्मा आल्मुनियम उद्योग",
       trim: true,
     },
     aboutBody: {
       type: String,
       default:
-        "Sharma Aluminium Udhog delivers custom aluminium fabrication, architectural glass installations, UPVC window and door systems, and interior/exterior metal solutions for homes, offices, and commercial properties in Janakpur and across Madhesh Province, Nepal. Every piece is measured, fabricated, and installed around your specific project requirements.",
+        "A trusted name in aluminium fabrication and glass solutions in Janakpur. We provide high-quality aluminium, glass, UPVC and custom fabrication works for residential, commercial and industrial projects.",
       trim: true,
     },
     aboutBodyNe: {
@@ -139,6 +231,41 @@ const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
       trim: true,
     },
     aboutImageUrl: { type: String, default: "/images/service-windows.jpg", trim: true },
+    aboutBadgeValue: { type: String, default: "Janakpur", trim: true },
+    aboutBadgeLabel: { type: String, default: "Custom Fabrication", trim: true },
+    aboutHighlights: {
+      type: [SimpleLabelSchema],
+      default: [
+        { title: "Quality Materials", titleNe: "गुणस्तरीय सामग्री" },
+        { title: "Skilled Team", titleNe: "दक्ष टोली" },
+        { title: "Customer Support", titleNe: "ग्राहक सहयोग" },
+      ],
+    },
+    workingProcess: {
+      type: [ProcessStepSchema],
+      default: [
+        { title: "1. Inquiry", titleNe: "१. सोधपुछ", subtitle: "Share Your Requirement", subtitleNe: "आवश्यकता पठाउनुहोस्" },
+        { title: "2. Discussion", titleNe: "२. छलफल", subtitle: "Project & Design", subtitleNe: "प्रोजेक्ट र डिजाइन" },
+        { title: "3. Measurement", titleNe: "३. नापजाँच", subtitle: "On-Site / As Needed", subtitleNe: "साइटमा नाप" },
+        { title: "4. Quotation", titleNe: "४. कोटेशन", subtitle: "Get Best Estimate", subtitleNe: "सही अनुमान प्राप्त गर्नुहोस्" },
+        { title: "5. Fabrication", titleNe: "५. निर्माण", subtitle: "In Our Workshop", subtitleNe: "हाम्रो वर्कशपमा" },
+        { title: "6. Installation", titleNe: "६. जडान", subtitle: "Professional Setup", subtitleNe: "व्यावसायिक जडान" },
+      ],
+    },
+    ctaTitle: { type: String, default: "Need a", trim: true },
+    ctaTitleNe: { type: String, default: "के तपाईंलाई", trim: true },
+    ctaHighlight: { type: String, default: "Custom Solution?", trim: true },
+    ctaHighlightNe: { type: String, default: "कस्टम समाधान चाहिन्छ?", trim: true },
+    ctaSubtitle: {
+      type: String,
+      default: "Get a free quotation for your aluminium, glass or fabrication project today.",
+      trim: true,
+    },
+    ctaSubtitleNe: {
+      type: String,
+      default: "तपाईंको आल्मुनियम, ग्लास वा फ्याब्रिकेसन परियोजनाको लागि आजै निःशुल्क कोटेशन लिनुहोस्।",
+      trim: true,
+    },
     whyChooseUs: {
       type: [WhyItemSchema],
       default: [

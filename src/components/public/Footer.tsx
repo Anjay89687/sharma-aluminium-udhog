@@ -6,6 +6,7 @@ import {
   Phone,
   Mail,
   Clock,
+  ChevronRight,
   ExternalLink,
 } from "lucide-react";
 import { BrandLogo } from "./Logo";
@@ -42,7 +43,7 @@ export function Footer({
   const embedUrl = safeUrl(settings.googleMapsEmbedUrl);
 
   return (
-    <footer className="bg-charcoal text-white">
+    <footer className="bg-[#0C1110] text-white">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
           {/* Brand */}
@@ -52,12 +53,12 @@ export function Footer({
               logoUrl={settings.logoUrl}
               variant="light"
             />
-            <p className="text-[13px] text-mist leading-relaxed max-w-xs">
+            <p className="text-[13px] text-[#B8C4C0] leading-relaxed max-w-xs">
               {settings.footerContent ||
                 "Complete aluminium, glass, UPVC and custom fabrication solutions in Janakpur."}
             </p>
             {socials.length > 0 && (
-              <div className="flex items-center gap-3 pt-1">
+              <div className="flex items-center gap-2.5 pt-1">
                 {socials.map(({ label, url, Icon }) => (
                   <a
                     key={label}
@@ -65,7 +66,7 @@ export function Footer({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/80 hover:bg-white hover:text-ink transition-colors"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/85 hover:bg-[#F47A16] hover:border-[#F47A16] hover:text-white transition-colors"
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </a>
@@ -77,7 +78,7 @@ export function Footer({
           {/* Quick Links */}
           <div className="lg:col-span-2">
             <h3 className="text-sm font-semibold text-white mb-4">Quick Links</h3>
-            <ul className="space-y-2 text-[13px] text-mist">
+            <ul className="space-y-2 text-[13px] text-[#CBD5D2]">
               {[
                 { href: "/", label: t.nav.home },
                 { href: "/about", label: t.nav.about },
@@ -88,9 +89,9 @@ export function Footer({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 hover:text-[#F47A16] transition-colors"
                   >
-                    <span className="h-1 w-1 rounded-full bg-white/50" />
+                    <ChevronRight className="h-3.5 w-3.5 text-[#F47A16]" />
                     {link.label}
                   </Link>
                 </li>
@@ -103,7 +104,7 @@ export function Footer({
             <h3 className="text-sm font-semibold text-white mb-4">
               {t.footer.services}
             </h3>
-            <ul className="space-y-2 text-[13px] text-mist">
+            <ul className="space-y-2 text-[13px] text-[#CBD5D2]">
               {(services.length > 0
                 ? services.slice(0, 5).map((s) => ({
                     label: locale === "ne" && s.nameNe ? s.nameNe : s.name,
@@ -120,9 +121,9 @@ export function Footer({
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 hover:text-[#F47A16] transition-colors"
                   >
-                    <span className="h-1 w-1 rounded-full bg-white/50" />
+                    <ChevronRight className="h-3.5 w-3.5 text-[#F47A16] shrink-0" />
                     <span className="truncate">{item.label}</span>
                   </Link>
                 </li>
@@ -135,14 +136,14 @@ export function Footer({
             <h3 className="text-sm font-semibold text-white mb-4">
               {t.footer.contact}
             </h3>
-            <ul className="space-y-2.5 text-[13px] text-mist">
+            <ul className="space-y-2.5 text-[13px] text-[#CBD5D2]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-white/80 shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-[#F47A16] shrink-0 mt-0.5" />
                 <span>{settings.address || settings.city || t.brand.location}</span>
               </li>
               {settings.phone && (
                 <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-white/80 shrink-0" />
+                  <Phone className="h-4 w-4 text-[#F47A16] shrink-0" />
                   <a href={`tel:${settings.phone}`} className="hover:text-white tabular-nums">
                     {settings.phone}
                   </a>
@@ -150,7 +151,7 @@ export function Footer({
               )}
               {settings.email && (
                 <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-white/80 shrink-0" />
+                  <Mail className="h-4 w-4 text-[#F47A16] shrink-0" />
                   <a href={`mailto:${settings.email}`} className="hover:text-white truncate">
                     {settings.email}
                   </a>
@@ -158,7 +159,7 @@ export function Footer({
               )}
               {settings.businessHours && (
                 <li className="flex items-start gap-2.5">
-                  <Clock className="h-4 w-4 text-white/80 shrink-0 mt-0.5" />
+                  <Clock className="h-4 w-4 text-[#F47A16] shrink-0 mt-0.5" />
                   <span>{settings.businessHours}</span>
                 </li>
               )}
@@ -182,18 +183,18 @@ export function Footer({
                 href={mapHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex h-28 w-full items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-tint text-ink shadow-sm transition-transform hover:scale-[1.02]"
+                className="group relative flex h-28 w-full items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-[#EEF1F0] text-[#11241F] shadow-sm transition-transform hover:scale-[1.02]"
                 style={{
                   backgroundImage:
-                    "linear-gradient(28deg, transparent 42%, #ffffff 42% 46%, transparent 46%), linear-gradient(-38deg, transparent 30%, #d6cebd 30% 35%, transparent 35%), linear-gradient(90deg, transparent 60%, #dfd7c7 60% 64%, transparent 64%), radial-gradient(circle at 22% 72%, #c3cdc4 0 22%, transparent 23%)",
+                    "linear-gradient(28deg, transparent 42%, #ffffff 42% 46%, transparent 46%), linear-gradient(-38deg, transparent 30%, #dbe4e1 30% 35%, transparent 35%), linear-gradient(90deg, transparent 60%, #e4ebe8 60% 64%, transparent 64%), radial-gradient(circle at 22% 72%, #d4ead7 0 22%, transparent 23%)",
                 }}
               >
                 <div className="relative z-10 flex flex-col items-center rounded-md bg-white/95 px-2.5 py-1.5 shadow text-center">
-                  <div className="flex items-center gap-1 text-[10px] font-bold text-ink">
-                    <MapPin className="h-3.5 w-3.5 text-[#FF6800] fill-[#FF6800]/20" />
+                  <div className="flex items-center gap-1 text-[10px] font-bold text-[#11241F]">
+                    <MapPin className="h-3.5 w-3.5 text-[#F47A16] fill-[#F47A16]/20" />
                     <span>Janakpur</span>
                   </div>
-                  <span className="mt-0.5 inline-flex items-center gap-0.5 text-[9px] font-medium text-body group-hover:text-ink">
+                  <span className="mt-0.5 inline-flex items-center gap-0.5 text-[9px] font-medium text-[#475450] group-hover:text-[#11322A]">
                     Open Map <ExternalLink className="h-2.5 w-2.5" />
                   </span>
                 </div>
@@ -204,7 +205,7 @@ export function Footer({
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#b9bab2]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#8E9C98]">
           <p>
             © {year} {settings.businessName}. {t.footer.rights}
           </p>
@@ -215,7 +216,7 @@ export function Footer({
             <Link href="/terms" className="hover:text-white transition-colors">
               {t.footer.terms}
             </Link>
-            <Link href="/admin" className="hover:text-white transition-colors">
+            <Link href="/admin" className="hover:text-[#F47A16] transition-colors font-medium">
               Admin
             </Link>
           </div>

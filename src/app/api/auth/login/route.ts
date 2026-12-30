@@ -46,12 +46,12 @@ export async function POST(request: Request) {
     });
 
     if (!admin) {
-      return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
+      return NextResponse.json({ error: "Invalid admin ID or password." }, { status: 401 });
     }
 
     const valid = await verifyPassword(parsed.data.password, admin.passwordHash);
     if (!valid) {
-      return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
+      return NextResponse.json({ error: "Invalid admin ID or password." }, { status: 401 });
     }
 
     admin.lastLoginAt = new Date();

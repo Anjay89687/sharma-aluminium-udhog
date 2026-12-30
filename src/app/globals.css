@@ -1,50 +1,47 @@
 @import "tailwindcss";
 
 /*
- * Brand palette: orange #ff6800, green #35483c, charcoal #292b28, cream #f3eee5.
- * Everything below derives from these four; change them here to recolour the site.
- * --subtle and --eyebrow switch automatically inside .surface-deep.
+ * Deep Forest Emerald & Vibrant Orange architectural palette
+ * matching the Sharma Aluminium Udhog brand identity.
  */
 :root {
-  --brand-orange: #ff6800;
-  --brand-green: #35483c;
-  --brand-charcoal: #292b28;
-  --brand-cream: #f3eee5;
-
-  --subtle: #5c6056;
-  --eyebrow: #a84200; /* orange, darkened so small text is readable on cream */
+  --subtle: #5d6864;
+  --eyebrow: #e06b0b;
 }
 
 @theme inline {
-  /* Green: standard buttons and dark sections */
-  --color-primary: var(--brand-green);
-  --color-primary-hover: #455c4e;
+  /* Deep forest emerald: headers, hero panel, dark banners, sidebar */
+  --color-primary: #11322a;
+  --color-primary-hover: #19473c;
   --color-primary-foreground: #ffffff;
-  --color-deep: var(--brand-green);
-  --color-deep-raised: #40584a;
-  --color-deep-line: #536b5d;
+  --color-deep: #11322a;
+  --color-deep-raised: #174137;
+  --color-deep-line: #23584b;
 
-  /* Orange: main calls to action, always with charcoal text */
-  --color-accent: var(--brand-orange);
-  --color-accent-hover: #ff8330;
-  --color-accent-foreground: var(--brand-charcoal);
+  /* Vibrant orange: primary CTAs, active pills, accents */
+  --color-accent: #f47a16;
+  --color-accent-hover: #e06b0b;
+  --color-accent-foreground: #ffffff;
 
-  /* Charcoal: top bar, footer, text */
-  --color-charcoal: var(--brand-charcoal);
-  --color-ink: var(--brand-charcoal);
-  --color-body: #4b4e47;
+  /* WhatsApp brand green */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe5b;
+
+  /* Text */
+  --color-ink: #11241f;
+  --color-body: #475450;
   --color-subtle: var(--subtle);
   --color-eyebrow: var(--eyebrow);
-  --color-mist: #e6e2d8;
+  --color-mist: #d8e2df;
 
-  /* Cream surfaces and lines */
-  --color-background: var(--brand-cream);
-  --color-foreground: var(--brand-charcoal);
-  --color-tint: #eae3d6;
-  --color-tint-strong: #dfd7c7;
-  --color-line: #d6cebd;
-  --color-line-soft: #e4dccd;
+  /* Surfaces and lines */
+  --color-tint: #faf8f5;
+  --color-tint-strong: #f1eee8;
+  --color-line: #e2ded7;
+  --color-line-soft: #ece8e1;
 
+  --color-background: #ffffff;
+  --color-foreground: #11241f;
   --color-destructive: #b91c1c;
   --color-destructive-hover: #991b1b;
   --color-destructive-foreground: #ffffff;
@@ -76,13 +73,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-orange);
+    outline: 2px solid #f47a16;
     outline-offset: 2px;
   }
 
   ::selection {
-    background-color: var(--brand-orange);
-    color: var(--brand-charcoal);
+    background-color: #f47a16;
+    color: #ffffff;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -93,14 +90,14 @@
 }
 
 @utility surface-deep {
-  --subtle: #c3cdc4;
-  --eyebrow: #ffa15c;
+  --subtle: #b4c8c2;
+  --eyebrow: #f47a16;
   background-color: var(--color-deep);
 }
 
 @utility surface-light {
-  --subtle: #5c6056;
-  --eyebrow: #a84200;
+  --subtle: #5d6864;
+  --eyebrow: #e06b0b;
   background-color: #ffffff;
 }
 
@@ -129,12 +126,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--brand-cream);
+  background: #faf8f5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #a9b3a8;
+  background: #c8c3ba;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-green);
+  background: #11322a;
 }

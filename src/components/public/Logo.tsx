@@ -38,62 +38,59 @@ export function BrandLogo({
         </div>
       ) : (
         <svg
-          width="38"
+          width="40"
           height="36"
-          viewBox="0 0 40 38"
+          viewBox="0 0 42 38"
           fill="none"
           aria-hidden="true"
           className="shrink-0"
         >
-          {/* Architectural isometric aluminium frame mark */}
+          {/* Architectural isometric frame in forest green/white + vibrant orange */}
           <path
-            d="M3 34V14L14 7V34H3Z"
-            stroke={isLight ? "#FFFFFF" : "#35483C"}
-            strokeWidth="2.2"
-            strokeLinejoin="round"
+            d="M3 34V16L13 10V34H3Z"
+            fill={isLight ? "#174137" : "#F47A16"}
+            fillOpacity={isLight ? "0.9" : "0.95"}
           />
           <path
-            d="M14 7L24 3V34H14"
-            stroke={isLight ? "#FFFFFF" : "#35483C"}
-            strokeWidth="2.2"
-            strokeLinejoin="round"
+            d="M15 34V7L26 3V34H15Z"
+            fill={isLight ? "#FFFFFF" : "#11322A"}
           />
           <path
-            d="M24 11L37 16V34H24"
-            stroke={isLight ? "#FFFFFF" : "#35483C"}
-            strokeWidth="2.2"
-            strokeLinejoin="round"
+            d="M28 34V11L39 17V34H28Z"
+            fill={isLight ? "#F47A16" : "#11322A"}
           />
           <line
-            x1="8.5"
-            y1="14"
-            x2="8.5"
+            x1="8"
+            y1="15"
+            x2="8"
             y2="34"
-            stroke={"#FF6800"}
+            stroke="#FFFFFF"
             strokeWidth="1.5"
+            strokeOpacity="0.85"
           />
           <line
-            x1="19"
-            y1="8"
-            x2="19"
+            x1="20.5"
+            y1="7"
+            x2="20.5"
             y2="34"
-            stroke={isLight ? "#FFFFFF" : "#35483C"}
+            stroke={isLight ? "#11322A" : "#F47A16"}
             strokeWidth="1.8"
           />
           <line
-            x1="30.5"
+            x1="33.5"
             y1="16"
-            x2="30.5"
+            x2="33.5"
             y2="34"
-            stroke={"#FF6800"}
+            stroke="#FFFFFF"
             strokeWidth="1.5"
+            strokeOpacity="0.7"
           />
           <line
             x1="1"
-            y1="34"
-            x2="39"
-            y2="34"
-            stroke={isLight ? "#FFFFFF" : "#35483C"}
+            y1="34.5"
+            x2="41"
+            y2="34.5"
+            stroke={isLight ? "#FFFFFF" : "#11322A"}
             strokeWidth="2.2"
             strokeLinecap="round"
           />
@@ -103,7 +100,7 @@ export function BrandLogo({
         <span
           className={cn(
             "text-[20px] sm:text-[22px] font-extrabold tracking-[0.02em] leading-none",
-            isLight ? "text-white" : "text-ink"
+            isLight ? "text-white" : "text-[#11241F]"
           )}
         >
           {topWord}
@@ -111,7 +108,7 @@ export function BrandLogo({
         <span
           className={cn(
             "mt-1 text-[9px] sm:text-[10px] font-bold tracking-[0.14em] leading-none",
-            isLight ? "text-mist" : "text-ink"
+            isLight ? "text-[#F47A16]" : "text-[#11322A]"
           )}
         >
           {subWords}

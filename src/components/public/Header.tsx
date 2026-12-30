@@ -22,7 +22,7 @@ import {
 } from "./SocialIcons";
 import { useLanguage } from "@/lib/i18n/context";
 import { buildWhatsAppUrl, cn, safeUrl } from "@/lib/utils";
-import type { PublicSettings, CategoryDTO } from "@/lib/queries";
+import type { PublicSettings, CategoryDTO, ServiceDTO } from "@/lib/queries";
 
 const FALLBACK_DROPDOWN_CATEGORIES = [
   { name: "Aluminium Windows", nameNe: "आल्मुनियम झ्याल", slug: "aluminium-windows" },
@@ -36,16 +36,18 @@ const FALLBACK_DROPDOWN_CATEGORIES = [
 export function Header({
   settings,
   categories = [],
+  services = [],
 }: {
   settings: PublicSettings;
   categories?: CategoryDTO[];
+  services?: ServiceDTO[];
 }) {
   const { t, locale, setLocale } = useLanguage();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [productsOpen, setProductsOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<"products" | "services" | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -55,28 +57,29 @@ export function Header({
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setProductsOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
       }
     };
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
-  const links = [
+  const links: Array<{
+    href: string;
+    label: string;
+    dropdown?: "products" | "services";
+  }> = [
     { href: "/", label: t.nav.home },
     { href: "/about", label: t.nav.about },
-    { href: "/products", label: t.nav.products, dropdown: true },
-    { href: "/services", label: t.nav.services },
+    { href: "/products", label: t.nav.products, dropdown: "products" },
+    { href: "/services", label: t.nav.services, dropdown: "services" },
     { href: "/projects", label: t.nav.projects },
     { href: "/gallery", label: t.nav.gallery },
     { href: "/contact", label: t.nav.contact },
   ];
 
-  const dropdownItems =
+  const productItems =
     categories.length > 0 ? categories.slice(0, 8) : FALLBACK_DROPDOWN_CATEGORIES;
 
   const socials = [
@@ -98,19 +101,19 @@ export function Header({
         scrolled ? "shadow-md" : "shadow-none"
       )}
     >
-      {/* Top utility bar */}
-      <div className="bg-charcoal text-white border-b border-white/10">
+      {/* Top deep forest green utility bar */}
+      <div className="bg-[#11322A] text-white border-b border-white/10">
         <div className="mx-auto flex h-9 max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-8 text-[11px] sm:text-xs">
-          <div className="flex items-center gap-4 min-w-0 text-mist">
+          <div className="flex items-center gap-4 min-w-0 text-[#E6EEEC]">
             <span className="inline-flex items-center gap-1.5 truncate">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-white/80" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F47A16]" />
               <span className="truncate">
                 {settings.address || settings.city || t.brand.location}
               </span>
             </span>
             {settings.businessHours && (
               <span className="hidden md:inline-flex items-center gap-1.5 pl-4 border-l border-white/20 truncate">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-white/80" />
+                <Clock className="h-3.5 w-3.5 shrink-0 text-[#F47A16]" />
                 <span className="truncate">{settings.businessHours}</span>
               </span>
             )}
@@ -126,7 +129,7 @@ export function Header({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="text-white/80 hover:text-white transition-colors"
+                    className="text-white/85 hover:text-[#F47A16] transition-colors"
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </a>
@@ -141,8 +144,8 @@ export function Header({
                 className={cn(
                   "cursor-pointer transition-colors",
                   locale === "en"
-                    ? "text-white font-semibold"
-                    : "text-white/60 hover:text-white"
+                    ? "text-[#F47A16] font-semibold"
+                    : "text-white/75 hover:text-white"
                 )}
               >
                 EN
@@ -154,8 +157,8 @@ export function Header({
                 className={cn(
                   "cursor-pointer transition-colors",
                   locale === "ne"
-                    ? "text-white font-semibold"
-                    : "text-white/60 hover:text-white"
+                    ? "text-[#F47A16] font-semibold"
+                    : "text-white/75 hover:text-white"
                 )}
               >
                 नेपाली
@@ -166,7 +169,7 @@ export function Header({
       </div>
 
       {/* Main white navbar */}
-      <div className="bg-background/98 backdrop-blur-md border-b border-line">
+      <div className="bg-white/98 backdrop-blur-md border-b border-line">
         <div className="mx-auto flex h-[74px] max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <BrandLogo
             businessName={settings.businessName}
@@ -175,7 +178,8 @@ export function Header({
           />
 
           <nav
-            className="hidden lg:flex items-center gap-1 xl:gap-2"
+            ref={navRef}
+            className="hidden lg:flex items-center gap-1 xl:gap-1.5"
             aria-label="Primary navigation"
           >
             {links.map((link) => {
@@ -183,49 +187,64 @@ export function Header({
                 link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
 
               if (link.dropdown) {
+                const isProducts = link.dropdown === "products";
+                const isOpen = openMenu === link.dropdown;
                 return (
                   <div
                     key={link.href}
-                    ref={dropdownRef}
                     className="relative"
-                    onMouseEnter={() => setProductsOpen(true)}
-                    onMouseLeave={() => setProductsOpen(false)}
+                    onMouseEnter={() => setOpenMenu(link.dropdown!)}
+                    onMouseLeave={() => setOpenMenu(null)}
                   >
                     <button
                       type="button"
-                      onClick={() => setProductsOpen((v) => !v)}
+                      onClick={() =>
+                        setOpenMenu((prev) =>
+                          prev === link.dropdown ? null : link.dropdown!
+                        )
+                      }
                       className={cn(
-                        "relative inline-flex items-center gap-1 px-3 py-2 text-[13.5px] font-medium transition-colors cursor-pointer",
-                        active ? "text-ink font-semibold" : "text-ink hover:text-ink"
+                        "inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors cursor-pointer whitespace-nowrap",
+                        active
+                          ? "bg-[#F47A16] text-white font-semibold"
+                          : "text-[#1A2B26] hover:text-[#F47A16]"
                       )}
                     >
                       <span>{link.label}</span>
-                      <ChevronDown className="h-3.5 w-3.5 opacity-70" />
-                      {active && (
-                        <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-accent" />
-                      )}
+                      <ChevronDown className="h-3.5 w-3.5 opacity-80" />
                     </button>
 
-                    {productsOpen && (
-                      <div className="absolute left-0 top-full pt-1 w-60 z-50">
+                    {isOpen && (
+                      <div className="absolute left-0 top-full pt-2 w-64 z-50">
                         <div className="rounded-lg border border-line bg-white py-2 shadow-xl">
                           <Link
-                            href="/products"
-                            onClick={() => setProductsOpen(false)}
-                            className="block px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink hover:bg-tint border-b border-line-soft"
+                            href={isProducts ? "/products" : "/services"}
+                            onClick={() => setOpenMenu(null)}
+                            className="block px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#11322A] hover:bg-tint border-b border-line-soft"
                           >
-                            {t.sections.viewAllProducts}
+                            {isProducts ? t.sections.viewAllProducts : "View All Services"}
                           </Link>
-                          {dropdownItems.map((cat) => (
-                            <Link
-                              key={cat.slug}
-                              href={`/products?category=${encodeURIComponent(cat.slug)}`}
-                              onClick={() => setProductsOpen(false)}
-                              className="block px-4 py-2 text-[13px] text-ink hover:bg-tint hover:text-ink transition-colors"
-                            >
-                              {locale === "ne" && cat.nameNe ? cat.nameNe : cat.name}
-                            </Link>
-                          ))}
+                          {isProducts
+                            ? productItems.map((cat) => (
+                                <Link
+                                  key={cat.slug}
+                                  href={`/products?category=${encodeURIComponent(cat.slug)}`}
+                                  onClick={() => setOpenMenu(null)}
+                                  className="block px-4 py-2 text-[13px] text-[#35433E] hover:bg-tint hover:text-[#F47A16] transition-colors"
+                                >
+                                  {locale === "ne" && cat.nameNe ? cat.nameNe : cat.name}
+                                </Link>
+                              ))
+                            : services.slice(0, 8).map((svc) => (
+                                <Link
+                                  key={svc._id}
+                                  href="/services"
+                                  onClick={() => setOpenMenu(null)}
+                                  className="block px-4 py-2 text-[13px] text-[#35433E] hover:bg-tint hover:text-[#F47A16] transition-colors"
+                                >
+                                  {locale === "ne" && svc.nameNe ? svc.nameNe : svc.name}
+                                </Link>
+                              ))}
                         </div>
                       </div>
                     )}
@@ -238,35 +257,32 @@ export function Header({
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "relative px-3 py-2 text-[13.5px] font-medium transition-colors whitespace-nowrap",
+                    "rounded-full px-4 py-1.5 text-[13.5px] font-medium transition-colors whitespace-nowrap",
                     active
-                      ? "text-ink font-semibold"
-                      : "text-ink hover:text-ink"
+                      ? "bg-[#F47A16] text-white font-semibold shadow-sm"
+                      : "text-[#1A2B26] hover:text-[#F47A16]"
                   )}
                 >
                   {link.label}
-                  {active && (
-                    <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-accent" />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-4 shrink-0">
+          <div className="hidden lg:flex items-center gap-3.5 shrink-0">
             {settings.phone && (
               <a
                 href={`tel:${settings.phone}`}
-                className="hidden xl:flex items-center gap-2.5 pr-4 border-r border-line group"
+                className="hidden xl:flex items-center gap-2.5 pr-3.5 border-r border-line group"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink group-hover:bg-tint transition-colors">
-                  <PhoneCall className="h-4.5 w-4.5" />
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F47A16] text-white shadow-sm group-hover:bg-[#E06B0B] transition-colors">
+                  <PhoneCall className="h-4 w-4" />
                 </span>
                 <span className="flex flex-col leading-tight">
-                  <span className="text-[11px] font-medium text-subtle">
+                  <span className="text-[11px] font-medium text-[#5D6864]">
                     Get In Touch
                   </span>
-                  <span className="text-[13px] font-bold text-ink tabular-nums">
+                  <span className="text-[13px] font-bold text-[#11241F] tabular-nums">
                     {settings.phone}
                   </span>
                 </span>
@@ -274,7 +290,7 @@ export function Header({
             )}
             <Link
               href="/quote"
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-[13px] font-semibold text-accent-foreground hover:bg-accent-hover transition-colors shadow-sm"
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-[#F47A16] px-4 text-[13px] font-semibold text-white hover:bg-[#E06B0B] transition-colors shadow-sm"
             >
               <FileText className="h-4 w-4" />
               <span>{t.nav.quote}</span>
@@ -284,7 +300,7 @@ export function Header({
           <div className="flex lg:hidden items-center gap-2">
             <Link
               href="/quote"
-              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md bg-accent px-3 text-xs font-semibold text-accent-foreground"
+              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md bg-[#F47A16] px-3 text-xs font-semibold text-white"
             >
               <FileText className="h-3.5 w-3.5" />
               {t.nav.quote}
@@ -292,7 +308,7 @@ export function Header({
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-ink cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-[#11322A] cursor-pointer"
               aria-label={open ? t.nav.close : t.nav.menu}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -315,7 +331,7 @@ export function Header({
                   onClick={() => setOpen(false)}
                   className={cn(
                     "px-3 py-3 text-sm font-medium border-b border-line-soft",
-                    active ? "text-ink bg-tint font-semibold" : "text-body"
+                    active ? "text-[#F47A16] bg-tint font-semibold" : "text-body"
                   )}
                 >
                   {link.label}
@@ -326,7 +342,7 @@ export function Header({
               <Link
                 href="/quote"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-accent text-sm font-semibold text-accent-foreground"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#F47A16] text-sm font-semibold text-white"
               >
                 <FileText className="h-4 w-4" />
                 {t.nav.quote}
@@ -336,7 +352,7 @@ export function Header({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary text-sm font-semibold text-white"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#25D366] text-sm font-semibold text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {t.contact.chatWhatsApp}
@@ -345,9 +361,9 @@ export function Header({
               {settings.phone && (
                 <a
                   href={`tel:${settings.phone}`}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-line text-sm font-medium text-ink"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-line text-sm font-medium text-[#11322A]"
                 >
-                  <PhoneCall className="h-4 w-4" />
+                  <PhoneCall className="h-4 w-4 text-[#F47A16]" />
                   {settings.phone}
                 </a>
               )}
