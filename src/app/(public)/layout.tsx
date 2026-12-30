@@ -1,0 +1,49 @@
+import { Header } from "@/components/public/Header";
+import { Footer } from "@/components/public/Footer";
+import { FloatingWhatsApp } from "@/components/public/FloatingWhatsApp";
+import { getPublicSettings, getPublishedServices } from "@/lib/queries";
+
+export const dynamic = "force-dynamic";
+
+export default async function PublicLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const [settings, services] = await Promise.all([
+    getPublicSettings(),
+    getPublishedServices(),
+  ]);
+
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: settings.businessName,
+    description: settings.websiteDescription,
+    url: baseUrl,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: settings.address || undefined,
+      addressLocality: "Janakpur",
+      addressRegion: "Madhesh Province",
+      addressCountry: "NP",
+    },
+    ...(settings.phone ? { telephone: settings.phone } : {}),
+    ...(settings.email ? { email: settings.email } : {}),
+    ...(settings.logoUrl ? { image: settings.logoUrl } : {}),
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
+      <Header settings={settings} />
+      <div className="flex-1">{children}</div>
+      <Footer settings={settings} services={services} />
+      <FloatingWhatsApp settings={settings} />
+    </div>
+  );
+}

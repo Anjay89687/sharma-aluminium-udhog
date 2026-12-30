@@ -1,0 +1,153 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { getPublishedServices } from "@/lib/queries";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Aluminium fabrication, window & door installations, glass partitions, shower enclosures, ACP cladding, kitchen cabinets, and UPVC works in Janakpur, Nepal.",
+  alternates: { canonical: "/services" },
+};
+
+const DEFAULT_SERVICES = [
+  {
+    name: "Aluminium Windows & Doors",
+    shortDescription:
+      "Custom sliding, casement, and fixed aluminium window and door systems fabricated to exact openings.",
+    description:
+      "We measure, fabricate, and install architectural aluminium windows and doors tailored for residences, offices, and commercial storefronts.",
+    image: "/images/service-windows.jpg",
+    features: ["Sliding & casement profiles", "Custom colour finishes", "On-site measurement & fitting"],
+  },
+  {
+    name: "Glass Partitions & Office Glazing",
+    shortDescription:
+      "Modern aluminium-framed and frameless tempered glass partitions for workplaces and showrooms.",
+    description:
+      "Clean glass cabin partitions, meeting room fronts, and commercial glazing installed with brushed silver or matte black aluminium channels.",
+    image: "/images/service-partitions.jpg",
+    features: ["Office cabin partitions", "Tempered glass doors", "Acoustic gasket detailing"],
+  },
+  {
+    name: "ACP Cladding & Exterior Facades",
+    shortDescription:
+      "Architectural Aluminium Composite Panel cladding, louvers, and glass balcony railings.",
+    description:
+      "Exterior facade panelling, handrails, and railing systems fabricated for clean architectural lines and weather durability.",
+    image: "/images/service-cladding.jpg",
+    features: ["Exterior ACP panelling", "Aluminium & glass railings", "Handrail systems"],
+  },
+  {
+    name: "Aluminium Kitchen Cabinets",
+    shortDescription:
+      "Moisture-resistant anodized aluminium modular kitchen cabinet systems.",
+    description:
+      "Durable, easy-to-clean kitchen cabinetry fabricated with aluminium framing, glass upper displays, and custom compartment layouts.",
+    image: "/images/service-kitchen.jpg",
+    features: ["Moisture-resistant structure", "Glass display cabinets", "Custom layout planning"],
+  },
+  {
+    name: "Shower Glass Enclosures",
+    shortDescription:
+      "Minimalist tempered glass shower partitions with corrosion-resistant hardware.",
+    description:
+      "Clean wet/dry separation for modern bathrooms using frameless or semi-framed tempered glass and precision sealing.",
+    image: "/images/service-shower.jpg",
+    features: ["Frameless & framed options", "Water-seal detailing", "Brushed & matte hardware"],
+  },
+  {
+    name: "UPVC & Custom Fabrication",
+    shortDescription:
+      "UPVC window systems, steel fabrication, and bespoke architectural metalwork.",
+    description:
+      "Project-specific fabrication built around your drawings, site clearances, and interior/exterior requirements.",
+    image: "/images/hero-aluminium.jpg",
+    features: ["UPVC windows & doors", "Steel fabrication", "Custom fabrication builds"],
+  },
+];
+
+export default async function ServicesPage() {
+  const dbServices = await getPublishedServices();
+  const list = dbServices.length > 0 ? dbServices : DEFAULT_SERVICES;
+
+  return (
+    <main className="bg-white">
+      <section className="bg-[#111111] text-white py-16 relative overflow-hidden">
+        <div className="absolute inset-0 arch-grid pointer-events-none" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A7A9AC] mb-3">
+            Services
+          </p>
+          <h1 className="text-4xl font-semibold tracking-tight">
+            Fabrication & Installation Services
+          </h1>
+          <p className="mt-3 text-base text-[#E5E7EB]/85 max-w-2xl">
+            Complete aluminium, glass, UPVC, and interior/exterior fabrication tailored to your
+            project dimensions.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+          {list.map((service, idx) => (
+            <div
+              key={service.name}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-16 border-b border-[#E5E7EB] last:border-b-0 last:pb-0"
+            >
+              <div
+                className={`lg:col-span-6 ${idx % 2 === 1 ? "lg:order-2" : ""}`}
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-[#DADDE1] bg-[#F7F7F7]">
+                  <Image
+                    src={service.image || "/images/service-windows.jpg"}
+                    alt={service.name}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+              <div
+                className={`lg:col-span-6 space-y-4 ${idx % 2 === 1 ? "lg:order-1" : ""}`}
+              >
+                <span className="text-xs font-semibold text-[#A7A9AC] tabular-nums">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-semibold text-[#111111]">
+                  {service.name}
+                </h2>
+                <p className="text-base text-[#52555A] leading-relaxed">
+                  {service.description || service.shortDescription}
+                </p>
+                {service.features?.length > 0 && (
+                  <ul className="space-y-2 pt-2">
+                    {service.features.map((feat) => (
+                      <li key={feat} className="flex items-center gap-2.5 text-sm text-[#242424]">
+                        <Check className="h-4 w-4 text-[#111111] shrink-0" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="pt-4">
+                  <Link
+                    href={`/quote?category=${encodeURIComponent(service.name)}`}
+                    className="inline-flex h-11 items-center gap-2 rounded-sm bg-[#111111] px-6 text-sm font-medium text-white hover:bg-[#242424]"
+                  >
+                    Request a Quotation
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
