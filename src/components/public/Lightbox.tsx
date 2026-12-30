@@ -37,7 +37,7 @@ export function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-deep/92 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/92 p-4"
       role="dialog"
       aria-modal="true"
       onClick={onClose}

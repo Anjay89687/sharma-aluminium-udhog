@@ -72,7 +72,7 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
                   </span>
                   <p className="text-sm font-medium mt-0.5">{title}</p>
                 </div>
-                <span className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-deep/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-charcoal/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                   <Maximize2 className="h-3.5 w-3.5" />
                 </span>
               </button>

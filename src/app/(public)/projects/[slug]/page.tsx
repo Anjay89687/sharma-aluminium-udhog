@@ -39,7 +39,7 @@ export default async function ProjectDetailPage({
   const related = await getRelatedProjects(project.category, project._id, 3);
 
   return (
-    <main className="bg-white py-14">
+    <main className="bg-background py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ProjectDetailClient project={project} related={related} settings={settings} />
       </div>

@@ -22,7 +22,7 @@ export function ProductCard({ product }: { product: ProductDTO }) {
   const imageUrl = product.images?.[0]?.url || "/images/service-windows.jpg";
 
   return (
-    <article className="group flex flex-col rounded-2xl border border-line bg-white overflow-hidden transition-all duration-300 hover:border-primary hover:shadow-[0_12px_32px_rgba(12,59,52,0.06)]">
+    <article className="group flex flex-col rounded-2xl border border-line bg-white overflow-hidden transition-all duration-300 hover:border-primary hover:shadow-[0_12px_32px_rgba(41,43,40,0.06)]">
       <Link href={`/products/${product.slug}`} className="relative aspect-[4/3] w-full overflow-hidden bg-tint">
         <Image
           src={imageUrl}

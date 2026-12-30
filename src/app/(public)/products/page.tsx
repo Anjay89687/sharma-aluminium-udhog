@@ -23,7 +23,7 @@ export default async function ProductsPage({
   ]);
 
   return (
-    <main className="bg-white">
+    <main className="bg-background">
       <section className="surface-deep text-white py-16 relative overflow-hidden">
         <div className="absolute inset-0 glass-sheen pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

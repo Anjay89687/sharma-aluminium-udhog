@@ -329,7 +329,7 @@ export function QuoteForm({
               <button
                 type="button"
                 onClick={() => setRefImage(null)}
-                className="absolute top-1.5 right-1.5 rounded-lg bg-deep/70 p-1 text-white cursor-pointer"
+                className="absolute top-1.5 right-1.5 rounded-lg bg-charcoal/70 p-1 text-white cursor-pointer"
                 aria-label="Remove image"
               >
                 <X className="h-3.5 w-3.5" />

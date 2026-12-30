@@ -306,9 +306,9 @@ export function HomePageClient({
   );
 
   return (
-    <main className="bg-white">
+    <main className="bg-background">
       {/* 1. FULL-BLEED HERO CAROUSEL */}
-      <section className="relative w-full overflow-hidden bg-[#111214] min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] flex items-center">
+      <section className="relative w-full overflow-hidden bg-deep min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] flex items-center">
         {/* Background photo */}
         <Image
           key={currentSlide.image}
@@ -323,14 +323,14 @@ export function HomePageClient({
         {/* Diagonal dark architectural overlay matching the reference */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0C0D10]/95 via-[#0C0D10]/80 to-[#0C0D10]/15 lg:hidden"
+          className="absolute inset-0 bg-gradient-to-r from-deep/95 via-deep/85 to-deep/25 lg:hidden"
         />
         <div
           aria-hidden="true"
           className="hidden lg:block absolute inset-0"
           style={{
             background:
-              "linear-gradient(108deg, rgba(12,13,16,0.96) 0%, rgba(12,13,16,0.92) 39%, rgba(12,13,16,0.68) 49%, rgba(12,13,16,0.12) 66%, rgba(12,13,16,0.05) 100%)",
+              "linear-gradient(108deg, rgba(53,72,60,0.96) 0%, rgba(53,72,60,0.92) 39%, rgba(53,72,60,0.68) 49%, rgba(53,72,60,0.12) 66%, rgba(53,72,60,0.05) 100%)",
           }}
         />
 
@@ -341,7 +341,7 @@ export function HomePageClient({
             setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length)
           }
           aria-label="Previous slide"
-          className="hidden sm:inline-flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full bg-white/85 text-[#111214] shadow hover:bg-white transition-colors cursor-pointer"
+          className="hidden sm:inline-flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full bg-white/85 text-ink shadow hover:bg-white transition-colors cursor-pointer"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -349,7 +349,7 @@ export function HomePageClient({
           type="button"
           onClick={() => setActiveSlide((prev) => (prev + 1) % slides.length)}
           aria-label="Next slide"
-          className="hidden sm:inline-flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full bg-white/85 text-[#111214] shadow hover:bg-white transition-colors cursor-pointer"
+          className="hidden sm:inline-flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full bg-white/85 text-ink shadow hover:bg-white transition-colors cursor-pointer"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -357,7 +357,7 @@ export function HomePageClient({
         {/* Hero copy */}
         <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-14 py-14 lg:py-16">
           <div className="max-w-xl">
-            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#E5E7EB]/90">
+            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb27a]">
               {currentSlide.eyebrow}
             </p>
 
@@ -365,21 +365,21 @@ export function HomePageClient({
               {currentSlide.headline}
             </h1>
 
-            <p className="mt-4 max-w-md text-sm sm:text-[15.5px] leading-relaxed text-[#D6DAE0]">
+            <p className="mt-4 max-w-md text-sm sm:text-[15.5px] leading-relaxed text-mist">
               {currentSlide.subtext}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/products"
-                className="inline-flex h-11 items-center gap-2 rounded-md bg-white px-5 text-sm font-semibold text-[#111214] hover:bg-[#F3F4F6] transition-colors shadow"
+                className="inline-flex h-11 items-center gap-2 rounded-md bg-accent px-5 text-sm font-semibold text-accent-foreground hover:bg-accent-hover transition-colors shadow"
               >
                 <span>{t.hero.exploreProducts}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/quote"
-                className="inline-flex h-11 items-center gap-2 rounded-md border border-white/60 bg-black/25 backdrop-blur-xs px-5 text-sm font-semibold text-white hover:bg-white hover:text-[#111214] transition-colors"
+                className="inline-flex h-11 items-center gap-2 rounded-md border border-white/60 bg-charcoal/25 backdrop-blur-xs px-5 text-sm font-semibold text-white hover:bg-white hover:text-ink transition-colors"
               >
                 <FileText className="h-4 w-4" />
                 <span>{t.hero.requestQuote}</span>
@@ -390,19 +390,19 @@ export function HomePageClient({
             <div className="mt-9 grid grid-cols-3 max-w-md divide-x divide-white/25 pt-2">
               <div className="flex flex-col items-center text-center pr-3">
                 <ShieldCheck className="h-5 w-5 text-white mb-1.5" />
-                <span className="text-[11px] font-medium text-[#E5E7EB]">
+                <span className="text-[11px] font-medium text-mist">
                   {locale === "ne" ? "टिकाउ र भरपर्दो" : "Durable & Reliable"}
                 </span>
               </div>
               <div className="flex flex-col items-center text-center px-3">
                 <Wrench className="h-5 w-5 text-white mb-1.5" />
-                <span className="text-[11px] font-medium text-[#E5E7EB]">
+                <span className="text-[11px] font-medium text-mist">
                   {locale === "ne" ? "कस्टम निर्माण" : "Custom Fabrication"}
                 </span>
               </div>
               <div className="flex flex-col items-center text-center pl-3">
                 <Award className="h-5 w-5 text-white mb-1.5" />
-                <span className="text-[11px] font-medium text-[#E5E7EB]">
+                <span className="text-[11px] font-medium text-mist">
                   {locale === "ne" ? "दक्ष जडान" : "Professional Installation"}
                 </span>
               </div>
@@ -419,7 +419,7 @@ export function HomePageClient({
               onClick={() => setActiveSlide(idx)}
               aria-label={`Slide ${idx + 1}`}
               className={`h-2.5 w-2.5 rounded-full border border-white transition-all cursor-pointer ${
-                idx === activeSlide ? "bg-white scale-110" : "bg-transparent opacity-75 hover:opacity-100"
+                idx === activeSlide ? "bg-accent scale-110" : "bg-transparent opacity-75 hover:opacity-100"
               }`}
             />
           ))}
@@ -427,7 +427,7 @@ export function HomePageClient({
       </section>
 
       {/* 2. 5-COLUMN SERVICE HIGHLIGHT STRIP */}
-      <section className="bg-white border-b border-line">
+      <section className="bg-background border-b border-line">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 divide-y md:divide-y-0 lg:divide-x divide-line-soft">
             {SERVICE_STRIP_ITEMS.map(({ Icon, title, titleNe, subtitle, subtitleNe, href }) => (
@@ -436,14 +436,14 @@ export function HomePageClient({
                 href={href}
                 className="group flex items-center gap-3.5 px-3 sm:px-4 py-5 hover:bg-tint/70 transition-colors"
               >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-line bg-white text-[#111214] group-hover:bg-[#111214] group-hover:text-white transition-colors">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-line bg-white text-ink group-hover:bg-primary group-hover:text-white transition-colors">
                   <Icon className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[13.5px] font-bold text-[#111214] truncate">
+                  <p className="text-[13.5px] font-bold text-ink truncate">
                     {locale === "ne" ? titleNe : title}
                   </p>
-                  <p className="text-[11.5px] text-[#5F656E] truncate">
+                  <p className="text-[11.5px] text-subtle truncate">
                     {locale === "ne" ? subtitleNe : subtitle}
                   </p>
                 </div>
@@ -454,7 +454,7 @@ export function HomePageClient({
       </section>
 
       {/* 3. ABOUT US 3-COLUMN BENTO */}
-      <section className="bg-white py-10 lg:py-12 border-b border-line-soft">
+      <section className="bg-background py-10 lg:py-12 border-b border-line-soft">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Left image card with floating badge */}
@@ -467,11 +467,11 @@ export function HomePageClient({
                   sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover"
                 />
-                <div className="absolute bottom-3 left-3 rounded-lg bg-[#111214]/90 backdrop-blur-xs px-4 py-2.5 text-white border border-white/15 shadow-lg">
+                <div className="absolute bottom-3 left-3 rounded-lg bg-primary px-4 py-2.5 text-white border border-white/15 shadow-lg">
                   <p className="text-lg font-extrabold leading-none">
                     {locale === "ne" ? "जनकपुर" : "Janakpur"}
                   </p>
-                  <p className="mt-1 text-[11px] font-medium text-[#D6DAE0]">
+                  <p className="mt-1 text-[11px] font-medium text-mist">
                     {locale === "ne" ? "कस्टम फ्याब्रिकेसन" : "Madhesh Province, Nepal"}
                   </p>
                 </div>
@@ -480,33 +480,33 @@ export function HomePageClient({
 
             {/* Center copy */}
             <FadeIn delay={0.05} className="lg:col-span-5">
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-[#3F444C]">
+              <div className="flex items-center gap-2.5 text-xs font-semibold text-body">
                 <span>{t.sections.aboutEyebrow}</span>
-                <span className="h-[1px] w-8 bg-[#111214]/40" />
+                <span className="h-[1px] w-8 bg-accent" />
               </div>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111214]">
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
                 {aboutTitle}
               </h2>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-[#4B5058]">
+              <p className="mt-3 text-[13.5px] leading-relaxed text-body">
                 {aboutBody}
               </p>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-4 text-[11.5px] font-semibold text-[#111214]">
+                <div className="flex flex-wrap items-center gap-4 text-[11.5px] font-semibold text-ink">
                   <span className="inline-flex items-center gap-1.5">
-                    <Gem className="h-4.5 w-4.5 text-[#111214]" />
+                    <Gem className="h-4.5 w-4.5 text-ink" />
                     <span className="leading-tight">
                       {locale === "ne" ? "गुणस्तरीय\nसामग्री" : "Quality Materials"}
                     </span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Users className="h-4.5 w-4.5 text-[#111214]" />
+                    <Users className="h-4.5 w-4.5 text-ink" />
                     <span className="leading-tight">
                       {locale === "ne" ? "दक्ष टोली" : "Skilled Team"}
                     </span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Handshake className="h-4.5 w-4.5 text-[#111214]" />
+                    <Handshake className="h-4.5 w-4.5 text-ink" />
                     <span className="leading-tight">
                       {locale === "ne" ? "ग्राहक सहयोग" : "Customer Support"}
                     </span>
@@ -515,7 +515,7 @@ export function HomePageClient({
 
                 <Link
                   href="/about"
-                  className="inline-flex h-10 items-center gap-2 rounded-md bg-[#111214] px-5 text-xs font-semibold text-white hover:bg-[#26292E] transition-colors shrink-0"
+                  className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-xs font-semibold text-white hover:bg-primary-hover transition-colors shrink-0"
                 >
                   <span>{t.sections.aboutLearnMore}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -540,18 +540,18 @@ export function HomePageClient({
       </section>
 
       {/* 4. OUR PRODUCTS (6-COLUMN SHOWCASE) */}
-      <section className="bg-white py-10 lg:py-12">
+      <section className="bg-background py-10 lg:py-12">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4 mb-5">
             <div className="flex items-center gap-3">
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#111214]">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">
                 {locale === "ne" ? "हाम्रा उत्पादनहरू" : "Our Products"}
               </h2>
-              <span className="hidden sm:block h-[1px] w-10 bg-[#111214]/40" />
+              <span className="hidden sm:block h-[1px] w-10 bg-accent" />
             </div>
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#111214] hover:underline underline-offset-4 shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-ink hover:underline underline-offset-4 shrink-0"
             >
               <span>{t.sections.viewAllProducts}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -563,7 +563,7 @@ export function HomePageClient({
               <FadeIn key={`${card.name}-${idx}`} delay={idx * 0.03}>
                 <Link
                   href={card.href}
-                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white hover:border-[#111214] hover:shadow-md transition-all"
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white hover:border-primary hover:shadow-md transition-all"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-tint">
                     <Image
@@ -575,10 +575,10 @@ export function HomePageClient({
                     />
                   </div>
                   <div className="flex items-center justify-between gap-2 px-3 py-2.5">
-                    <span className="text-[12.5px] font-bold text-[#111214] truncate">
+                    <span className="text-[12.5px] font-bold text-ink truncate">
                       {card.name}
                     </span>
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tint-strong text-[#111214] group-hover:bg-[#111214] group-hover:text-white transition-colors">
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tint-strong text-ink group-hover:bg-primary group-hover:text-white transition-colors">
                       <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
@@ -590,18 +590,18 @@ export function HomePageClient({
       </section>
 
       {/* 5. OUR PROJECTS (5-COLUMN PHOTO ROW) */}
-      <section className="bg-white pb-10 lg:pb-12">
+      <section className="bg-background pb-10 lg:pb-12">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4 mb-5">
             <div className="flex items-center gap-3">
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#111214]">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">
                 {locale === "ne" ? "हाम्रा परियोजनाहरू" : "Our Projects"}
               </h2>
-              <span className="hidden sm:block h-[1px] w-10 bg-[#111214]/40" />
+              <span className="hidden sm:block h-[1px] w-10 bg-accent" />
             </div>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#111214] hover:underline underline-offset-4 shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-ink hover:underline underline-offset-4 shrink-0"
             >
               <span>{t.sections.viewAllProjects}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -622,7 +622,7 @@ export function HomePageClient({
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 20vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 pb-2.5 pt-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/75 via-charcoal/30 to-transparent px-3 pb-2.5 pt-8 opacity-0 group-hover:opacity-100 transition-opacity">
                     <p className="text-xs font-semibold text-white truncate">
                       {project.title}
                     </p>
@@ -635,10 +635,10 @@ export function HomePageClient({
       </section>
 
       {/* 6. OUR WORKING PROCESS (6 CONNECTED STEPS) */}
-      <section className="bg-[#F5F6F8] border-y border-line py-8 lg:py-9">
+      <section className="bg-tint border-y border-line py-8 lg:py-9">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center gap-6">
-            <h2 className="text-xl font-extrabold leading-tight tracking-tight text-[#111214] lg:w-44 shrink-0">
+            <h2 className="text-xl font-extrabold leading-tight tracking-tight text-ink lg:w-44 shrink-0">
               {locale === "ne" ? (
                 <>
                   हाम्रो कार्य
@@ -657,19 +657,19 @@ export function HomePageClient({
             <div className="grid flex-1 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-5 gap-x-2">
               {PROCESS_STEPS.map(({ Icon, title, titleNe, subtitle, subtitleNe }, idx) => (
                 <div key={title} className="relative flex flex-col items-center text-center px-2">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white border border-line text-[#111214] shadow-xs">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white border border-line text-ink shadow-xs">
                     <Icon className="h-5 w-5" />
                   </span>
                   {idx < PROCESS_STEPS.length - 1 && (
                     <ArrowRight
                       aria-hidden="true"
-                      className="hidden lg:block absolute right-0 top-3.5 translate-x-1/2 h-4 w-4 text-[#8E95A0]"
+                      className="hidden lg:block absolute right-0 top-3.5 translate-x-1/2 h-4 w-4 text-subtle"
                     />
                   )}
-                  <p className="mt-2 text-[12.5px] font-bold text-[#111214]">
+                  <p className="mt-2 text-[12.5px] font-bold text-ink">
                     {locale === "ne" ? titleNe : title}
                   </p>
-                  <p className="text-[11px] text-[#5F656E]">
+                  <p className="text-[11px] text-subtle">
                     {locale === "ne" ? subtitleNe : subtitle}
                   </p>
                 </div>
@@ -681,9 +681,9 @@ export function HomePageClient({
 
       {/* TESTIMONIALS (only rendered if admin-approved testimonials exist) */}
       {testimonials.length > 0 && (
-        <section className="py-12 bg-white border-b border-line-soft">
+        <section className="py-12 bg-background border-b border-line-soft">
           <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#111214] mb-6">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink mb-6">
               {t.sections.testimonialsTitle}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -694,16 +694,16 @@ export function HomePageClient({
                     key={item._id}
                     className="rounded-xl border border-line bg-tint p-6 flex flex-col"
                   >
-                    <Quote className="h-5 w-5 text-[#5F656E] mb-3" />
-                    <p className="text-sm text-[#111214] leading-relaxed flex-1">
+                    <Quote className="h-5 w-5 text-subtle mb-3" />
+                    <p className="text-sm text-ink leading-relaxed flex-1">
                       “{quote}”
                     </p>
                     <div className="mt-4 pt-3 border-t border-line">
-                      <p className="text-sm font-semibold text-[#111214]">
+                      <p className="text-sm font-semibold text-ink">
                         {item.customerName}
                       </p>
                       {(item.roleOrLocation || item.projectType) && (
-                        <p className="text-xs text-[#5F656E] mt-0.5">
+                        <p className="text-xs text-subtle mt-0.5">
                           {[item.projectType, item.roleOrLocation].filter(Boolean).join(" · ")}
                         </p>
                       )}
@@ -717,22 +717,22 @@ export function HomePageClient({
       )}
 
       {/* 7. NEED A CUSTOM SOLUTION? CTA BANNER */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-[#2D3138] via-[#1C1F24] to-[#111214] text-white border-t border-white/10">
+      <section className="relative overflow-hidden bg-accent text-accent-foreground">
         {/* Stylized metallic aluminium profile lines */}
         <div
           aria-hidden="true"
           className="hidden md:block pointer-events-none absolute -left-8 inset-y-0 w-72 opacity-30"
           style={{
             backgroundImage:
-              "linear-gradient(125deg, #ffffff 0%, #6b7280 18%, #1f2937 32%, #d1d5db 45%, #374151 60%, #9ca3af 75%, transparent 76%)",
+              "linear-gradient(125deg, #ffd2b0 0%, #ff8330 18%, #d95800 32%, #ffc296 45%, #e66000 60%, #ff9a55 75%, transparent 76%)",
           }}
         />
         <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-9 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="lg:pl-20">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-accent-foreground">
               {locale === "ne" ? "कस्टम समाधान चाहिन्छ?" : "Need a Custom Solution?"}
             </h2>
-            <p className="mt-1.5 text-sm text-[#D6DAE0]">
+            <p className="mt-1.5 text-sm text-accent-foreground">
               {locale === "ne"
                 ? "तपाईंको आल्मुनियम, ग्लास वा फ्याब्रिकेसन परियोजनाको लागि आजै निःशुल्क कोटेशन लिनुहोस्।"
                 : "Get a free quotation for your aluminium, glass or fabrication project today."}
@@ -742,7 +742,7 @@ export function HomePageClient({
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/quote"
-              className="inline-flex h-11 items-center gap-2 rounded-md bg-white px-6 text-sm font-semibold text-[#111214] hover:bg-[#F3F4F6] transition-colors shadow"
+              className="inline-flex h-11 items-center gap-2 rounded-md bg-charcoal px-6 text-sm font-semibold text-white hover:bg-black transition-colors shadow"
             >
               <span>{t.sections.ctaButton}</span>
               <ArrowRight className="h-4 w-4" />
@@ -753,7 +753,7 @@ export function HomePageClient({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-md bg-[#25D366] px-6 text-sm font-semibold text-white hover:bg-[#1EBE5B] transition-colors shadow"
+                className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold text-white hover:bg-primary-hover transition-colors shadow"
               >
                 <MessageCircle className="h-4.5 w-4.5" />
                 <span>{t.sections.ctaWhatsApp}</span>
@@ -761,7 +761,7 @@ export function HomePageClient({
             ) : (
               <Link
                 href="/contact"
-                className="inline-flex h-11 items-center gap-2 rounded-md bg-[#25D366] px-6 text-sm font-semibold text-white hover:bg-[#1EBE5B] transition-colors shadow"
+                className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold text-white hover:bg-primary-hover transition-colors shadow"
               >
                 <MessageCircle className="h-4.5 w-4.5" />
                 <span>{t.nav.contact}</span>

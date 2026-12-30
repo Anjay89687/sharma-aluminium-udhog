@@ -137,7 +137,7 @@ export function AdminShell({
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="w-64 h-full">{sidebarContent}</div>
           <div
-            className="flex-1 bg-deep/60"
+            className="flex-1 bg-charcoal/60"
             onClick={() => setSidebarOpen(false)}
           />
         </div>

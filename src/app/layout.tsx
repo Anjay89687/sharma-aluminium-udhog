@@ -68,7 +68,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${body.variable} ${heading.variable} ${devanagari.variable}`}>
-      <body className="min-h-screen bg-white text-ink antialiased">
+      <body className="min-h-screen bg-background text-ink antialiased">
         <LanguageProvider>
           {children}
           <Toaster position="top-right" richColors />

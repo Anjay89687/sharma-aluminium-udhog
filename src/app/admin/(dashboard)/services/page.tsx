@@ -166,7 +166,7 @@ export default function AdminServicesPage() {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep/60 p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 p-4 overflow-y-auto">
           <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-white p-6">
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-lg font-semibold text-ink">{editing ? "Edit Service" : "New Service"}</h2>

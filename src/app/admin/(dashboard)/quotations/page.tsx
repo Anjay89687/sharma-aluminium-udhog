@@ -178,7 +178,7 @@ export default function AdminQuotationsPage() {
 
       {/* Detail & PDF Editor Modal */}
       {active && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep/60 p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 p-4 overflow-y-auto">
           <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-line bg-white p-6 space-y-6">
             <div className="flex items-start justify-between border-b border-line-soft pb-4">
               <div>

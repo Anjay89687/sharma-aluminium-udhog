@@ -165,7 +165,7 @@ export default function AdminProjectsPage() {
               projects.map((p) => (
                 <tr key={p._id}>
                   <td className="px-4 py-3 font-medium text-ink flex items-center gap-2">
-                    {p.featured && <Star className="h-3.5 w-3.5 text-amber-500 fill-amber-500" />}
+                    {p.featured && <Star className="h-3.5 w-3.5 text-accent fill-accent" />}
                     {p.title}
                   </td>
                   <td className="px-4 py-3 text-body">{p.category}</td>
@@ -188,7 +188,7 @@ export default function AdminProjectsPage() {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep/60 p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 p-4 overflow-y-auto">
           <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-white p-6">
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-lg font-semibold text-ink">{editing ? "Edit Project" : "New Project"}</h2>

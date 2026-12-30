@@ -48,19 +48,19 @@ export function BrandLogo({
           {/* Architectural isometric aluminium frame mark */}
           <path
             d="M3 34V14L14 7V34H3Z"
-            stroke={isLight ? "#FFFFFF" : "#111214"}
+            stroke={isLight ? "#FFFFFF" : "#35483C"}
             strokeWidth="2.2"
             strokeLinejoin="round"
           />
           <path
             d="M14 7L24 3V34H14"
-            stroke={isLight ? "#FFFFFF" : "#111214"}
+            stroke={isLight ? "#FFFFFF" : "#35483C"}
             strokeWidth="2.2"
             strokeLinejoin="round"
           />
           <path
             d="M24 11L37 16V34H24"
-            stroke={isLight ? "#FFFFFF" : "#111214"}
+            stroke={isLight ? "#FFFFFF" : "#35483C"}
             strokeWidth="2.2"
             strokeLinejoin="round"
           />
@@ -69,7 +69,7 @@ export function BrandLogo({
             y1="14"
             x2="8.5"
             y2="34"
-            stroke={isLight ? "#A3A9B3" : "#5F656E"}
+            stroke={"#FF6800"}
             strokeWidth="1.5"
           />
           <line
@@ -77,7 +77,7 @@ export function BrandLogo({
             y1="8"
             x2="19"
             y2="34"
-            stroke={isLight ? "#FFFFFF" : "#111214"}
+            stroke={isLight ? "#FFFFFF" : "#35483C"}
             strokeWidth="1.8"
           />
           <line
@@ -85,7 +85,7 @@ export function BrandLogo({
             y1="16"
             x2="30.5"
             y2="34"
-            stroke={isLight ? "#A3A9B3" : "#5F656E"}
+            stroke={"#FF6800"}
             strokeWidth="1.5"
           />
           <line
@@ -93,7 +93,7 @@ export function BrandLogo({
             y1="34"
             x2="39"
             y2="34"
-            stroke={isLight ? "#FFFFFF" : "#111214"}
+            stroke={isLight ? "#FFFFFF" : "#35483C"}
             strokeWidth="2.2"
             strokeLinecap="round"
           />
@@ -103,7 +103,7 @@ export function BrandLogo({
         <span
           className={cn(
             "text-[20px] sm:text-[22px] font-extrabold tracking-[0.02em] leading-none",
-            isLight ? "text-white" : "text-[#111214]"
+            isLight ? "text-white" : "text-ink"
           )}
         >
           {topWord}
@@ -111,7 +111,7 @@ export function BrandLogo({
         <span
           className={cn(
             "mt-1 text-[9px] sm:text-[10px] font-bold tracking-[0.14em] leading-none",
-            isLight ? "text-[#C9CDD4]" : "text-[#2A2E35]"
+            isLight ? "text-mist" : "text-ink"
           )}
         >
           {subWords}

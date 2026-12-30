@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default async function PrivacyPage() {
   const settings = await getPublicSettings();
   return (
-    <main className="bg-white py-16">
+    <main className="bg-background py-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-6">
         <h1 className="text-3xl font-semibold text-ink">Privacy Policy</h1>
         <p className="text-sm text-body leading-relaxed">

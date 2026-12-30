@@ -294,11 +294,11 @@ export default function AdminProductsPage() {
                       type="button"
                       onClick={() => toggleField(p, "featured")}
                       className={`p-1.5 rounded-lg cursor-pointer ${
-                        p.featured ? "text-amber-600" : "text-subtle"
+                        p.featured ? "text-accent" : "text-subtle"
                       }`}
                       title="Toggle featured"
                     >
-                      <Star className={`h-4 w-4 ${p.featured ? "fill-amber-500" : ""}`} />
+                      <Star className={`h-4 w-4 ${p.featured ? "fill-accent" : ""}`} />
                     </button>
                   </td>
                   <td className="px-4 py-3">
@@ -338,7 +338,7 @@ export default function AdminProductsPage() {
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep/60 p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 p-4 overflow-y-auto">
           <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-line-soft">
               <h2 className="text-lg font-semibold text-ink">

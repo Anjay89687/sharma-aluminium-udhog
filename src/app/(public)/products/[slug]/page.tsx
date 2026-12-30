@@ -55,7 +55,7 @@ export default async function ProductDetailPage({
   };
 
   return (
-    <main className="bg-white py-14">
+    <main className="bg-background py-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
