@@ -137,7 +137,7 @@ export function ImageUploader({
         </div>
       ) : (
         <p className="text-xs text-[#52555A] rounded-sm border border-dashed border-[#DADDE1] bg-[#F7F7F7] px-4 py-5 text-center">
-          No images selected yet. Upload via Cloudinary (JPG, PNG, WebP, max 5 MB).
+          No images selected yet. Upload via UploadThing (JPG, PNG, WebP, max 5 MB).
         </p>
       )}
     </div>

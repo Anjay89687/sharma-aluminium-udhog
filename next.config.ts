@@ -12,9 +12,9 @@ const securityHeaders = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "img-src 'self' data: blob: https://res.cloudinary.com",
+      "img-src 'self' data: blob: https://utfs.io https://*.ufs.sh",
       "font-src 'self' https://fonts.gstatic.com data:",
-      "connect-src 'self' https://api.cloudinary.com https://res.cloudinary.com",
+      "connect-src 'self' https://utfs.io https://*.ufs.sh https://*.uploadthing.com https://uploadthing.com",
       "frame-src 'self' https://www.google.com https://maps.google.com",
       "object-src 'none'",
       "base-uri 'self'",
@@ -25,7 +25,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "utfs.io" },
+      { protocol: "https", hostname: "*.ufs.sh" },
+    ],
     formats: ["image/avif", "image/webp"],
   },
   async headers() {

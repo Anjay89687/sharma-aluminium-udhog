@@ -4,7 +4,7 @@ import { connectDB } from "@/lib/db";
 import { handleApiError, isValidObjectId } from "@/lib/api-helpers";
 import { galleryItemSchema } from "@/lib/validators";
 import { GalleryItem } from "@/models/GalleryItem";
-import { deleteImageFromCloudinary } from "@/lib/cloudinary";
+import { deleteImageFromUploadThing } from "@/lib/uploadthing";
 import { logActivity } from "@/lib/activity";
 
 export async function PATCH(
@@ -65,7 +65,7 @@ export async function DELETE(
     }
 
     if (deleted.publicId) {
-      await deleteImageFromCloudinary(deleted.publicId).catch(() => {});
+      await deleteImageFromUploadThing(deleted.publicId).catch(() => {});
     }
 
     await logActivity({

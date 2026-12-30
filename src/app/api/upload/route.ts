@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { getSessionFromCookies } from "@/lib/auth";
 import {
-  isCloudinaryConfigured,
-  uploadImageToCloudinary,
+  isUploadThingConfigured,
+  uploadImageToUploadThing,
   validateImageFile,
-} from "@/lib/cloudinary";
+} from "@/lib/uploadthing";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
@@ -44,19 +44,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: validationError }, { status: 400 });
     }
 
-    if (!isCloudinaryConfigured()) {
+    if (!isUploadThingConfigured()) {
       return NextResponse.json(
         {
           error:
-            "Cloudinary is not configured. Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET to environment variables.",
+            "UploadThing is not configured. Add UPLOADTHING_TOKEN to environment variables.",
         },
         { status: 503 }
       );
     }
 
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    const uploaded = await uploadImageToCloudinary(buffer, folder);
+    const uploaded = await uploadImageToUploadThing(file, folder);
     return NextResponse.json(uploaded, { status: 201 });
   } catch (err) {
     console.error("Upload error:", err);

@@ -5,7 +5,7 @@ import { handleApiError, isValidObjectId } from "@/lib/api-helpers";
 import { productSchema } from "@/lib/validators";
 import { slugify } from "@/lib/utils";
 import { Product } from "@/models/Product";
-import { deleteImageFromCloudinary } from "@/lib/cloudinary";
+import { deleteImageFromUploadThing } from "@/lib/uploadthing";
 import { logActivity } from "@/lib/activity";
 
 export async function GET(
@@ -102,7 +102,7 @@ export async function DELETE(
 
     for (const img of deleted.images || []) {
       if (img.publicId) {
-        await deleteImageFromCloudinary(img.publicId).catch(() => {});
+        await deleteImageFromUploadThing(img.publicId).catch(() => {});
       }
     }
 

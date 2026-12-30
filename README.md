@@ -2,7 +2,7 @@
 
 Production-ready full-stack website and business management platform for **Sharma Aluminium Udhog** (Janakpur, Madhesh Province, Nepal).
 
-Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, MongoDB Atlas + Mongoose, Cloudinary, Framer Motion, React Hook Form, Zod, and jsPDF.
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, MongoDB Atlas + Mongoose, UploadThing, Framer Motion, React Hook Form, Zod, and jsPDF.
 
 ## Features
 
@@ -24,10 +24,7 @@ Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, MongoDB Atlas +
    NEXT_PUBLIC_SITE_URL=http://localhost:3000
    MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/sharma_aluminium?retryWrites=true&w=majority
    AUTH_SECRET=<random-32+-character-secret>
-   CLOUDINARY_CLOUD_NAME=<your-cloud-name>
-   CLOUDINARY_API_KEY=<your-api-key>
-   CLOUDINARY_API_SECRET=<your-api-secret>
-   CLOUDINARY_UPLOAD_FOLDER=sharma-aluminium
+   UPLOADTHING_TOKEN=<your-uploadthing-v7-token>
    SEED_ADMIN_NAME=Administrator
    SEED_ADMIN_EMAIL=admin@yourdomain.com
    SEED_ADMIN_PASSWORD=<strong-password-min-8-chars>
@@ -54,12 +51,12 @@ Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, MongoDB Atlas +
 
 1. Push this repository to GitHub (`sharma-aluminium-udhog`).
 2. Import the repository into **Vercel**.
-3. Configure production environment variables (`NEXT_PUBLIC_SITE_URL`, `MONGODB_URI`, `AUTH_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_UPLOAD_FOLDER`).
+3. Configure production environment variables (`NEXT_PUBLIC_SITE_URL`, `MONGODB_URI`, `AUTH_SECRET`, `UPLOADTHING_TOKEN`).
 4. In MongoDB Atlas **Network Access**, allow Vercel deployments.
 5. Deploy and verify the generated `.vercel.app` URL.
 6. Add your **existing domain** in Vercel under **Project Settings → Domains**.
 7. **Inspect your existing DNS records first** (especially MX/email records so email is not disrupted), then update only the `A` / `CNAME` records exactly as shown by Vercel.
-8. Verify HTTPS/SSL is active, then test all public pages, `/admin` login, CRUD, Cloudinary uploads, quotation submission/PDF export, and WhatsApp links.
+8. Verify HTTPS/SSL is active, then test all public pages, `/admin` login, CRUD, UploadThing uploads, quotation submission/PDF export, and WhatsApp links.
 
 ## Security Notes
 
