@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { getPublishedServices } from "@/lib/queries";
+import { BlueprintReveal, FadeIn } from "@/components/public/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -99,7 +100,8 @@ export default async function ServicesPage() {
               key={service.name}
               className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-16 border-b border-line-soft last:border-b-0 last:pb-0"
             >
-              <div
+              <BlueprintReveal
+                direction={idx % 2 === 1 ? "right" : "left"}
                 className={`lg:col-span-6 ${idx % 2 === 1 ? "lg:order-2" : ""}`}
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-tint">
@@ -108,11 +110,12 @@ export default async function ServicesPage() {
                     alt={service.name}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 hover:scale-105"
                   />
                 </div>
-              </div>
-              <div
+              </BlueprintReveal>
+              <FadeIn
+                delay={0.08}
                 className={`lg:col-span-6 space-y-4 ${idx % 2 === 1 ? "lg:order-1" : ""}`}
               >
                 <span className="text-xs font-semibold text-subtle tabular-nums">
@@ -143,7 +146,7 @@ export default async function ServicesPage() {
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
-              </div>
+              </FadeIn>
             </div>
           ))}
         </div>

@@ -1,6 +1,7 @@
 import { Header } from "@/components/public/Header";
 import { Footer } from "@/components/public/Footer";
 import { FloatingWhatsApp } from "@/components/public/FloatingWhatsApp";
+import { ScrollProgressBar } from "@/components/public/MotionPrimitives";
 import {
   getActiveCategories,
   getPublicSettings,
@@ -45,6 +46,7 @@ export default async function PublicLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
+      <ScrollProgressBar />
       <Header settings={settings} categories={categories} services={services} />
       <div className="flex-1">{children}</div>
       <Footer settings={settings} services={services} />

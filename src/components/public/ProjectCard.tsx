@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
+import { TiltCard } from "./MotionPrimitives";
 import type { ProjectDTO } from "@/lib/queries";
 
 export function ProjectCard({ project }: { project: ProjectDTO }) {
@@ -13,9 +14,10 @@ export function ProjectCard({ project }: { project: ProjectDTO }) {
     project.coverImage || project.galleryImages?.[0]?.url || "/images/service-cladding.jpg";
 
   return (
+    <TiltCard>
     <Link
       href={`/projects/${project.slug}`}
-      className="group block relative overflow-hidden rounded-2xl border border-line bg-primary"
+      className="group block relative overflow-hidden rounded-2xl border border-line bg-primary shadow-sm hover:shadow-xl transition-shadow"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden">
         <Image
@@ -46,5 +48,6 @@ export function ProjectCard({ project }: { project: ProjectDTO }) {
         </span>
       </div>
     </Link>
+    </TiltCard>
   );
 }

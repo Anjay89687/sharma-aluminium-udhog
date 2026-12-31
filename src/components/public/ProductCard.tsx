@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
+import { TiltCard } from "./MotionPrimitives";
 import type { ProductDTO } from "@/lib/queries";
 
 export function ProductCard({ product }: { product: ProductDTO }) {
@@ -22,7 +23,8 @@ export function ProductCard({ product }: { product: ProductDTO }) {
   const imageUrl = product.images?.[0]?.url || "/images/service-windows.jpg";
 
   return (
-    <article className="group flex flex-col rounded-2xl border border-line bg-white overflow-hidden transition-all duration-300 hover:border-primary hover:shadow-[0_12px_32px_rgba(41,43,40,0.06)]">
+    <TiltCard className="h-full">
+      <article className="group flex h-full flex-col rounded-2xl border border-line bg-white overflow-hidden transition-all duration-300 hover:border-[#FF6800] hover:shadow-[0_14px_34px_rgba(41,43,40,0.09)]">
       <Link href={`/products/${product.slug}`} className="relative aspect-[4/3] w-full overflow-hidden bg-tint">
         <Image
           src={imageUrl}
@@ -77,5 +79,6 @@ export function ProductCard({ product }: { product: ProductDTO }) {
         </div>
       </div>
     </article>
+    </TiltCard>
   );
 }

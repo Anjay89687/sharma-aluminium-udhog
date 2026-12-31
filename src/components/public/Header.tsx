@@ -102,18 +102,18 @@ export function Header({
       )}
     >
       {/* Top deep forest green utility bar */}
-      <div className="bg-[#11322A] text-white border-b border-white/10">
+      <div className="bg-[#35483C] text-white border-b border-white/10">
         <div className="mx-auto flex h-9 max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-8 text-[11px] sm:text-xs">
           <div className="flex items-center gap-4 min-w-0 text-[#E6EEEC]">
             <span className="inline-flex items-center gap-1.5 truncate">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F47A16]" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FF6800]" />
               <span className="truncate">
                 {settings.address || settings.city || t.brand.location}
               </span>
             </span>
             {settings.businessHours && (
               <span className="hidden md:inline-flex items-center gap-1.5 pl-4 border-l border-white/20 truncate">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-[#F47A16]" />
+                <Clock className="h-3.5 w-3.5 shrink-0 text-[#FF6800]" />
                 <span className="truncate">{settings.businessHours}</span>
               </span>
             )}
@@ -129,7 +129,7 @@ export function Header({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="text-white/85 hover:text-[#F47A16] transition-colors"
+                    className="text-white/85 hover:text-[#FF6800] transition-colors"
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </a>
@@ -144,7 +144,7 @@ export function Header({
                 className={cn(
                   "cursor-pointer transition-colors",
                   locale === "en"
-                    ? "text-[#F47A16] font-semibold"
+                    ? "text-[#FF6800] font-semibold"
                     : "text-white/75 hover:text-white"
                 )}
               >
@@ -157,7 +157,7 @@ export function Header({
                 className={cn(
                   "cursor-pointer transition-colors",
                   locale === "ne"
-                    ? "text-[#F47A16] font-semibold"
+                    ? "text-[#FF6800] font-semibold"
                     : "text-white/75 hover:text-white"
                 )}
               >
@@ -206,8 +206,8 @@ export function Header({
                       className={cn(
                         "inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors cursor-pointer whitespace-nowrap",
                         active
-                          ? "bg-[#F47A16] text-white font-semibold"
-                          : "text-[#1A2B26] hover:text-[#F47A16]"
+                          ? "bg-[#FF6800] text-white font-semibold"
+                          : "text-[#1A2B26] hover:text-[#FF6800]"
                       )}
                     >
                       <span>{link.label}</span>
@@ -220,7 +220,7 @@ export function Header({
                           <Link
                             href={isProducts ? "/products" : "/services"}
                             onClick={() => setOpenMenu(null)}
-                            className="block px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#11322A] hover:bg-tint border-b border-line-soft"
+                            className="block px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#35483C] hover:bg-tint border-b border-line-soft"
                           >
                             {isProducts ? t.sections.viewAllProducts : "View All Services"}
                           </Link>
@@ -230,7 +230,7 @@ export function Header({
                                   key={cat.slug}
                                   href={`/products?category=${encodeURIComponent(cat.slug)}`}
                                   onClick={() => setOpenMenu(null)}
-                                  className="block px-4 py-2 text-[13px] text-[#35433E] hover:bg-tint hover:text-[#F47A16] transition-colors"
+                                  className="block px-4 py-2 text-[13px] text-[#35433E] hover:bg-tint hover:text-[#FF6800] transition-colors"
                                 >
                                   {locale === "ne" && cat.nameNe ? cat.nameNe : cat.name}
                                 </Link>
@@ -240,7 +240,7 @@ export function Header({
                                   key={svc._id}
                                   href="/services"
                                   onClick={() => setOpenMenu(null)}
-                                  className="block px-4 py-2 text-[13px] text-[#35433E] hover:bg-tint hover:text-[#F47A16] transition-colors"
+                                  className="block px-4 py-2 text-[13px] text-[#35433E] hover:bg-tint hover:text-[#FF6800] transition-colors"
                                 >
                                   {locale === "ne" && svc.nameNe ? svc.nameNe : svc.name}
                                 </Link>
@@ -259,8 +259,8 @@ export function Header({
                   className={cn(
                     "rounded-full px-4 py-1.5 text-[13.5px] font-medium transition-colors whitespace-nowrap",
                     active
-                      ? "bg-[#F47A16] text-white font-semibold shadow-sm"
-                      : "text-[#1A2B26] hover:text-[#F47A16]"
+                      ? "bg-[#FF6800] text-white font-semibold shadow-sm"
+                      : "text-[#1A2B26] hover:text-[#FF6800]"
                   )}
                 >
                   {link.label}
@@ -275,14 +275,14 @@ export function Header({
                 href={`tel:${settings.phone}`}
                 className="hidden xl:flex items-center gap-2.5 pr-3.5 border-r border-line group"
               >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F47A16] text-white shadow-sm group-hover:bg-[#E06B0B] transition-colors">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6800] text-white shadow-sm group-hover:bg-[#E55D00] transition-colors">
                   <PhoneCall className="h-4 w-4" />
                 </span>
                 <span className="flex flex-col leading-tight">
                   <span className="text-[11px] font-medium text-[#5D6864]">
                     Get In Touch
                   </span>
-                  <span className="text-[13px] font-bold text-[#11241F] tabular-nums">
+                  <span className="text-[13px] font-bold text-[#292B28] tabular-nums">
                     {settings.phone}
                   </span>
                 </span>
@@ -290,7 +290,7 @@ export function Header({
             )}
             <Link
               href="/quote"
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-[#F47A16] px-4 text-[13px] font-semibold text-white hover:bg-[#E06B0B] transition-colors shadow-sm"
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-[#FF6800] px-4 text-[13px] font-semibold text-white hover:bg-[#E55D00] transition-colors shadow-sm"
             >
               <FileText className="h-4 w-4" />
               <span>{t.nav.quote}</span>
@@ -300,7 +300,7 @@ export function Header({
           <div className="flex lg:hidden items-center gap-2">
             <Link
               href="/quote"
-              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md bg-[#F47A16] px-3 text-xs font-semibold text-white"
+              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md bg-[#FF6800] px-3 text-xs font-semibold text-white"
             >
               <FileText className="h-3.5 w-3.5" />
               {t.nav.quote}
@@ -308,7 +308,7 @@ export function Header({
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-[#11322A] cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-[#35483C] cursor-pointer"
               aria-label={open ? t.nav.close : t.nav.menu}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -331,7 +331,7 @@ export function Header({
                   onClick={() => setOpen(false)}
                   className={cn(
                     "px-3 py-3 text-sm font-medium border-b border-line-soft",
-                    active ? "text-[#F47A16] bg-tint font-semibold" : "text-body"
+                    active ? "text-[#FF6800] bg-tint font-semibold" : "text-body"
                   )}
                 >
                   {link.label}
@@ -342,7 +342,7 @@ export function Header({
               <Link
                 href="/quote"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#F47A16] text-sm font-semibold text-white"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#FF6800] text-sm font-semibold text-white"
               >
                 <FileText className="h-4 w-4" />
                 {t.nav.quote}
@@ -361,9 +361,9 @@ export function Header({
               {settings.phone && (
                 <a
                   href={`tel:${settings.phone}`}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-line text-sm font-medium text-[#11322A]"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-line text-sm font-medium text-[#35483C]"
                 >
-                  <PhoneCall className="h-4 w-4 text-[#F47A16]" />
+                  <PhoneCall className="h-4 w-4 text-[#FF6800]" />
                   {settings.phone}
                 </a>
               )}

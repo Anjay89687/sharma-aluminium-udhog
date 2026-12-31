@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Ruler, Layers, HeadphonesIcon } from "lucide-react";
 import { getPublicSettings } from "@/lib/queries";
+import { LeadershipSection } from "@/components/public/LeadershipSection";
+import { BlueprintReveal, FadeIn, ParallaxImage, StaggerGrid, StaggerItem } from "@/components/public/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Sharma Aluminium Udhog — architectural aluminium fabrication and glass solutions in Janakpur, Madhesh Province, Nepal.",
+    "Learn about Sharma Aluminium Udhyog — architectural aluminium fabrication and glass solutions in Janakpur, Madhesh Province, Nepal.",
   alternates: { canonical: "/about" },
 };
 
@@ -37,18 +38,17 @@ export default async function AboutPage() {
 
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6">
+          <BlueprintReveal direction="left" className="lg:col-span-6">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-tint">
-              <Image
+              <ParallaxImage
                 src={settings.aboutImageUrl || "/images/service-windows.jpg"}
                 alt={settings.businessName}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="h-full w-full"
+                offset={20}
               />
             </div>
-          </div>
-          <div className="lg:col-span-6 space-y-6">
+          </BlueprintReveal>
+          <FadeIn delay={0.08} className="lg:col-span-6 space-y-6">
             <h2 className="text-2xl sm:text-3xl font-semibold text-ink">
               {settings.businessName}
             </h2>
@@ -70,32 +70,34 @@ export default async function AboutPage() {
                 Request a Quote
               </Link>
             </div>
-          </div>
+          </FadeIn>
         </div>
       </section>
+
+      <LeadershipSection leaders={settings.leaders} />
 
       <section className="py-20 bg-tint border-t border-line-soft">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-semibold text-ink mb-12">
             Our Focus
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {settings.whyChooseUs.map((item, idx) => {
               const Icon = ICONS[idx % ICONS.length];
               return (
-                <div
+                <StaggerItem
                   key={item.title}
                   className="rounded-2xl border border-line bg-white p-7"
                 >
-                  <Icon className="h-6 w-6 text-ink mb-4" />
+                  <Icon className="h-6 w-6 text-[#FF6800] mb-4" />
                   <h3 className="text-base font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm text-body leading-relaxed">
                     {item.description}
                   </p>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
     </main>

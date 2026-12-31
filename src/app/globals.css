@@ -1,53 +1,54 @@
 @import "tailwindcss";
 
 /*
- * Deep Forest Emerald & Vibrant Orange architectural palette
- * matching the Sharma Aluminium Udhog brand identity.
+ * Official Sharma Aluminium Udhyog Brand Palette
+ * Orange: #FF6800 | Forest Green: #35483C | Charcoal: #292B28 | Warm Cream: #F3EEE5
  */
 :root {
-  --subtle: #5d6864;
-  --eyebrow: #e06b0b;
+  --subtle: #5c615b;
+  --eyebrow: #e05c00;
 }
 
 @theme inline {
-  /* Deep forest emerald: headers, hero panel, dark banners, sidebar */
-  --color-primary: #11322a;
-  --color-primary-hover: #19473c;
+  /* Forest Green: headers, hero depth, architectural bands, sidebar */
+  --color-primary: #35483c;
+  --color-primary-hover: #29382f;
   --color-primary-foreground: #ffffff;
-  --color-deep: #11322a;
-  --color-deep-raised: #174137;
-  --color-deep-line: #23584b;
+  --color-deep: #35483c;
+  --color-deep-raised: #3f5547;
+  --color-deep-line: #4e6757;
 
-  /* Vibrant orange: primary CTAs, active pills, accents */
-  --color-accent: #f47a16;
-  --color-accent-hover: #e06b0b;
+  /* Brand Orange: primary CTAs, active pills, scroll indicators */
+  --color-accent: #ff6800;
+  --color-accent-hover: #e55d00;
   --color-accent-foreground: #ffffff;
 
-  /* WhatsApp brand green */
+  /* Charcoal & Warm Cream */
+  --color-charcoal: #292b28;
   --color-whatsapp: #25d366;
   --color-whatsapp-hover: #1ebe5b;
 
   /* Text */
-  --color-ink: #11241f;
-  --color-body: #475450;
+  --color-ink: #292b28;
+  --color-body: #4b4f4a;
   --color-subtle: var(--subtle);
   --color-eyebrow: var(--eyebrow);
-  --color-mist: #d8e2df;
+  --color-mist: #e6e0d5;
 
   /* Surfaces and lines */
-  --color-tint: #faf8f5;
-  --color-tint-strong: #f1eee8;
-  --color-line: #e2ded7;
-  --color-line-soft: #ece8e1;
+  --color-tint: #f3eee5;
+  --color-tint-strong: #e8e0d2;
+  --color-line: #d8cfc0;
+  --color-line-soft: #e6dfd3;
 
-  --color-background: #ffffff;
-  --color-foreground: #11241f;
+  --color-background: #faf7f2;
+  --color-foreground: #292b28;
   --color-destructive: #b91c1c;
   --color-destructive-hover: #991b1b;
   --color-destructive-foreground: #ffffff;
 
-  --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -67,18 +68,19 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: var(--font-display);
     text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 2px solid #f47a16;
+    outline: 2px solid #ff6800;
     outline-offset: 2px;
   }
 
   ::selection {
-    background-color: #f47a16;
+    background-color: #ff6800;
     color: #ffffff;
   }
 
@@ -90,14 +92,14 @@
 }
 
 @utility surface-deep {
-  --subtle: #b4c8c2;
-  --eyebrow: #f47a16;
+  --subtle: #d6cfc2;
+  --eyebrow: #ff6800;
   background-color: var(--color-deep);
 }
 
 @utility surface-light {
-  --subtle: #5d6864;
-  --eyebrow: #e06b0b;
+  --subtle: #5c615b;
+  --eyebrow: #e05c00;
   background-color: #ffffff;
 }
 
@@ -105,7 +107,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--eyebrow);
 }
@@ -114,11 +116,19 @@
   background-image: linear-gradient(
     115deg,
     transparent 0 54%,
-    rgb(255 255 255 / 0.04) 54% 66%,
+    rgb(255 255 255 / 0.05) 54% 66%,
     transparent 66% 70%,
-    rgb(255 255 255 / 0.025) 70% 74%,
+    rgb(255 255 255 / 0.03) 70% 74%,
     transparent 74%
   );
+}
+
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
 }
 
 ::-webkit-scrollbar {
@@ -126,12 +136,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #faf8f5;
+  background: #f3eee5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c8c3ba;
+  background: #b9b0a1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #11322a;
+  background: #35483c;
 }

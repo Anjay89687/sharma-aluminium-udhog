@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Anek_Latin, Hanken_Grotesk, Noto_Sans_Devanagari } from "next/font/google";
+import { Space_Grotesk, Inter, Noto_Sans_Devanagari } from "next/font/google";
 import { Toaster } from "sonner";
 import { LanguageProvider } from "@/lib/i18n/context";
 import { LocalChangeSelector } from "@/components/dev/LocalChangeSelector";
 import { getPublicSettings } from "@/lib/queries";
 import "./globals.css";
 
-const body = Hanken_Grotesk({
+const body = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
 });
 
-const heading = Anek_Latin({
+const heading = Space_Grotesk({
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-heading",
   display: "swap",
 });
@@ -67,7 +67,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${body.variable} ${heading.variable} ${devanagari.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${body.variable} ${heading.variable} ${devanagari.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen bg-background text-ink antialiased">
         <LanguageProvider>
           {children}
