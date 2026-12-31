@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Local Live Server Rules
+
+- The project uses **`npm run dev`** on **`http://localhost:3000`** with automatic hot reload (Fast Refresh).
+- **Do NOT** stop, restart, switch ports, or swap to `npm run start` when editing code — saved changes auto-update on the same server.
+- Run `npm run typecheck` and `npm run lint` to verify edits without killing port `3000`.
+- Local MongoDB runs via the automatic Windows service `MongoDB` (`mongodb://127.0.0.1:27017/sharma_aluminium`), and storage uses UploadThing (`UPLOADTHING_TOKEN` in `.env.local`).
+- Keep `src/components/dev/LocalChangeSelector.tsx` strictly localhost-only.
