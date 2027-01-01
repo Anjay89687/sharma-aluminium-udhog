@@ -273,7 +273,7 @@ export const settingsSchema = z.object({
   leaders: z
     .array(
       z.object({
-        name: z.string().trim().min(1, "Every leadership profile needs an English name.").max(120),
+        name: z.string().trim().min(1, "Every team profile needs an English name.").max(120),
         nameNe: z.string().trim().max(160).optional().default(""),
         role: z.string().trim().max(140).optional().default(""),
         roleNe: z.string().trim().max(180).optional().default(""),
@@ -291,6 +291,7 @@ export const settingsSchema = z.object({
         phone: z.string().trim().max(40).optional().default(""),
         whatsapp: z.string().trim().max(40).optional().default(""),
         image: z.string().trim().optional().default(""),
+        businessContact: z.boolean().optional().default(true),
       })
     )
     .optional(),

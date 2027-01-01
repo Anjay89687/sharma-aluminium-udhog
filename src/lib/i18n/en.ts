@@ -31,10 +31,10 @@ export const en: Dictionary = {
     aboutEyebrow: "About Us",
     aboutTitle: "Architectural Aluminium & Glass Craftsmanship",
     aboutLearnMore: "More About Us",
-    leadershipTitle: "Meet Our Leadership",
+    leadershipTitle: "Meet Our Team",
     leadershipIntro:
       "Talk to them directly about your aluminium, glass or UPVC project.",
-    leadershipExpertise: "Professional expertise",
+    leadershipExpertise: "Areas of work",
     leadershipCall: "Call Now",
     servicesEyebrow: "What We Do",
     servicesTitle: "Fabrication & Installation Services",

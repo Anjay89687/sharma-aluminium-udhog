@@ -95,7 +95,7 @@ test("checkRateLimit blocks after max requests", () => {
   assert.equal(checkRateLimit(key, 2, 60_000).allowed, false);
 });
 
-test("settingsSchema keeps every leadership profile field and requires a name", () => {
+test("settingsSchema keeps every team profile field and requires a name", () => {
   const saved = settingsSchema.safeParse({ leaders: DEFAULT_LEADERS });
   assert.equal(saved.success, true);
   assert.deepEqual(saved.data?.leaders, DEFAULT_LEADERS);
@@ -106,9 +106,12 @@ test("settingsSchema keeps every leadership profile field and requires a name", 
 });
 
 test("business contacts come from the co-founders unless other numbers are entered", () => {
-  const phones = DEFAULT_LEADERS.map((leader) => leader.phone);
+  const phones = ["+977-9817606222", "+977-9810038424"];
   assert.deepEqual(getBusinessContacts("", DEFAULT_LEADERS).map((c) => c.phone), phones);
   assert.deepEqual(getBusinessContacts("", []), []);
+  assert.equal(getBusinessContacts("9807867734", DEFAULT_LEADERS)[0].name, "Ojit Sharma");
+  const everyone = DEFAULT_LEADERS.map((leader) => ({ ...leader, businessContact: true }));
+  assert.equal(getBusinessContacts("", everyone).length, 3);
 
   const typed = getBusinessContacts("041-520000 / 9810038424", DEFAULT_LEADERS);
   assert.deepEqual(typed.map((c) => [c.phone, c.name]), [

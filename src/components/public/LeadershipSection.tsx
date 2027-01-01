@@ -19,7 +19,7 @@ const BODY = {
   fontFamily: `${bodyFont.style.fontFamily}, var(--font-devanagari), sans-serif`,
 };
 
-type Side = "left" | "right";
+type Side = "left" | "middle" | "right";
 
 /** A sash that slides aside to reveal the portrait, like a sliding window opening. */
 const sash: Variants = {
@@ -38,10 +38,21 @@ function initials(name: string) {
 }
 
 /**
- * One profile. With a `side`, it fills one half of the shared two-pane window and its
- * rows line up with its neighbour's. Without one, it stands alone in its own frame.
+ * One profile. With a `side`, it fills one pane of the shared window and its rows line up
+ * with its neighbours'. Without one, it stands alone in its own frame. A `trio` shares the
+ * window on wide screens only; on tablets each profile is a photo with its text beside it.
  */
-function Leader({ leader, side, solo }: { leader: LeaderProfile; side?: Side; solo: boolean }) {
+function Leader({
+  leader,
+  side,
+  solo,
+  trio,
+}: {
+  leader: LeaderProfile;
+  side?: Side;
+  solo: boolean;
+  trio: boolean;
+}) {
   const { locale, t } = useLanguage();
   const pick = (en: string, ne: string) => (locale === "ne" && ne ? ne : en);
 
@@ -51,28 +62,39 @@ function Leader({ leader, side, solo }: { leader: LeaderProfile; side?: Side; so
   const tel = leader.phone.replace(/[^\d+]/g, "");
   const whatsapp = sanitizePhoneForWhatsApp(leader.whatsapp);
 
+  const pair = Boolean(side) && !trio;
   const inset = cn(
-    side === "left" && "md:pr-6 lg:pr-12",
-    side === "right" && "md:pl-1 md:pr-5 lg:pr-11",
-    solo && "md:pl-1"
+    pair && side === "left" && "md:pr-6 lg:pr-12",
+    pair && side === "right" && "md:pl-1 md:pr-5 lg:pr-11",
+    (solo || trio) && "md:pl-1",
+    trio && "lg:pr-6 xl:pr-10",
+    trio && side === "left" && "lg:pl-0"
   );
 
   return (
     <article
       className={cn(
-        side && "md:row-span-5 md:row-start-1 md:grid md:grid-rows-subgrid",
-        side === "left" && "md:col-start-1",
-        side === "right" && "md:col-start-2",
-        solo && "md:grid md:grid-cols-2 md:items-center"
+        "group",
+        pair && "md:row-span-5 md:row-start-1 md:grid md:grid-rows-subgrid",
+        pair && side === "left" && "md:col-start-1",
+        pair && side === "right" && "md:col-start-2",
+        (solo || trio) && "md:grid md:grid-cols-2 md:items-center",
+        trio && "lg:row-span-5 lg:row-start-1 lg:grid-cols-1 lg:grid-rows-subgrid lg:items-stretch",
+        trio && side === "left" && "lg:col-start-1",
+        trio && side === "middle" && "lg:col-start-2",
+        trio && side === "right" && "lg:col-start-3"
       )}
     >
       <div
         className={cn(
           "relative rounded-3xl bg-[#292B28] p-2 shadow-[0_28px_48px_-24px_rgb(20_22_20/0.8)]",
-          side && "md:rounded-none md:bg-transparent md:shadow-none",
-          side === "left" && "md:pr-1",
-          side === "right" && "md:pl-1",
-          solo && "md:mr-6 lg:mr-12"
+          pair && "md:rounded-none md:bg-transparent md:shadow-none",
+          pair && side === "left" && "md:pr-1",
+          pair && side === "right" && "md:pl-1",
+          solo && "md:mr-6 lg:mr-12",
+          trio && "md:mr-6 lg:mr-0 lg:rounded-none lg:bg-transparent lg:shadow-none",
+          trio && side !== "left" && "lg:pl-1",
+          trio && side !== "right" && "lg:pr-1"
         )}
       >
         <motion.div
@@ -81,8 +103,10 @@ function Leader({ leader, side, solo }: { leader: LeaderProfile; side?: Side; so
           viewport={{ once: true, amount: 0.35 }}
           className={cn(
             "relative aspect-square overflow-hidden rounded-2xl",
-            side === "left" && "md:rounded-r-[4px]",
-            side === "right" && "md:rounded-l-[4px]"
+            pair && side === "left" && "md:rounded-r-[4px]",
+            pair && side === "right" && "md:rounded-l-[4px]",
+            trio && side !== "left" && "lg:rounded-l-[4px]",
+            trio && side !== "right" && "lg:rounded-r-[4px]"
           )}
         >
           {leader.image ? (
@@ -90,8 +114,12 @@ function Leader({ leader, side, solo }: { leader: LeaderProfile; side?: Side; so
               src={leader.image}
               alt={role ? `${name}, ${role}` : name}
               fill
-              sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1391px) 50vw, 640px"
-              className="object-cover object-top"
+              sizes={
+                trio
+                  ? "(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) 50vw, (max-width: 1391px) 33vw, 440px"
+                  : "(max-width: 767px) calc(100vw - 48px), (max-width: 1391px) 50vw, 640px"
+              }
+              className="object-cover object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
             />
           ) : (
             <span
@@ -111,11 +139,14 @@ function Leader({ leader, side, solo }: { leader: LeaderProfile; side?: Side; so
         </motion.div>
       </div>
 
-      <div className={cn(side && "md:contents")}>
+      <div className={cn(pair && "md:contents", trio && "lg:contents")}>
         <FadeIn className={cn("pt-7 md:row-start-2 lg:pt-9", inset)}>
           <h3
             style={HEADING}
-            className="text-[1.875rem] font-bold leading-[1.1] tracking-[-0.02em] text-white lg:text-4xl [&:lang(ne)]:leading-[1.35]"
+            className={cn(
+              "text-[1.875rem] font-bold leading-[1.1] tracking-[-0.02em] text-white [&:lang(ne)]:leading-[1.35]",
+              trio ? "lg:text-[1.625rem] xl:text-[1.875rem]" : "lg:text-4xl"
+            )}
           >
             {name}
           </h3>
@@ -139,7 +170,12 @@ function Leader({ leader, side, solo }: { leader: LeaderProfile; side?: Side; so
             <h4 style={HEADING} className="text-base font-semibold text-white">
               {t.sections.leadershipExpertise}
             </h4>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6 md:grid-cols-1 lg:grid-cols-2">
+            <ul
+              className={cn(
+                "mt-3 grid grid-cols-2 gap-x-6 md:grid-cols-1",
+                !trio && "lg:grid-cols-2"
+              )}
+            >
               {leader.expertise.map((item, idx) => (
                 <li
                   key={`${item.title}-${idx}`}
@@ -156,6 +192,7 @@ function Leader({ leader, side, solo }: { leader: LeaderProfile; side?: Side; so
           <FadeIn
             className={cn(
               "flex flex-col gap-3 pt-7 sm:flex-row sm:flex-wrap md:row-start-5",
+              trio && "lg:flex-col lg:flex-nowrap",
               inset
             )}
           >
@@ -190,7 +227,7 @@ function Leader({ leader, side, solo }: { leader: LeaderProfile; side?: Side; so
 }
 
 /**
- * Two profiles share one frame, like a two-pane window. Any other number of profiles
+ * Two or three profiles share one frame, like a window with a pane each. Any other number
  * (they are managed in the admin dashboard) falls back to a frame each.
  */
 export function LeadershipSection({ leaders }: { leaders: LeaderProfile[] }) {
@@ -198,7 +235,9 @@ export function LeadershipSection({ leaders }: { leaders: LeaderProfile[] }) {
   if (leaders.length === 0) return null;
 
   const paired = leaders.length === 2;
+  const trio = leaders.length === 3;
   const solo = leaders.length === 1;
+  const sides: Side[] = trio ? ["left", "middle", "right"] : paired ? ["left", "right"] : [];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -225,21 +264,27 @@ export function LeadershipSection({ leaders }: { leaders: LeaderProfile[] }) {
             className={cn(
               "mt-10 grid gap-y-16 lg:mt-14",
               paired && "md:grid-cols-2 md:grid-rows-[repeat(5,auto)] md:gap-y-0",
-              leaders.length > 2 && "md:grid-cols-2 md:gap-x-8 lg:grid-cols-3"
+              trio && "lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] lg:gap-y-0",
+              leaders.length > 3 && "md:grid-cols-2 md:gap-x-8 lg:grid-cols-3"
             )}
           >
-            {paired && (
+            {(paired || trio) && (
               <div
                 aria-hidden="true"
-                className="hidden rounded-3xl bg-[#292B28] shadow-[0_32px_56px_-28px_rgb(20_22_20/0.85)] md:col-span-2 md:col-start-1 md:row-start-1 md:block"
+                className={cn(
+                  "hidden rounded-3xl bg-[#292B28] shadow-[0_32px_56px_-28px_rgb(20_22_20/0.85)]",
+                  paired && "md:col-span-2 md:col-start-1 md:row-start-1 md:block",
+                  trio && "lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:block"
+                )}
               />
             )}
             {leaders.map((leader, idx) => (
               <Leader
                 key={`${leader.name}-${idx}`}
                 leader={leader}
-                side={paired ? (idx === 0 ? "left" : "right") : undefined}
+                side={sides[idx]}
                 solo={solo}
+                trio={trio}
               />
             ))}
           </div>

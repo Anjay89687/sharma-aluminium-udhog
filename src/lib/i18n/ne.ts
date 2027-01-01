@@ -31,10 +31,10 @@ export const ne: Dictionary = {
     aboutEyebrow: "हाम्रो बारेमा",
     aboutTitle: "आर्किटेक्चरल आल्मुनियम र ग्लास कार्य",
     aboutLearnMore: "थप जानकारी",
-    leadershipTitle: "हाम्रो नेतृत्वलाई चिन्नुहोस्",
+    leadershipTitle: "हाम्रो टोलीलाई चिन्नुहोस्",
     leadershipIntro:
       "आफ्नो आल्मुनियम, ग्लास वा UPVC परियोजनाबारे उहाँहरूसँग सिधै कुरा गर्नुहोस्।",
-    leadershipExpertise: "व्यावसायिक विशेषज्ञता",
+    leadershipExpertise: "कार्यक्षेत्र",
     leadershipCall: "फोन गर्नुहोस्",
     servicesEyebrow: "हाम्रा सेवाहरू",
     servicesTitle: "फ्याब्रिकेसन र जडान सेवाहरू",

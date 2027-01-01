@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { LeaderProfile } from "@/lib/leaders";
 
-type TextKey = Exclude<keyof LeaderProfile, "expertise" | "image">;
+type TextKey = Exclude<keyof LeaderProfile, "expertise" | "image" | "businessContact">;
 
 const TEXT_FIELDS: Array<{ key: TextKey; label: string; long?: boolean; placeholder?: string }> = [
   { key: "name", label: "Name (EN)" },
@@ -32,6 +32,7 @@ const EMPTY_LEADER: LeaderProfile = {
   phone: "",
   whatsapp: "",
   image: "",
+  businessContact: false,
 };
 
 export function LeadersEditor({
@@ -58,9 +59,9 @@ export function LeadersEditor({
     <div className="rounded-2xl border border-line bg-white p-6 space-y-5">
       <div className="flex items-center justify-between gap-4 border-b border-line-soft pb-3">
         <div>
-          <h2 className="text-base font-semibold text-ink">Leadership Profiles</h2>
+          <h2 className="text-base font-semibold text-ink">Team Profiles</h2>
           <p className="text-xs text-body">
-            Shown under “Meet Our Leadership” on the homepage and About page. Two profiles appear
+            Shown under “Meet Our Team” on the homepage and About page. Two or three profiles appear
             side by side in one frame. Remove them all to hide the section.
           </p>
         </div>
@@ -137,9 +138,25 @@ export function LeadersEditor({
             })}
           </div>
 
+          <label className="flex items-start gap-2.5 text-sm text-ink cursor-pointer">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4 accent-primary"
+              checked={leader.businessContact !== false}
+              onChange={(e) => {
+                const { checked } = e.target;
+                patch(idx, () => ({ businessContact: checked }));
+              }}
+            />
+            <span>
+              Business contact: also show this number in the header, footer, contact page and
+              quotation PDFs
+            </span>
+          </label>
+
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label>Areas of Expertise</Label>
+              <Label>Areas of Work</Label>
               <Button
                 type="button"
                 size="sm"
@@ -161,7 +178,7 @@ export function LeadersEditor({
                 {(["title", "titleNe"] as const).map((lang) => (
                   <Input
                     key={lang}
-                    aria-label={`Expertise ${itemIdx + 1} (${lang === "title" ? "EN" : "Nepali"})`}
+                    aria-label={`Area of work ${itemIdx + 1} (${lang === "title" ? "EN" : "Nepali"})`}
                     placeholder={lang === "title" ? "Label (EN)" : "Label (Nepali)"}
                     value={item[lang]}
                     onChange={(e) => {

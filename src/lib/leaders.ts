@@ -1,4 +1,4 @@
-/** A person shown under "Meet Our Leadership". Managed in Admin > Website Content. */
+/** A person shown under "Meet Our Team". Managed in Admin > Website Content. */
 export interface LeaderProfile {
   name: string;
   nameNe: string;
@@ -10,6 +10,8 @@ export interface LeaderProfile {
   phone: string;
   whatsapp: string;
   image: string;
+  /** Show this person's number as a business number (header, footer, contact page, PDFs). */
+  businessContact: boolean;
 }
 
 /** Used until profiles are saved from the admin dashboard. */
@@ -33,6 +35,7 @@ export const DEFAULT_LEADERS: LeaderProfile[] = [
     phone: "+977-9817606222",
     whatsapp: "+977-9817606222",
     image: "/images/pappu-narayan-thakur.jpg",
+    businessContact: true,
   },
   {
     name: "Bijay Sharma",
@@ -54,5 +57,28 @@ export const DEFAULT_LEADERS: LeaderProfile[] = [
     phone: "+977-9810038424",
     whatsapp: "+977-9810038424",
     image: "/images/bijay-sharma.jpg",
+    businessContact: true,
+  },
+  {
+    name: "Ojit Sharma",
+    nameNe: "ओजित शर्मा",
+    role: "Co-Ordinator",
+    roleNe: "संयोजक",
+    bio:
+      "As co-ordinator, Ojit Sharma looks after customers from their first inquiry onwards. He answers questions and follows up, arranges site visits and measurements, and keeps quotations and project requirements moving between customers and the fabrication and installation teams.",
+    bioNe:
+      "संयोजकका रूपमा ओजित शर्मा पहिलो सोधपुछदेखि नै ग्राहकको साथमा रहनुहुन्छ। उहाँ ग्राहकका प्रश्नको जवाफ दिनुहुन्छ, साइट भ्रमण र नापजाँचको समय मिलाउनुहुन्छ र कोटेशन तथा परियोजनाका आवश्यकताबारे ग्राहक र निर्माण तथा जडान टोलीबीच समन्वय गर्नुहुन्छ।",
+    expertise: [
+      { title: "Customer inquiries", titleNe: "ग्राहक सोधपुछ" },
+      { title: "Customer communication and follow-ups", titleNe: "ग्राहक सञ्चार र फलोअप" },
+      { title: "Site visits and measurements", titleNe: "साइट भ्रमण र नापजाँच" },
+      { title: "Quotations and project requirements", titleNe: "कोटेशन र परियोजनाका आवश्यकता" },
+      { title: "Fabrication and installation team liaison", titleNe: "निर्माण र जडान टोलीसँग समन्वय" },
+      { title: "Project coordination and customer support", titleNe: "परियोजना समन्वय र ग्राहक सहयोग" },
+    ],
+    phone: "+977-9807867734",
+    whatsapp: "+977-9807867734",
+    image: "/images/ojit-sharma.jpg",
+    businessContact: false,
   },
 ];

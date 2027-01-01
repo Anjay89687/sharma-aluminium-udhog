@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { getBusinessContacts } from "@/lib/contacts";
 import type { LeaderProfile } from "@/lib/leaders";
 
 export default function AdminSettingsPage() {
@@ -63,8 +64,9 @@ export default function AdminSettingsPage() {
     }
   }
 
-  const founderPhones = leaders.map((leader) => leader.phone).filter(Boolean).join(", ");
-  const whatsappFounder = leaders.find((leader) => leader.whatsapp);
+  const teamContacts = getBusinessContacts("", leaders);
+  const teamPhones = teamContacts.map((contact) => contact.phone).join(", ");
+  const whatsappContact = teamContacts.find((contact) => contact.whatsapp);
 
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-4xl">
@@ -91,18 +93,18 @@ export default function AdminSettingsPage() {
           </div>
           <div className="space-y-1.5">
             <Label>Phone Numbers</Label>
-            <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={founderPhones || "+977 ..."} />
+            <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={teamPhones || "+977 ..."} />
             <p className="text-xs text-body">
-              {founderPhones && "Blank: the co-founders’ numbers above are used. "}
+              {teamPhones && "Blank: the numbers above are used, from team profiles marked as business contacts. "}
               To use other numbers, separate them with commas.
             </p>
           </div>
           <div className="space-y-1.5">
             <Label>WhatsApp Number (with country code)</Label>
-            <Input value={form.whatsappNumber} onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })} placeholder={whatsappFounder?.whatsapp || "97798XXXXXXXX"} />
-            {whatsappFounder && (
+            <Input value={form.whatsappNumber} onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })} placeholder={whatsappContact?.whatsapp || "97798XXXXXXXX"} />
+            {whatsappContact && (
               <p className="text-xs text-body">
-                Blank: the site’s WhatsApp buttons go to {whatsappFounder.name}.
+                Blank: the site’s WhatsApp buttons go to {whatsappContact.name}.
               </p>
             )}
           </div>

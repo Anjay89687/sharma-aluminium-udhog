@@ -241,7 +241,9 @@ export async function getPublicSettings(): Promise<PublicSettings> {
     ...settings,
     contacts: getBusinessContacts(settings.phone, settings.leaders),
     whatsappNumber:
-      settings.whatsappNumber || settings.leaders.find((leader) => leader.whatsapp)?.whatsapp || "",
+      settings.whatsappNumber ||
+      getBusinessContacts("", settings.leaders).find((contact) => contact.whatsapp)?.whatsapp ||
+      "",
   };
 }
 

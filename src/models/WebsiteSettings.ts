@@ -141,6 +141,7 @@ const LeaderSchema = new Schema<LeaderProfile>(
     phone: { type: String, default: "", trim: true },
     whatsapp: { type: String, default: "", trim: true },
     image: { type: String, default: "", trim: true },
+    businessContact: { type: Boolean, default: true },
   },
   { _id: false }
 );
