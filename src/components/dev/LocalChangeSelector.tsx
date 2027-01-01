@@ -193,7 +193,7 @@ function formatSingleNote(note: ChangeNote, index?: number): string {
 
 function formatPrompt(notes: ChangeNote[]): string {
   const header = [
-    "Please make the following UI/code changes in the **Sharma Aluminium Udhog** Next.js project (`D:\\Website\\Sharma Aluminium`):",
+    "Please make the following UI/code changes in the **Sharma Aluminium Udhyog** Next.js project (`D:\\Website\\Sharma Aluminium`):",
     "",
   ];
   const body = notes.map((n, i) => formatSingleNote(n, notes.length > 1 ? i : undefined));

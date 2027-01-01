@@ -21,7 +21,7 @@ import {
   TikTokIcon,
 } from "./SocialIcons";
 import { useLanguage } from "@/lib/i18n/context";
-import { buildWhatsAppUrl, cn, safeUrl } from "@/lib/utils";
+import { buildTelUrl, buildWhatsAppUrl, cn, safeUrl } from "@/lib/utils";
 import type { PublicSettings, CategoryDTO, ServiceDTO } from "@/lib/queries";
 
 const FALLBACK_DROPDOWN_CATEGORIES = [
@@ -270,23 +270,27 @@ export function Header({
           </nav>
 
           <div className="hidden lg:flex items-center gap-3.5 shrink-0">
-            {settings.phone && (
-              <a
-                href={`tel:${settings.phone}`}
-                className="hidden xl:flex items-center gap-2.5 pr-3.5 border-r border-line group"
-              >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6800] text-white shadow-sm group-hover:bg-[#E55D00] transition-colors">
+            {settings.contacts.length > 0 && (
+              <div className="hidden xl:flex items-center gap-2.5 pr-3.5 border-r border-line">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6800] text-white shadow-sm">
                   <PhoneCall className="h-4 w-4" />
                 </span>
-                <span className="flex flex-col leading-tight">
-                  <span className="text-[11px] font-medium text-[#5D6864]">
-                    Get In Touch
-                  </span>
-                  <span className="text-[13px] font-bold text-[#292B28] tabular-nums">
-                    {settings.phone}
-                  </span>
+                <span className="flex flex-col leading-tight whitespace-nowrap">
+                  {settings.contacts.length === 1 && (
+                    <span className="text-[11px] font-medium text-[#5D6864]">Get In Touch</span>
+                  )}
+                  {settings.contacts.slice(0, 2).map((contact) => (
+                    <a
+                      key={contact.phone}
+                      href={buildTelUrl(contact.phone)}
+                      title={contact.name || undefined}
+                      className="py-0.5 text-[13px] font-bold text-[#292B28] hover:text-[#E05C00] transition-colors"
+                    >
+                      {contact.phone}
+                    </a>
+                  ))}
                 </span>
-              </a>
+              </div>
             )}
             <Link
               href="/quote"
@@ -358,15 +362,16 @@ export function Header({
                   {t.contact.chatWhatsApp}
                 </a>
               )}
-              {settings.phone && (
+              {settings.contacts.map((contact) => (
                 <a
-                  href={`tel:${settings.phone}`}
+                  key={contact.phone}
+                  href={buildTelUrl(contact.phone)}
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-line text-sm font-medium text-[#35483C]"
                 >
                   <PhoneCall className="h-4 w-4 text-[#FF6800]" />
-                  {settings.phone}
+                  {contact.phone}
                 </a>
-              )}
+              ))}
             </div>
           </nav>
         </div>

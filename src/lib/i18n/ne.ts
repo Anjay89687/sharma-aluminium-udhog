@@ -2,7 +2,7 @@ import type { Dictionary } from "./types";
 
 export const ne: Dictionary = {
   brand: {
-    name: "Sharma Aluminium Udhog",
+    name: "Sharma Aluminium Udhyog",
     tagline: "आल्मुनियम फ्याब्रिकेसन तथा आर्किटेक्चरल ग्लास समाधान",
     location: "जनकपुर, मधेश प्रदेश, नेपाल",
   },
@@ -31,6 +31,11 @@ export const ne: Dictionary = {
     aboutEyebrow: "हाम्रो बारेमा",
     aboutTitle: "आर्किटेक्चरल आल्मुनियम र ग्लास कार्य",
     aboutLearnMore: "थप जानकारी",
+    leadershipTitle: "हाम्रो नेतृत्वलाई चिन्नुहोस्",
+    leadershipIntro:
+      "आफ्नो आल्मुनियम, ग्लास वा UPVC परियोजनाबारे उहाँहरूसँग सिधै कुरा गर्नुहोस्।",
+    leadershipExpertise: "व्यावसायिक विशेषज्ञता",
+    leadershipCall: "फोन गर्नुहोस्",
     servicesEyebrow: "हाम्रा सेवाहरू",
     servicesTitle: "फ्याब्रिकेसन र जडान सेवाहरू",
     servicesSubtitle:
@@ -42,7 +47,7 @@ export const ne: Dictionary = {
       "विभिन्न रङ र साइजमा कस्टम निर्माण हुने प्रणालीहरू। मूल्य कोटेशनमार्फत उपलब्ध गराइन्छ।",
     viewAllProducts: "सबै उत्पादनहरू हेर्नुहोस्",
     whyEyebrow: "हाम्रो दृष्टिकोण",
-    whyTitle: "किन Sharma Aluminium Udhog छान्ने",
+    whyTitle: "किन Sharma Aluminium Udhyog छान्ने",
     projectsEyebrow: "पोर्टफोलियो",
     projectsTitle: "प्रमुख परियोजनाहरू",
     projectsSubtitle:
@@ -166,7 +171,7 @@ export const ne: Dictionary = {
   contact: {
     title: "सम्पर्क गर्नुहोस्",
     subtitle:
-      "उत्पादन सोधपुछ, साइट अवलोकन वा परियोजना छलफलका लागि Sharma Aluminium Udhog सँग सम्पर्क गर्नुहोस्।",
+      "उत्पादन सोधपुछ, साइट अवलोकन वा परियोजना छलफलका लागि Sharma Aluminium Udhyog सँग सम्पर्क गर्नुहोस्।",
     infoTitle: "व्यावसायिक विवरण",
     address: "ठेगाना",
     phone: "फोन",

@@ -1,4 +1,6 @@
 import { connectDB, isDatabaseConfigured } from "./db";
+import { DEFAULT_LOCATION, getBusinessContacts, type BusinessContact } from "./contacts";
+import { DEFAULT_LEADERS, type LeaderProfile } from "./leaders";
 import { Category } from "@/models/Category";
 import { Product } from "@/models/Product";
 import { Service } from "@/models/Service";
@@ -66,6 +68,7 @@ export interface PublicSettings {
   aboutBadgeValue: string;
   aboutBadgeLabel: string;
   aboutHighlights: SimpleLabelDTO[];
+  leaders: LeaderProfile[];
   workingProcess: ProcessStepDTO[];
   ctaTitle: string;
   ctaTitleNe: string;
@@ -84,19 +87,21 @@ export interface PublicSettings {
   seoKeywords: string;
   ogImageUrl: string;
   quotationTerms: string;
+  /** Worked out from `phone` and `leaders`; not stored. */
+  contacts: BusinessContact[];
 }
 
-export const DEFAULT_SETTINGS: PublicSettings = {
-  businessName: "Sharma Aluminium Udhog",
+type StoredSettings = Omit<PublicSettings, "contacts">;
+
+export const DEFAULT_SETTINGS: StoredSettings = {
+  businessName: "Sharma Aluminium Udhyog",
   tagline: "Aluminium Fabrication, Glass Solutions & Architectural Works",
   logoUrl: "",
-  address: "",
+  ...DEFAULT_LOCATION,
   city: "Janakpur, Madhesh Province, Nepal",
   phone: "",
   whatsappNumber: "",
   email: "",
-  googleMapsUrl: "",
-  googleMapsEmbedUrl: "",
   businessHours: "",
   facebookUrl: "",
   instagramUrl: "",
@@ -122,12 +127,12 @@ export const DEFAULT_SETTINGS: PublicSettings = {
     { title: "Custom Fabrication", titleNe: "कस्टम निर्माण" },
     { title: "Professional Installation", titleNe: "दक्ष जडान" },
   ],
-  aboutTitle: "Sharma Aluminium Udhog",
+  aboutTitle: "Sharma Aluminium Udhyog",
   aboutTitleNe: "शर्मा आल्मुनियम उद्योग",
   aboutBody:
     "A trusted name in aluminium fabrication and glass solutions in Janakpur. We provide high-quality aluminium, glass, UPVC and custom fabrication works for residential, commercial and industrial projects.",
   aboutBodyNe:
-    "Sharma Aluminium Udhog ले जनकपुर तथा मधेश प्रदेश, नेपालमा घर, कार्यालय र व्यावसायिक भवनहरूका लागि कस्टम आल्मुनियम फ्याब्रिकेसन, आर्किटेक्चरल ग्लास जडान, UPVC झ्याल-ढोका र इन्टेरियर/एक्सटेरियर समाधानहरू प्रदान गर्दछ।",
+    "Sharma Aluminium Udhyog ले जनकपुर तथा मधेश प्रदेश, नेपालमा घर, कार्यालय र व्यावसायिक भवनहरूका लागि कस्टम आल्मुनियम फ्याब्रिकेसन, आर्किटेक्चरल ग्लास जडान, UPVC झ्याल-ढोका र इन्टेरियर/एक्सटेरियर समाधानहरू प्रदान गर्दछ।",
   aboutImageUrl: "/images/service-windows.jpg",
   aboutBadgeValue: "Janakpur",
   aboutBadgeLabel: "Custom Fabrication",
@@ -136,6 +141,7 @@ export const DEFAULT_SETTINGS: PublicSettings = {
     { title: "Skilled Team", titleNe: "दक्ष टोली" },
     { title: "Customer Support", titleNe: "ग्राहक सहयोग" },
   ],
+  leaders: DEFAULT_LEADERS,
   workingProcess: [
     { title: "1. Inquiry", titleNe: "१. सोधपुछ", subtitle: "Share Your Requirement", subtitleNe: "आवश्यकता पठाउनुहोस्" },
     { title: "2. Discussion", titleNe: "२. छलफल", subtitle: "Project & Design", subtitleNe: "प्रोजेक्ट र डिजाइन" },
@@ -181,7 +187,7 @@ export const DEFAULT_SETTINGS: PublicSettings = {
       descriptionNe: "सोधपुछदेखि नापजाँच, NPR कोटेशन र हस्तान्तरणसम्म स्पष्ट संवाद।",
     },
   ],
-  seoTitle: "Sharma Aluminium Udhog | Aluminium & Glass Fabrication in Janakpur, Nepal",
+  seoTitle: "Sharma Aluminium Udhyog | Aluminium & Glass Fabrication in Janakpur, Nepal",
   seoDescription:
     "Aluminium windows, doors, sliding systems, glass partitions, shower glass, UPVC windows, ACP cladding, railings, and custom fabrication in Janakpur, Madhesh Province, Nepal.",
   seoKeywords:
@@ -195,7 +201,7 @@ export function serializeDoc<T>(doc: T): T {
   return JSON.parse(JSON.stringify(doc)) as T;
 }
 
-export async function getPublicSettings(): Promise<PublicSettings> {
+async function getStoredSettings(): Promise<StoredSettings> {
   if (!isDatabaseConfigured()) return DEFAULT_SETTINGS;
   try {
     await connectDB();
@@ -214,6 +220,7 @@ export async function getPublicSettings(): Promise<PublicSettings> {
         Array.isArray(doc.aboutHighlights) && doc.aboutHighlights.length > 0
           ? serializeDoc(doc.aboutHighlights)
           : DEFAULT_SETTINGS.aboutHighlights,
+      leaders: Array.isArray(doc.leaders) ? serializeDoc(doc.leaders) : DEFAULT_SETTINGS.leaders,
       workingProcess:
         Array.isArray(doc.workingProcess) && doc.workingProcess.length > 0
           ? serializeDoc(doc.workingProcess)
@@ -226,6 +233,16 @@ export async function getPublicSettings(): Promise<PublicSettings> {
   } catch {
     return DEFAULT_SETTINGS;
   }
+}
+
+export async function getPublicSettings(): Promise<PublicSettings> {
+  const settings = await getStoredSettings();
+  return {
+    ...settings,
+    contacts: getBusinessContacts(settings.phone, settings.leaders),
+    whatsappNumber:
+      settings.whatsappNumber || settings.leaders.find((leader) => leader.whatsapp)?.whatsapp || "",
+  };
 }
 
 export interface CategoryDTO {

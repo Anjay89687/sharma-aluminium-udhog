@@ -26,6 +26,10 @@ export function sanitizePhoneForWhatsApp(raw: string): string {
   return raw.replace(/[^\d]/g, "");
 }
 
+export function buildTelUrl(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}
+
 export function buildWhatsAppUrl(
   whatsappNumber: string | undefined | null,
   message: string

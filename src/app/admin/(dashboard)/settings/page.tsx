@@ -7,10 +7,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import type { LeaderProfile } from "@/lib/leaders";
 
 export default function AdminSettingsPage() {
   const [form, setForm] = useState({
-    businessName: "Sharma Aluminium Udhog",
+    businessName: "Sharma Aluminium Udhyog",
     tagline: "",
     logoUrl: "",
     logoPublicId: "",
@@ -29,13 +30,16 @@ export default function AdminSettingsPage() {
     websiteDescription: "",
     footerContent: "",
   });
+  const [leaders, setLeaders] = useState<LeaderProfile[]>([]);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     fetch("/api/settings")
       .then((r) => r.json())
       .then((d) => {
-        if (d.settings) setForm((prev) => ({ ...prev, ...d.settings }));
+        if (!d.settings) return;
+        setForm((prev) => ({ ...prev, ...d.settings }));
+        setLeaders(d.settings.leaders ?? []);
       });
   }, []);
 
@@ -58,6 +62,9 @@ export default function AdminSettingsPage() {
       setSaving(false);
     }
   }
+
+  const founderPhones = leaders.map((leader) => leader.phone).filter(Boolean).join(", ");
+  const whatsappFounder = leaders.find((leader) => leader.whatsapp);
 
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-4xl">
@@ -83,12 +90,21 @@ export default function AdminSettingsPage() {
             <Input value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
           </div>
           <div className="space-y-1.5">
-            <Label>Phone Number</Label>
-            <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+977 ..." />
+            <Label>Phone Numbers</Label>
+            <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={founderPhones || "+977 ..."} />
+            <p className="text-xs text-body">
+              {founderPhones && "Blank: the co-founders’ numbers above are used. "}
+              To use other numbers, separate them with commas.
+            </p>
           </div>
           <div className="space-y-1.5">
             <Label>WhatsApp Number (with country code)</Label>
-            <Input value={form.whatsappNumber} onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })} placeholder="97798XXXXXXXX" />
+            <Input value={form.whatsappNumber} onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })} placeholder={whatsappFounder?.whatsapp || "97798XXXXXXXX"} />
+            {whatsappFounder && (
+              <p className="text-xs text-body">
+                Blank: the site’s WhatsApp buttons go to {whatsappFounder.name}.
+              </p>
+            )}
           </div>
           <div className="space-y-1.5">
             <Label>Email</Label>
@@ -121,7 +137,7 @@ export default function AdminSettingsPage() {
             <Input value={form.googleMapsUrl} onChange={(e) => setForm({ ...form, googleMapsUrl: e.target.value })} />
           </div>
           <div className="space-y-1.5">
-            <Label>Google Maps Embed URL</Label>
+            <Label>Google Maps Embed (link or iframe code)</Label>
             <Input value={form.googleMapsEmbedUrl} onChange={(e) => setForm({ ...form, googleMapsEmbedUrl: e.target.value })} />
           </div>
         </div>

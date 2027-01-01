@@ -1,4 +1,6 @@
 import mongoose, { Schema, type Document, type Model } from "mongoose";
+import { DEFAULT_LOCATION } from "../lib/contacts";
+import { DEFAULT_LEADERS, type LeaderProfile } from "../lib/leaders";
 
 export interface IWhyChooseItem {
   title: string;
@@ -68,6 +70,7 @@ export interface IWebsiteSettings extends Document {
   aboutBadgeValue: string;
   aboutBadgeLabel: string;
   aboutHighlights: ISimpleLabelItem[];
+  leaders: LeaderProfile[];
   workingProcess: IProcessStepItem[];
   ctaTitle: string;
   ctaTitleNe: string;
@@ -126,10 +129,26 @@ const ProcessStepSchema = new Schema<IProcessStepItem>(
   { _id: false }
 );
 
+const LeaderSchema = new Schema<LeaderProfile>(
+  {
+    name: { type: String, required: true, trim: true },
+    nameNe: { type: String, default: "", trim: true },
+    role: { type: String, default: "", trim: true },
+    roleNe: { type: String, default: "", trim: true },
+    bio: { type: String, default: "", trim: true },
+    bioNe: { type: String, default: "", trim: true },
+    expertise: { type: [SimpleLabelSchema], default: [] },
+    phone: { type: String, default: "", trim: true },
+    whatsapp: { type: String, default: "", trim: true },
+    image: { type: String, default: "", trim: true },
+  },
+  { _id: false }
+);
+
 const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
   {
     singletonKey: { type: String, default: "primary", unique: true },
-    businessName: { type: String, default: "Sharma Aluminium Udhog", trim: true },
+    businessName: { type: String, default: "Sharma Aluminium Udhyog", trim: true },
     tagline: {
       type: String,
       default: "Aluminium Fabrication, Glass Solutions & Architectural Works",
@@ -137,13 +156,17 @@ const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
     },
     logoUrl: { type: String, default: "", trim: true },
     logoPublicId: { type: String, default: "", trim: true },
-    address: { type: String, default: "", trim: true },
+    address: { type: String, default: DEFAULT_LOCATION.address, trim: true },
     city: { type: String, default: "Janakpur, Madhesh Province, Nepal", trim: true },
     phone: { type: String, default: "", trim: true },
     whatsappNumber: { type: String, default: "", trim: true },
     email: { type: String, default: "", trim: true },
-    googleMapsUrl: { type: String, default: "", trim: true },
-    googleMapsEmbedUrl: { type: String, default: "", trim: true },
+    googleMapsUrl: { type: String, default: DEFAULT_LOCATION.googleMapsUrl, trim: true },
+    googleMapsEmbedUrl: {
+      type: String,
+      default: DEFAULT_LOCATION.googleMapsEmbedUrl,
+      trim: true,
+    },
     businessHours: { type: String, default: "", trim: true },
     facebookUrl: { type: String, default: "", trim: true },
     instagramUrl: { type: String, default: "", trim: true },
@@ -210,7 +233,7 @@ const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
     },
     aboutTitle: {
       type: String,
-      default: "Sharma Aluminium Udhog",
+      default: "Sharma Aluminium Udhyog",
       trim: true,
     },
     aboutTitleNe: {
@@ -227,7 +250,7 @@ const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
     aboutBodyNe: {
       type: String,
       default:
-        "Sharma Aluminium Udhog ले जनकपुर तथा मधेश प्रदेश, नेपालमा घर, कार्यालय र व्यावसायिक भवनहरूका लागि कस्टम आल्मुनियम फ्याब्रिकेसन, आर्किटेक्चरल ग्लास जडान, UPVC झ्याल-ढोका र इन्टेरियर/एक्सटेरियर समाधानहरू प्रदान गर्दछ।",
+        "Sharma Aluminium Udhyog ले जनकपुर तथा मधेश प्रदेश, नेपालमा घर, कार्यालय र व्यावसायिक भवनहरूका लागि कस्टम आल्मुनियम फ्याब्रिकेसन, आर्किटेक्चरल ग्लास जडान, UPVC झ्याल-ढोका र इन्टेरियर/एक्सटेरियर समाधानहरू प्रदान गर्दछ।",
       trim: true,
     },
     aboutImageUrl: { type: String, default: "/images/service-windows.jpg", trim: true },
@@ -241,6 +264,7 @@ const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
         { title: "Customer Support", titleNe: "ग्राहक सहयोग" },
       ],
     },
+    leaders: { type: [LeaderSchema], default: DEFAULT_LEADERS },
     workingProcess: {
       type: [ProcessStepSchema],
       default: [
@@ -301,7 +325,7 @@ const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
     },
     seoTitle: {
       type: String,
-      default: "Sharma Aluminium Udhog | Aluminium & Glass Fabrication in Janakpur, Nepal",
+      default: "Sharma Aluminium Udhyog | Aluminium & Glass Fabrication in Janakpur, Nepal",
       trim: true,
     },
     seoDescription: {

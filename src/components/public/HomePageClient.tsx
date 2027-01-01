@@ -37,6 +37,7 @@ import {
   TiltCard,
 } from "./MotionPrimitives";
 import { ArchitecturalScrollJourney } from "./ArchitecturalScrollJourney";
+import { LeadershipSection } from "./LeadershipSection";
 import type {
   PublicSettings,
   ServiceDTO,
@@ -493,6 +494,9 @@ export function HomePageClient({
             </div>
           </div>
         </section>
+
+        {/* CO-FOUNDERS */}
+        <LeadershipSection leaders={settings.leaders} />
 
         {/* 5. OUR PRODUCTS (6-COLUMN SHOWCASE with 3D Tilt) */}
         <section className="bg-white py-12 lg:py-14">

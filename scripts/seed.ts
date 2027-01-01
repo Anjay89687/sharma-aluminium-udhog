@@ -141,7 +141,7 @@ async function run() {
 
   await WebsiteSettings.updateOne(
     { singletonKey: "primary" },
-    { $setOnInsert: { singletonKey: "primary", businessName: "Sharma Aluminium Udhog" } },
+    { $setOnInsert: { singletonKey: "primary", businessName: "Sharma Aluminium Udhyog" } },
     { upsert: true }
   );
   console.log("Ensured default WebsiteSettings document.");

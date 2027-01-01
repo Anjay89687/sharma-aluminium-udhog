@@ -47,7 +47,7 @@ export function generateQuotationPdf(data: QuotationPdfData): void {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.text(data.business.businessName || "Sharma Aluminium Udhog", margin, y + 6);
+  doc.text(data.business.businessName || "Sharma Aluminium Udhyog", margin, y + 6);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9.5);
@@ -229,7 +229,7 @@ export function generateQuotationPdf(data: QuotationPdfData): void {
   doc.setTextColor(82, 85, 90);
   doc.text("Customer Signature", margin, sigY + 14);
   doc.text(
-    `Authorized Signatory - ${data.business.businessName || "Sharma Aluminium Udhog"}`,
+    `Authorized Signatory - ${data.business.businessName || "Sharma Aluminium Udhyog"}`,
     pageWidth - margin,
     sigY + 14,
     { align: "right" }

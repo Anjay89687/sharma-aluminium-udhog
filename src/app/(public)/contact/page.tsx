@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink } from "lucide-react";
 import { getPublicSettings } from "@/lib/queries";
-import { buildWhatsAppUrl, safeUrl } from "@/lib/utils";
+import { buildTelUrl, buildWhatsAppUrl, safeUrl, sanitizePhoneForWhatsApp } from "@/lib/utils";
 import { ContactForm } from "@/components/public/ContactForm";
 
 export const dynamic = "force-dynamic";
@@ -9,15 +9,19 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Sharma Aluminium Udhog in Janakpur, Madhesh Province, Nepal for inquiries, site measurement, and custom quotations.",
+    "Contact Sharma Aluminium Udhyog in Janakpur, Madhesh Province, Nepal for inquiries, site measurement, and custom quotations.",
   alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage() {
   const settings = await getPublicSettings();
-  const whatsappUrl = buildWhatsAppUrl(
-    settings.whatsappNumber,
-    `Hello ${settings.businessName}, I would like to discuss an aluminium or glass project.`
+  const whatsappMessage = `Hello ${settings.businessName}, I would like to discuss an aluminium or glass project.`;
+  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, whatsappMessage);
+  // Skip the general WhatsApp button when that number already has its own button below.
+  const whatsappListed = settings.contacts.some(
+    (contact) =>
+      sanitizePhoneForWhatsApp(contact.whatsapp) ===
+      sanitizePhoneForWhatsApp(settings.whatsappNumber)
   );
   const mapsUrl = safeUrl(settings.googleMapsUrl);
   const embedUrl = safeUrl(settings.googleMapsEmbedUrl);
@@ -57,16 +61,48 @@ export default async function ContactPage() {
                   </div>
                 </div>
 
-                {settings.phone && (
+                {settings.contacts.length > 0 && (
                   <div className="flex items-start gap-3">
                     <Phone className="h-5 w-5 text-ink shrink-0 mt-0.5" />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-subtle">
                         Phone
                       </p>
-                      <a href={`tel:${settings.phone}`} className="mt-0.5 block text-ink hover:underline">
-                        {settings.phone}
-                      </a>
+                      <ul className="@container divide-y divide-line-soft">
+                        {settings.contacts.map((contact) => {
+                          const contactWhatsApp = buildWhatsAppUrl(contact.whatsapp, whatsappMessage);
+                          return (
+                            <li
+                              key={contact.phone}
+                              className="flex flex-col items-start gap-2 py-3 first:pt-1 last:pb-0 @xs:flex-row @xs:items-center @xs:justify-between @xs:gap-4"
+                            >
+                              <div className="min-w-0">
+                                {contact.name && (
+                                  <p className="font-medium text-ink">{contact.name}</p>
+                                )}
+                                <a
+                                  href={buildTelUrl(contact.phone)}
+                                  className="inline-block py-0.5 text-ink hover:underline"
+                                >
+                                  {contact.phone}
+                                </a>
+                              </div>
+                              {contactWhatsApp && (
+                                <a
+                                  href={contactWhatsApp}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white hover:bg-primary-hover"
+                                >
+                                  <MessageCircle className="h-4 w-4" />
+                                  WhatsApp
+                                  <span className="sr-only">{contact.name}</span>
+                                </a>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
                     </div>
                   </div>
                 )}
@@ -101,7 +137,7 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex flex-col gap-3 pt-2">
-                {whatsappUrl && (
+                {whatsappUrl && !whatsappListed && (
                   <a
                     href={whatsappUrl}
                     target="_blank"
@@ -127,13 +163,14 @@ export default async function ContactPage() {
             </div>
 
             {embedUrl && (
-              <div className="overflow-hidden rounded-2xl border border-line bg-white h-64">
+              <div className="overflow-hidden rounded-2xl border border-line bg-white h-80">
                 <iframe
                   src={embedUrl}
                   title="Business location map"
                   className="h-full w-full border-0"
+                  allowFullScreen
                   loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
+                  referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
             )}

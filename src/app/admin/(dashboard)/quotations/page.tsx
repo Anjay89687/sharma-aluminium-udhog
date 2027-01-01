@@ -11,6 +11,7 @@ import { Select } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { QUOTATION_STATUSES } from "@/lib/validators";
+import { getBusinessContacts } from "@/lib/contacts";
 import { generateQuotationPdf } from "@/lib/quotation-pdf";
 import { formatDate, formatNPR } from "@/lib/utils";
 
@@ -45,7 +46,7 @@ export default function AdminQuotationsPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [active, setActive] = useState<QuotationRow | null>(null);
-  const [business, setBusiness] = useState({ businessName: "Sharma Aluminium Udhog", address: "", city: "Janakpur, Nepal", phone: "", email: "", whatsappNumber: "" });
+  const [business, setBusiness] = useState({ businessName: "Sharma Aluminium Udhyog", address: "", city: "Janakpur, Nepal", phone: "", email: "", whatsappNumber: "" });
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -60,7 +61,10 @@ export default function AdminQuotationsPage() {
     }
     if (sRes.ok) {
       const sData = await sRes.json();
-      if (sData.settings) setBusiness(sData.settings);
+      if (sData.settings) {
+        const contacts = getBusinessContacts(sData.settings.phone ?? "", sData.settings.leaders ?? []);
+        setBusiness({ ...sData.settings, phone: contacts.map((contact) => contact.phone).join(", ") });
+      }
     }
   }
 

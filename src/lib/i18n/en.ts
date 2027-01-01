@@ -2,7 +2,7 @@ import type { Dictionary } from "./types";
 
 export const en: Dictionary = {
   brand: {
-    name: "Sharma Aluminium Udhog",
+    name: "Sharma Aluminium Udhyog",
     tagline: "Aluminium Fabrication & Architectural Glass Solutions",
     location: "Janakpur, Madhesh Province, Nepal",
   },
@@ -31,6 +31,11 @@ export const en: Dictionary = {
     aboutEyebrow: "About Us",
     aboutTitle: "Architectural Aluminium & Glass Craftsmanship",
     aboutLearnMore: "More About Us",
+    leadershipTitle: "Meet Our Leadership",
+    leadershipIntro:
+      "Talk to them directly about your aluminium, glass or UPVC project.",
+    leadershipExpertise: "Professional expertise",
+    leadershipCall: "Call Now",
     servicesEyebrow: "What We Do",
     servicesTitle: "Fabrication & Installation Services",
     servicesSubtitle:
@@ -42,7 +47,7 @@ export const en: Dictionary = {
       "Custom-fabricated systems available in multiple finishes and dimensions. Pricing is provided on quotation.",
     viewAllProducts: "View All Products",
     whyEyebrow: "Our Approach",
-    whyTitle: "Why Choose Sharma Aluminium Udhog",
+    whyTitle: "Why Choose Sharma Aluminium Udhyog",
     projectsEyebrow: "Portfolio",
     projectsTitle: "Featured Projects",
     projectsSubtitle:
@@ -175,7 +180,7 @@ export const en: Dictionary = {
   contact: {
     title: "Contact Us",
     subtitle:
-      "Get in touch with Sharma Aluminium Udhog for product inquiries, site visits, or project discussions.",
+      "Get in touch with Sharma Aluminium Udhyog for product inquiries, site visits, or project discussions.",
     infoTitle: "Business Details",
     address: "Address",
     phone: "Phone",

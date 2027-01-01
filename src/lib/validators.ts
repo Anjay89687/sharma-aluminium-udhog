@@ -207,11 +207,17 @@ export const settingsSchema = z.object({
   logoPublicId: z.string().trim().optional(),
   address: z.string().trim().max(300).optional(),
   city: z.string().trim().max(120).optional(),
-  phone: z.string().trim().max(40).optional(),
+  phone: z.string().trim().max(200).optional(),
   whatsappNumber: z.string().trim().max(40).optional(),
   email: z.string().trim().email().optional().or(z.literal("")),
   googleMapsUrl: z.string().trim().max(800).optional(),
-  googleMapsEmbedUrl: z.string().trim().max(1000).optional(),
+  // Google only offers the map as a whole <iframe> snippet, so accept that as well as the bare link.
+  googleMapsEmbedUrl: z
+    .string()
+    .trim()
+    .max(2000)
+    .transform((value) => value.match(/<iframe[^>]*\ssrc=["']([^"']+)["']/i)?.[1] ?? value)
+    .optional(),
   businessHours: z.string().trim().max(300).optional(),
   facebookUrl: z.string().trim().max(400).optional(),
   instagramUrl: z.string().trim().max(400).optional(),
@@ -261,6 +267,30 @@ export const settingsSchema = z.object({
       z.object({
         title: z.string().trim().min(1).max(80),
         titleNe: z.string().trim().max(100).optional().default(""),
+      })
+    )
+    .optional(),
+  leaders: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1, "Every leadership profile needs an English name.").max(120),
+        nameNe: z.string().trim().max(160).optional().default(""),
+        role: z.string().trim().max(140).optional().default(""),
+        roleNe: z.string().trim().max(180).optional().default(""),
+        bio: z.string().trim().max(2000).optional().default(""),
+        bioNe: z.string().trim().max(2500).optional().default(""),
+        expertise: z
+          .array(
+            z.object({
+              title: z.string().trim().min(1, "Every area of expertise needs an English label.").max(80),
+              titleNe: z.string().trim().max(100).optional().default(""),
+            })
+          )
+          .optional()
+          .default([]),
+        phone: z.string().trim().max(40).optional().default(""),
+        whatsapp: z.string().trim().max(40).optional().default(""),
+        image: z.string().trim().optional().default(""),
       })
     )
     .optional(),

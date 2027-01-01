@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Browse completed residential, commercial, office, and architectural aluminium and glass projects by Sharma Aluminium Udhog.",
+    "Browse completed residential, commercial, office, and architectural aluminium and glass projects by Sharma Aluminium Udhyog.",
   alternates: { canonical: "/projects" },
 };
 

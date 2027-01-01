@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen surface-deep flex flex-col items-center justify-center px-4 glass-sheen">
       <div className="mb-8">
-        <BrandLogo businessName="Sharma Aluminium Udhog" variant="light" href="/" />
+        <BrandLogo businessName="Sharma Aluminium Udhyog" variant="light" href="/" />
       </div>
 
       <div className="w-full max-w-md rounded-2xl border border-deep-line surface-light p-8 shadow-2xl">

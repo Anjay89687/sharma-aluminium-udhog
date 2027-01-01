@@ -1,13 +1,13 @@
-# Sharma Aluminium Udhog
+# Sharma Aluminium Udhyog
 
-Production-ready full-stack website and business management platform for **Sharma Aluminium Udhog** (Janakpur, Madhesh Province, Nepal).
+Production-ready full-stack website and business management platform for **Sharma Aluminium Udhyog** (Janakpur, Madhesh Province, Nepal).
 
 Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, MongoDB Atlas + Mongoose, UploadThing, Framer Motion, React Hook Form, Zod, and jsPDF.
 
 ## Features
 
 - **Bilingual Public Website (English & Nepali):** Home, About, Products (search/filter/sort/paginate), Product Details, Services, Projects Portfolio, Project Details (fullscreen lightbox), Gallery, Request a Quotation (NPR + reference image upload), Contact Us, Privacy Policy, and Terms.
-- **No Fake Data:** Products use **Request Price** rather than invented prices. Contact details, WhatsApp number, logo, social links, hero/about copy, and testimonials are all managed dynamically in `/admin`.
+- **No Fake Data:** Products use **Request Price** rather than invented prices. Contact details, WhatsApp number, logo, social links, hero/about copy, leadership profiles, and testimonials are all managed dynamically in `/admin`.
 - **Quotation Management:** Unique `SAU-YYMMDD-XXXX` reference generation, status workflow, itemized NPR line items, internal notes, history log, printable view, and downloadable PDF quotation (`jsPDF`).
 - **WhatsApp Integration:** Floating button, header link, product/project inquiries, quotation confirmation follow-up, and contact page button — activated automatically once configured in Admin Settings.
 - **Secure Admin Dashboard (`/admin`):** bcrypt password hashing, HTTP-only signed JWT session cookies, role checks on every protected API, rate limiting, security headers, activity logging, and full CRUD across all modules.

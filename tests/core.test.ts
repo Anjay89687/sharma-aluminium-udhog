@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  buildTelUrl,
   buildWhatsAppUrl,
   formatNPR,
   generateQuotationReference,
@@ -12,7 +13,10 @@ import {
   inquiryCreateSchema,
   loginSchema,
   quotationCreateSchema,
+  settingsSchema,
 } from "../src/lib/validators";
+import { DEFAULT_LOCATION, getBusinessContacts } from "../src/lib/contacts";
+import { DEFAULT_LEADERS } from "../src/lib/leaders";
 import { checkRateLimit } from "../src/lib/rate-limit";
 
 test("slugify creates clean SEO slugs", () => {
@@ -30,7 +34,7 @@ test("buildWhatsAppUrl handles valid and unconfigured numbers", () => {
   assert.equal(buildWhatsAppUrl("", "Hello"), null);
   assert.equal(buildWhatsAppUrl("123", "Hello"), null);
   assert.equal(sanitizePhoneForWhatsApp("+977 980-000-0000"), "9779800000000");
-  const url = buildWhatsAppUrl("+977 980-000-0000", "Hello Sharma Aluminium Udhog");
+  const url = buildWhatsAppUrl("+977 980-000-0000", "Hello Sharma Aluminium Udhyog");
   assert.ok(url?.startsWith("https://wa.me/9779800000000?text="));
 });
 
@@ -89,4 +93,35 @@ test("checkRateLimit blocks after max requests", () => {
   assert.equal(checkRateLimit(key, 2, 60_000).allowed, true);
   assert.equal(checkRateLimit(key, 2, 60_000).allowed, true);
   assert.equal(checkRateLimit(key, 2, 60_000).allowed, false);
+});
+
+test("settingsSchema keeps every leadership profile field and requires a name", () => {
+  const saved = settingsSchema.safeParse({ leaders: DEFAULT_LEADERS });
+  assert.equal(saved.success, true);
+  assert.deepEqual(saved.data?.leaders, DEFAULT_LEADERS);
+  assert.deepEqual(settingsSchema.parse({ leaders: [] }).leaders, []);
+
+  const unnamed = settingsSchema.safeParse({ leaders: [{ ...DEFAULT_LEADERS[0], name: " " }] });
+  assert.equal(unnamed.success, false);
+});
+
+test("business contacts come from the co-founders unless other numbers are entered", () => {
+  const phones = DEFAULT_LEADERS.map((leader) => leader.phone);
+  assert.deepEqual(getBusinessContacts("", DEFAULT_LEADERS).map((c) => c.phone), phones);
+  assert.deepEqual(getBusinessContacts("", []), []);
+
+  const typed = getBusinessContacts("041-520000 / 9810038424", DEFAULT_LEADERS);
+  assert.deepEqual(typed.map((c) => [c.phone, c.name]), [
+    ["041-520000", ""],
+    ["9810038424", "Bijay Sharma"],
+  ]);
+  assert.equal(buildTelUrl("+977-9810038424"), "tel:+9779810038424");
+});
+
+test("settingsSchema takes the map link out of a pasted Google iframe", () => {
+  const link = DEFAULT_LOCATION.googleMapsEmbedUrl;
+  const snippet = `<iframe src="${link}" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>`;
+  assert.equal(settingsSchema.parse({ googleMapsEmbedUrl: snippet }).googleMapsEmbedUrl, link);
+  assert.equal(settingsSchema.parse({ googleMapsEmbedUrl: link }).googleMapsEmbedUrl, link);
+  assert.equal(settingsSchema.parse({ googleMapsEmbedUrl: "" }).googleMapsEmbedUrl, "");
 });

@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { LeadersEditor } from "@/components/admin/LeadersEditor";
+import type { LeaderProfile } from "@/lib/leaders";
 
 interface HeroSlide {
   image: string;
@@ -51,6 +53,7 @@ interface ContentForm {
   aboutBadgeValue: string;
   aboutBadgeLabel: string;
   aboutHighlights: SimpleItem[];
+  leaders: LeaderProfile[];
   workingProcess: ProcessItem[];
   ctaTitle: string;
   ctaTitleNe: string;
@@ -80,6 +83,7 @@ const INITIAL_FORM: ContentForm = {
   aboutBadgeValue: "",
   aboutBadgeLabel: "",
   aboutHighlights: [],
+  leaders: [],
   workingProcess: [],
   ctaTitle: "",
   ctaTitleNe: "",
@@ -109,6 +113,7 @@ export default function AdminContentPage() {
             aboutHighlights: Array.isArray(d.settings.aboutHighlights)
               ? d.settings.aboutHighlights
               : [],
+            leaders: Array.isArray(d.settings.leaders) ? d.settings.leaders : [],
             workingProcess: Array.isArray(d.settings.workingProcess)
               ? d.settings.workingProcess
               : [],
@@ -489,6 +494,12 @@ export default function AdminContentPage() {
           ))}
         </div>
       </div>
+
+      {/* LEADERSHIP PROFILES */}
+      <LeadersEditor
+        leaders={form.leaders}
+        onChange={(update) => setForm((prev) => ({ ...prev, leaders: update(prev.leaders) }))}
+      />
 
       {/* WORKING PROCESS */}
       <div className="rounded-2xl border border-line bg-white p-6 space-y-4">

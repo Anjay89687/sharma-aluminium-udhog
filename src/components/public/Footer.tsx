@@ -17,7 +17,7 @@ import {
   TikTokIcon,
 } from "./SocialIcons";
 import { useLanguage } from "@/lib/i18n/context";
-import { safeUrl } from "@/lib/utils";
+import { buildTelUrl, safeUrl } from "@/lib/utils";
 import type { PublicSettings, ServiceDTO } from "@/lib/queries";
 
 export function Footer({
@@ -100,7 +100,7 @@ export function Footer({
           </div>
 
           {/* Our Services */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <h3 className="text-sm font-semibold text-white mb-4">
               {t.footer.services}
             </h3>
@@ -132,7 +132,7 @@ export function Footer({
           </div>
 
           {/* Contact Us */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h3 className="text-sm font-semibold text-white mb-4">
               {t.footer.contact}
             </h3>
@@ -141,12 +141,21 @@ export function Footer({
                 <MapPin className="h-4 w-4 text-[#FF6800] shrink-0 mt-0.5" />
                 <span>{settings.address || settings.city || t.brand.location}</span>
               </li>
-              {settings.phone && (
-                <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-[#FF6800] shrink-0" />
-                  <a href={`tel:${settings.phone}`} className="hover:text-white tabular-nums">
-                    {settings.phone}
-                  </a>
+              {settings.contacts.length > 0 && (
+                <li className="flex items-start gap-2.5">
+                  <Phone className="h-4 w-4 text-[#FF6800] shrink-0 mt-0.5" />
+                  <span className="flex flex-col gap-1.5">
+                    {settings.contacts.map((contact) => (
+                      <a
+                        key={contact.phone}
+                        href={buildTelUrl(contact.phone)}
+                        title={contact.name || undefined}
+                        className="whitespace-nowrap hover:text-white"
+                      >
+                        {contact.phone}
+                      </a>
+                    ))}
+                  </span>
                 </li>
               )}
               {settings.email && (

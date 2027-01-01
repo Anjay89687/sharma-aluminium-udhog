@@ -35,7 +35,17 @@ export default async function PublicLayout({
       addressRegion: "Madhesh Province",
       addressCountry: "NP",
     },
-    ...(settings.phone ? { telephone: settings.phone } : {}),
+    ...(settings.contacts.length > 0
+      ? {
+          telephone: settings.contacts[0].phone,
+          contactPoint: settings.contacts.map((contact) => ({
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            name: contact.name || undefined,
+            telephone: contact.phone,
+          })),
+        }
+      : {}),
     ...(settings.email ? { email: settings.email } : {}),
     ...(settings.logoUrl ? { image: settings.logoUrl } : {}),
   };

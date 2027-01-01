@@ -156,7 +156,7 @@ export function AdminShell({
               <Menu className="h-4 w-4" />
             </button>
             <span className="text-sm font-medium text-body hidden sm:inline">
-              Sharma Aluminium Udhog · Management Console
+              Sharma Aluminium Udhyog · Management Console
             </span>
           </div>
 

@@ -26,6 +26,10 @@ export interface Dictionary {
     aboutEyebrow: string;
     aboutTitle: string;
     aboutLearnMore: string;
+    leadershipTitle: string;
+    leadershipIntro: string;
+    leadershipExpertise: string;
+    leadershipCall: string;
     servicesEyebrow: string;
     servicesTitle: string;
     servicesSubtitle: string;
