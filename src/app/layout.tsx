@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, Noto_Sans_Devanagari } from "next/font/google";
 import { Toaster } from "sonner";
 import { LanguageProvider } from "@/lib/i18n/context";
@@ -25,6 +25,10 @@ const devanagari = Noto_Sans_Devanagari({
   variable: "--font-devanagari",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#35483C",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSettings();

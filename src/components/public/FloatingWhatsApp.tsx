@@ -18,7 +18,7 @@ export function FloatingWhatsApp({ settings }: { settings: PublicSettings }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-6 right-6 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-primary text-white shadow-lg hover:bg-primary-hover hover:scale-105 transition-all"
+      className="hidden lg:inline-flex fixed bottom-6 right-6 z-40 h-13 w-13 items-center justify-center rounded-full bg-primary text-white shadow-lg hover:bg-primary-hover hover:scale-105 transition-all"
     >
       <MessageCircle className="h-6 w-6" />
     </a>

@@ -77,13 +77,13 @@ export default async function ServicesPage() {
 
   return (
     <main className="bg-background">
-      <section className="surface-deep text-white py-16 relative overflow-hidden">
+      <section className="surface-deep text-white py-10 sm:py-16 relative overflow-hidden">
         <div className="absolute inset-0 glass-sheen pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="eyebrow mb-3">
             Services
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             Fabrication & Installation Services
           </h1>
           <p className="mt-3 text-base text-mist/85 max-w-2xl">
@@ -93,12 +93,12 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-10 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-16">
           {list.map((service, idx) => (
             <div
               key={service.name}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-16 border-b border-line-soft last:border-b-0 last:pb-0"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center pb-10 sm:pb-16 border-b border-line-soft last:border-b-0 last:pb-0"
             >
               <BlueprintReveal
                 direction={idx % 2 === 1 ? "right" : "left"}
@@ -140,7 +140,7 @@ export default async function ServicesPage() {
                 <div className="pt-4">
                   <Link
                     href={`/quote?category=${encodeURIComponent(service.name)}`}
-                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-white hover:bg-primary-hover"
+                    className="inline-flex h-12 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-white hover:bg-primary-hover"
                   >
                     Request a Quotation
                     <ArrowRight className="h-4 w-4" />

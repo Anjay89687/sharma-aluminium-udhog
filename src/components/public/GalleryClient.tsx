@@ -19,11 +19,11 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
   return (
     <div>
       {categories.length > 0 && (
-        <div className="mb-10 flex flex-wrap gap-2">
+        <div className="mb-8 sm:mb-10 pill-row">
           <button
             type="button"
             onClick={() => setSelected("all")}
-            className={`px-4 py-2 text-xs font-medium rounded-full border cursor-pointer ${
+            className={`px-4 py-2 text-sm sm:text-xs font-medium rounded-full border cursor-pointer ${
               selected === "all"
                 ? "bg-primary text-white border-primary"
                 : "bg-white text-body border-line hover:border-primary"
@@ -36,7 +36,7 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
               key={cat}
               type="button"
               onClick={() => setSelected(cat)}
-              className={`px-4 py-2 text-xs font-medium rounded-full border cursor-pointer ${
+              className={`px-4 py-2 text-sm sm:text-xs font-medium rounded-full border cursor-pointer ${
                 selected === cat
                   ? "bg-primary text-white border-primary"
                   : "bg-white text-body border-line hover:border-primary"
@@ -66,13 +66,13 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-deep/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5 text-white">
+                <div className="absolute inset-0 bg-gradient-to-t from-deep/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity flex flex-col justify-end p-5 text-white">
                   <span className="text-[10px] uppercase tracking-widest text-mist">
                     {item.category}
                   </span>
                   <p className="text-sm font-medium mt-0.5">{title}</p>
                 </div>
-                <span className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-charcoal/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-charcoal/60 text-white opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity">
                   <Maximize2 className="h-3.5 w-3.5" />
                 </span>
               </button>

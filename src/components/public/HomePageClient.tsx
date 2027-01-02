@@ -36,7 +36,7 @@ import {
   StaggerItem,
   TiltCard,
 } from "./MotionPrimitives";
-import { ArchitecturalScrollJourney } from "./ArchitecturalScrollJourney";
+import { BuildStage, FacadeBackdrop } from "./FacadeAssembly";
 import { LeadershipSection } from "./LeadershipSection";
 import type {
   PublicSettings,
@@ -254,7 +254,9 @@ export function HomePageClient({
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="bg-[#FAF7F2]">
+      <main className="relative">
+        <FacadeBackdrop />
+        <div className="relative z-10 bg-[#FAF7F2]">
         {/* 1. HERO CAROUSEL with Scroll Parallax */}
         <section
           ref={heroRef}
@@ -278,7 +280,7 @@ export function HomePageClient({
           {/* Forest green diagonal architectural overlay */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#292B28]/96 via-[#35483C]/86 to-[#35483C]/15 lg:hidden"
+            className="absolute inset-0 bg-gradient-to-r from-[#292B28]/96 via-[#35483C]/86 to-[#35483C]/65 sm:to-[#35483C]/15 lg:hidden"
           />
           <div
             aria-hidden="true"
@@ -322,7 +324,7 @@ export function HomePageClient({
 
           <motion.div
             style={{ y: heroTextY }}
-            className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-16 py-14 lg:py-16 will-change-transform"
+            className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-16 pt-10 pb-16 sm:py-14 lg:py-16 will-change-transform"
           >
             <div className="max-w-xl">
               <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#F3EEE5]/90">
@@ -340,17 +342,17 @@ export function HomePageClient({
                 {currentSlide.subtext}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
                 <Link
                   href="/products"
-                  className="inline-flex h-11 items-center gap-2 rounded-md bg-[#FF6800] px-5 text-sm font-semibold text-white hover:bg-[#E55D00] transition-colors shadow"
+                  className="inline-flex h-12 sm:h-11 items-center justify-center gap-2 rounded-md bg-[#FF6800] px-5 text-sm font-semibold text-white hover:bg-[#E55D00] transition-colors shadow"
                 >
                   <span>{t.hero.exploreProducts}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/quote"
-                  className="inline-flex h-11 items-center gap-2 rounded-md border border-[#F3EEE5]/60 bg-[#292B28]/35 backdrop-blur-xs px-5 text-sm font-semibold text-white hover:bg-[#F3EEE5] hover:text-[#292B28] transition-colors"
+                  className="inline-flex h-12 sm:h-11 items-center justify-center gap-2 rounded-md border border-[#F3EEE5]/60 bg-[#292B28]/35 backdrop-blur-xs px-5 text-sm font-semibold text-white hover:bg-[#F3EEE5] hover:text-[#292B28] transition-colors"
                 >
                   <FileText className="h-4 w-4" />
                   <span>{t.hero.requestQuote}</span>
@@ -368,7 +370,7 @@ export function HomePageClient({
                       }`}
                     >
                       <Icon className="h-5 w-5 text-white mb-1.5" />
-                      <span className="text-[11px] font-medium text-[#F3EEE5]">
+                      <span className="text-xs leading-snug font-medium text-[#F3EEE5]">
                         {locale === "ne" && item.titleNe ? item.titleNe : item.title}
                       </span>
                     </div>
@@ -378,19 +380,24 @@ export function HomePageClient({
             </div>
           </motion.div>
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+          <div className="absolute bottom-1 left-1/2 -translate-x-1/2 z-20 flex items-center">
             {slides.map((slide, idx) => (
               <button
                 key={`${slide.headline}-${idx}`}
                 type="button"
                 onClick={() => setActiveSlide(idx)}
                 aria-label={`Slide ${idx + 1}`}
-                className={`h-2.5 w-2.5 rounded-full transition-all cursor-pointer ${
-                  idx === activeSlide
-                    ? "bg-[#FF6800] scale-115"
-                    : "bg-[#F3EEE5]/80 hover:bg-white"
-                }`}
-              />
+                aria-current={idx === activeSlide}
+                className="group inline-flex h-11 w-9 items-center justify-center cursor-pointer"
+              >
+                <span
+                  className={`h-2.5 w-2.5 rounded-full transition-all ${
+                    idx === activeSlide
+                      ? "bg-[#FF6800] scale-115"
+                      : "bg-[#F3EEE5]/80 group-hover:bg-white"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </section>
@@ -402,13 +409,13 @@ export function HomePageClient({
               {stripItems.map((item, idx) => {
                 const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
                 return (
-                  <StaggerItem key={`${item.label}-${idx}`}>
+                  <StaggerItem key={idx}>
                     <Link
                       href={item.href}
-                      className="group flex h-full items-center justify-center lg:justify-start gap-3 px-3 sm:px-4 py-4.5 hover:bg-white/70 transition-colors"
+                      className="group flex h-full items-center justify-start md:justify-center lg:justify-start gap-3 px-2 sm:px-4 py-4.5 hover:bg-white/70 transition-colors"
                     >
                       <Icon className="h-7 w-7 shrink-0 text-[#35483C] group-hover:text-[#FF6800] transition-colors stroke-[1.7]" />
-                      <span className="text-[12.5px] font-bold leading-tight text-[#292B28]">
+                      <span className="text-[13px] font-bold leading-tight text-[#292B28]">
                         {item.label}
                       </span>
                     </Link>
@@ -418,12 +425,12 @@ export function HomePageClient({
             </StaggerGrid>
           </div>
         </section>
+        </div>
 
-        {/* 3. PINNED GSAP SCROLLTRIGGER 6-SCENE ARCHITECTURAL TRANSFORMATION */}
-        <ArchitecturalScrollJourney
-          heroImageUrl={settings.heroImageUrl || "/images/hero-aluminium.jpg"}
-        />
+        {/* 3. THE BUILDING ASSEMBLES BEHIND THE PAGE, one stage per opening */}
+        <BuildStage stage={0} />
 
+        <div className="relative z-10 bg-[#FAF7F2]">
         {/* 4. ABOUT US SECTION with Parallax & Blueprint Wipe */}
         <section className="relative overflow-hidden bg-[#F3EEE5] py-14 lg:py-16 border-b border-line-soft">
           <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
@@ -484,7 +491,7 @@ export function HomePageClient({
 
                   <Link
                     href="/about"
-                    className="inline-flex h-10 items-center gap-2 rounded-md bg-[#FF6800] px-5 text-xs font-semibold text-white hover:bg-[#E55D00] transition-colors shadow-sm shrink-0"
+                    className="inline-flex h-11 lg:h-10 items-center gap-2 rounded-md bg-[#FF6800] px-5 text-[13px] lg:text-xs font-semibold text-white hover:bg-[#E55D00] transition-colors shadow-sm shrink-0"
                   >
                     <span>{t.sections.aboutLearnMore}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -497,7 +504,11 @@ export function HomePageClient({
 
         {/* CO-FOUNDERS */}
         <LeadershipSection leaders={settings.leaders} />
+        </div>
 
+        <BuildStage stage={1} />
+
+        <div className="relative z-10 bg-[#FAF7F2]">
         {/* 5. OUR PRODUCTS (6-COLUMN SHOWCASE with 3D Tilt) */}
         <section className="bg-white py-12 lg:py-14">
           <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
@@ -510,16 +521,16 @@ export function HomePageClient({
               </div>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#FF6800] hover:text-[#35483C] transition-colors shrink-0"
+                className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-bold text-[#D95800] hover:text-[#35483C] transition-colors shrink-0"
               >
                 <span>{t.sections.viewAllProducts}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </FadeIn>
 
-            <StaggerGrid className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" stagger={0.05}>
+            <StaggerGrid className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4" stagger={0.05}>
               {productCards.map((card, idx) => (
-                <StaggerItem key={`${card.name}-${idx}`}>
+                <StaggerItem key={idx}>
                   <TiltCard className="h-full">
                     <Link
                       href={card.href}
@@ -535,7 +546,7 @@ export function HomePageClient({
                         />
                       </div>
                       <div className="flex items-center justify-between gap-2 px-3 py-2.5">
-                        <span className="text-[12.5px] font-bold text-[#292B28] truncate">
+                        <span className="text-[13px] leading-tight font-bold text-[#292B28] lg:truncate">
                           {card.name}
                         </span>
                         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF6800] text-white group-hover:bg-[#35483C] transition-colors">
@@ -549,9 +560,13 @@ export function HomePageClient({
             </StaggerGrid>
           </div>
         </section>
+        </div>
 
+        <BuildStage stage={2} />
+
+        <div className="relative z-10 bg-[#FAF7F2]">
         {/* 6. OUR PROJECTS (5-COLUMN PHOTO ROW with Staggered Wipe) */}
-        <section className="bg-white pb-12 lg:pb-14">
+        <section className="bg-white py-12 lg:py-14">
           <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
             <FadeIn className="flex items-center justify-between gap-4 mb-6">
               <div className="inline-flex items-stretch overflow-hidden rounded-full shadow-xs">
@@ -562,16 +577,19 @@ export function HomePageClient({
               </div>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#FF6800] hover:text-[#35483C] transition-colors shrink-0"
+                className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-bold text-[#D95800] hover:text-[#35483C] transition-colors shrink-0"
               >
                 <span>{t.sections.viewAllProjects}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </FadeIn>
 
-            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4" stagger={0.06}>
+            <StaggerGrid className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4" stagger={0.06}>
               {projectCards.map((project, idx) => (
-                <StaggerItem key={`${project.title}-${idx}`}>
+                <StaggerItem
+                  key={idx}
+                  className={idx === 0 ? "col-span-2 md:col-span-1" : undefined}
+                >
                   <Link
                     href={project.href}
                     className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-line bg-tint shadow-sm"
@@ -583,7 +601,7 @@ export function HomePageClient({
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 20vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-108"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#292B28]/88 via-[#292B28]/40 to-transparent px-3 pb-2.5 pt-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#292B28]/88 via-[#292B28]/40 to-transparent px-3 pb-2.5 pt-8 opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity">
                       <p className="text-xs font-semibold text-white truncate">
                         {project.title}
                       </p>
@@ -625,7 +643,7 @@ export function HomePageClient({
                     const Icon = PROCESS_ICONS[idx % PROCESS_ICONS.length];
                     return (
                       <StaggerItem
-                        key={`${step.title}-${idx}`}
+                        key={idx}
                         className="relative flex flex-col items-center text-center px-2"
                       >
                         <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#35483C] text-white shadow-sm ring-4 ring-[#F3EEE5] transition-transform duration-300 hover:scale-110">
@@ -640,7 +658,7 @@ export function HomePageClient({
                         <p className="mt-2 text-[12.5px] font-bold text-[#292B28]">
                           {locale === "ne" && step.titleNe ? step.titleNe : step.title}
                         </p>
-                        <p className="text-[11px] text-[#5C615B]">
+                        <p className="text-xs text-[#5C615B]">
                           {locale === "ne" && step.subtitleNe
                             ? step.subtitleNe
                             : step.subtitle}
@@ -691,7 +709,11 @@ export function HomePageClient({
             </div>
           </section>
         )}
+        </div>
 
+        <BuildStage stage={3} />
+
+        <div className="relative z-10 bg-[#FAF7F2]">
         {/* 8. NEED A CUSTOM SOLUTION? CTA BANNER */}
         <section className="relative overflow-hidden bg-gradient-to-r from-[#3F5547] via-[#35483C] to-[#292B28] text-white border-t border-white/10">
           <div
@@ -711,10 +733,10 @@ export function HomePageClient({
               <p className="mt-1.5 text-sm text-[#F3EEE5]/85">{ctaSubtitle}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 shrink-0">
               <Link
                 href="/quote"
-                className="inline-flex h-11 items-center gap-2 rounded-md bg-[#FF6800] px-6 text-sm font-semibold text-white hover:bg-[#E55D00] transition-colors shadow"
+                className="inline-flex h-12 sm:h-11 items-center justify-center gap-2 rounded-md bg-[#FF6800] px-6 text-sm font-semibold text-white hover:bg-[#E55D00] transition-colors shadow"
               >
                 <span>{t.sections.ctaButton}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -725,7 +747,7 @@ export function HomePageClient({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-md bg-[#25D366] px-6 text-sm font-semibold text-white hover:bg-[#1EBE5B] transition-colors shadow"
+                  className="inline-flex h-12 sm:h-11 items-center justify-center gap-2 rounded-md bg-[#25D366] px-6 text-sm font-semibold text-white hover:bg-[#1EBE5B] transition-colors shadow"
                 >
                   <MessageCircle className="h-4.5 w-4.5" />
                   <span>{t.sections.ctaWhatsApp}</span>
@@ -733,7 +755,7 @@ export function HomePageClient({
               ) : (
                 <Link
                   href="/contact"
-                  className="inline-flex h-11 items-center gap-2 rounded-md bg-[#25D366] px-6 text-sm font-semibold text-white hover:bg-[#1EBE5B] transition-colors shadow"
+                  className="inline-flex h-12 sm:h-11 items-center justify-center gap-2 rounded-md bg-[#25D366] px-6 text-sm font-semibold text-white hover:bg-[#1EBE5B] transition-colors shadow"
                 >
                   <MessageCircle className="h-4.5 w-4.5" />
                   <span>{t.nav.contact}</span>
@@ -742,6 +764,7 @@ export function HomePageClient({
             </div>
           </FadeIn>
         </section>
+        </div>
       </main>
     </MotionConfig>
   );

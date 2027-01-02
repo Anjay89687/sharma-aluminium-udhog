@@ -72,7 +72,7 @@ export function AdminShell({
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden text-subtle hover:text-white cursor-pointer"
+          className="lg:hidden -mr-2 p-3 text-subtle hover:text-white cursor-pointer"
           aria-label="Close sidebar"
         >
           <X className="h-5 w-5" />
@@ -150,7 +150,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink cursor-pointer"
+              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink cursor-pointer"
               aria-label="Open menu"
             >
               <Menu className="h-4 w-4" />

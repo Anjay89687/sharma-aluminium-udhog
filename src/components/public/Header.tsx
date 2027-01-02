@@ -97,13 +97,13 @@ export function Header({
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-shadow duration-200",
+        "sticky -top-10 lg:top-0 z-40 w-full transition-shadow duration-200",
         scrolled ? "shadow-md" : "shadow-none"
       )}
     >
       {/* Top deep forest green utility bar */}
       <div className="bg-[#35483C] text-white border-b border-white/10">
-        <div className="mx-auto flex h-9 max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-8 text-[11px] sm:text-xs">
+        <div className="mx-auto flex h-10 lg:h-9 max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-8 text-xs">
           <div className="flex items-center gap-4 min-w-0 text-[#E6EEEC]">
             <span className="inline-flex items-center gap-1.5 truncate">
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FF6800]" />
@@ -137,12 +137,12 @@ export function Header({
               </div>
             )}
 
-            <div className="inline-flex items-center gap-2 font-medium">
+            <div className="-mr-2.5 inline-flex items-center font-medium lg:mr-0">
               <button
                 type="button"
                 onClick={() => setLocale("en")}
                 className={cn(
-                  "cursor-pointer transition-colors",
+                  "h-10 lg:h-9 min-w-10 px-2.5 cursor-pointer transition-colors",
                   locale === "en"
                     ? "text-[#FF6800] font-semibold"
                     : "text-white/75 hover:text-white"
@@ -155,7 +155,7 @@ export function Header({
                 type="button"
                 onClick={() => setLocale("ne")}
                 className={cn(
-                  "cursor-pointer transition-colors",
+                  "h-10 lg:h-9 min-w-10 px-2.5 cursor-pointer transition-colors",
                   locale === "ne"
                     ? "text-[#FF6800] font-semibold"
                     : "text-white/75 hover:text-white"
@@ -170,7 +170,7 @@ export function Header({
 
       {/* Main white navbar */}
       <div className="bg-white/98 backdrop-blur-md border-b border-line">
-        <div className="mx-auto flex h-[74px] max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 lg:h-[74px] max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <BrandLogo
             businessName={settings.businessName}
             logoUrl={settings.logoUrl}
@@ -304,7 +304,7 @@ export function Header({
           <div className="flex lg:hidden items-center gap-2">
             <Link
               href="/quote"
-              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md bg-[#FF6800] px-3 text-xs font-semibold text-white"
+              className="hidden sm:inline-flex h-11 items-center gap-1.5 rounded-md bg-[#FF6800] px-3 text-xs font-semibold text-white"
             >
               <FileText className="h-3.5 w-3.5" />
               {t.nav.quote}
@@ -312,7 +312,8 @@ export function Header({
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-[#35483C] cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-[#35483C] cursor-pointer"
+              aria-expanded={open}
               aria-label={open ? t.nav.close : t.nav.menu}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -323,7 +324,7 @@ export function Header({
 
       {/* Mobile drawer */}
       {open && (
-        <div className="lg:hidden border-b border-line bg-white shadow-lg">
+        <div className="lg:hidden max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain border-b border-line bg-white shadow-lg">
           <nav className="mx-auto max-w-7xl px-4 py-4 flex flex-col gap-0.5">
             {links.map((link) => {
               const active =
@@ -334,7 +335,7 @@ export function Header({
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "px-3 py-3 text-sm font-medium border-b border-line-soft",
+                    "px-3 py-3 text-base font-medium border-b border-line-soft",
                     active ? "text-[#FF6800] bg-tint font-semibold" : "text-body"
                   )}
                 >

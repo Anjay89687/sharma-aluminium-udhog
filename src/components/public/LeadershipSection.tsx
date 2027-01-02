@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { motion, MotionConfig, type Variants } from "framer-motion";
-import { MessageCircle, Phone } from "lucide-react";
+import { ChevronDown, MessageCircle, Phone } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import type { LeaderProfile } from "@/lib/leaders";
 import { cn, sanitizePhoneForWhatsApp } from "@/lib/utils";
@@ -54,6 +55,7 @@ function Leader({
   trio: boolean;
 }) {
   const { locale, t } = useLanguage();
+  const [showWork, setShowWork] = useState(false);
   const pick = (en: string, ne: string) => (locale === "ne" && ne ? ne : en);
 
   const name = pick(leader.name, leader.nameNe);
@@ -166,13 +168,26 @@ function Leader({
         )}
 
         {leader.expertise.length > 0 && (
-          <FadeIn className={cn("pt-8 md:row-start-4", inset)}>
+          <FadeIn className={cn("pt-4 md:pt-8 md:row-start-4", inset)}>
             <h4 style={HEADING} className="text-base font-semibold text-white">
-              {t.sections.leadershipExpertise}
+              <span className="hidden md:inline">{t.sections.leadershipExpertise}</span>
+              <button
+                type="button"
+                aria-expanded={showWork}
+                onClick={() => setShowWork((shown) => !shown)}
+                className="flex min-h-12 w-full cursor-pointer items-center justify-between border-y border-[#F3EEE5]/25 md:hidden"
+              >
+                {t.sections.leadershipExpertise}
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn("h-5 w-5 transition-transform", showWork && "rotate-180")}
+                />
+              </button>
             </h4>
             <ul
               className={cn(
-                "mt-3 grid grid-cols-2 gap-x-6 md:grid-cols-1",
+                "mt-3 grid-cols-2 gap-x-6 md:grid md:grid-cols-1",
+                showWork ? "grid" : "hidden",
                 !trio && "lg:grid-cols-2"
               )}
             >
@@ -244,14 +259,14 @@ export function LeadershipSection({ leaders }: { leaders: LeaderProfile[] }) {
       <section
         aria-labelledby="leadership-heading"
         style={BODY}
-        className="overflow-hidden bg-[#35483C] py-16 text-[#F3EEE5] sm:py-20 lg:py-24"
+        className="overflow-hidden bg-[#35483C] py-12 text-[#F3EEE5] sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <FadeIn className="grid gap-4 md:grid-cols-2 md:items-end md:gap-0">
             <h2
               id="leadership-heading"
               style={HEADING}
-              className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl md:pr-6 lg:text-[3.5rem] [&:lang(ne)]:leading-[1.3]"
+              className="text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl md:pr-6 lg:text-[3.5rem] [&:lang(ne)]:leading-[1.3]"
             >
               {t.sections.leadershipTitle}
             </h2>
@@ -262,7 +277,7 @@ export function LeadershipSection({ leaders }: { leaders: LeaderProfile[] }) {
 
           <div
             className={cn(
-              "mt-10 grid gap-y-16 lg:mt-14",
+              "mt-8 grid gap-y-12 md:gap-y-16 lg:mt-14",
               paired && "md:grid-cols-2 md:grid-rows-[repeat(5,auto)] md:gap-y-0",
               trio && "lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] lg:gap-y-0",
               leaders.length > 3 && "md:grid-cols-2 md:gap-x-8 lg:grid-cols-3"

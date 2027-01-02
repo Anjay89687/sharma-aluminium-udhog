@@ -73,7 +73,7 @@ export function ProductDetailClient({
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
-            <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-charcoal/70 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-charcoal/70 text-white opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity">
               <Maximize2 className="h-4 w-4" />
             </span>
           </div>

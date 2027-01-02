@@ -68,7 +68,7 @@ export function ProductsCatalogClient({
   return (
     <div>
       {/* Filter Toolbar */}
-      <div className="mb-10 flex flex-col md:flex-row gap-4 rounded-lg border border-line bg-tint p-4">
+      <div className="mb-6 sm:mb-10 flex flex-col md:flex-row gap-3 md:gap-4 rounded-lg border border-line bg-tint p-4">
         <div className="relative flex-1">
           <Search className="h-4 w-4 text-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
           <Input
@@ -117,14 +117,14 @@ export function ProductsCatalogClient({
 
       {/* Category Pills */}
       {categories.length > 0 && (
-        <div className="mb-8 flex flex-wrap gap-2">
+        <div className="mb-8 pill-row">
           <button
             type="button"
             onClick={() => {
               setCategory("all");
               setPage(1);
             }}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-full border transition-colors cursor-pointer ${
+            className={`px-3.5 py-1.5 text-sm sm:text-xs font-medium rounded-full border transition-colors cursor-pointer ${
               category === "all"
                 ? "bg-primary text-white border-primary"
                 : "bg-white text-body border-line hover:border-primary"
@@ -140,7 +140,7 @@ export function ProductsCatalogClient({
                 setCategory(cat.slug);
                 setPage(1);
               }}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-full border transition-colors cursor-pointer ${
+              className={`px-3.5 py-1.5 text-sm sm:text-xs font-medium rounded-full border transition-colors cursor-pointer ${
                 category === cat.slug
                   ? "bg-primary text-white border-primary"
                   : "bg-white text-body border-line hover:border-primary"
@@ -172,6 +172,7 @@ export function ProductsCatalogClient({
               <Button
                 variant="outline"
                 size="sm"
+                className="h-11 sm:h-8"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
@@ -184,6 +185,7 @@ export function ProductsCatalogClient({
               <Button
                 variant="outline"
                 size="sm"
+                className="h-11 sm:h-8"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               >

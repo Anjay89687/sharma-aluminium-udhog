@@ -67,20 +67,22 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-2xl border border-line bg-white p-6 sm:p-8 space-y-5"
+      className="rounded-2xl border border-line bg-white p-5 sm:p-8 space-y-5"
     >
       <h2 className="text-xl font-semibold text-ink">{t.contact.formTitle}</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="space-y-2">
           <Label htmlFor="c-name">{t.contact.name} *</Label>
-          <Input id="c-name" {...register("name", { required: "Name is required." })} />
+          <Input id="c-name" autoComplete="name" {...register("name", { required: "Name is required." })} />
           {errors.name && <p className="text-xs text-red-700">{errors.name.message}</p>}
         </div>
         <div className="space-y-2">
           <Label htmlFor="c-phone">{t.quote.phone} *</Label>
           <Input
             id="c-phone"
+            type="tel"
+            autoComplete="tel"
             {...register("phone", { required: "Phone number is required.", minLength: 7 })}
           />
           {errors.phone && <p className="text-xs text-red-700">{errors.phone.message}</p>}
@@ -92,7 +94,7 @@ export function ContactForm() {
           <Label htmlFor="c-email">
             {t.quote.email} ({t.common.optional})
           </Label>
-          <Input id="c-email" type="email" {...register("email")} />
+          <Input id="c-email" type="email" autoComplete="email" {...register("email")} />
         </div>
         <div className="space-y-2">
           <Label htmlFor="c-subject">{t.contact.subject} *</Label>
@@ -110,7 +112,7 @@ export function ContactForm() {
         {errors.message && <p className="text-xs text-red-700">{errors.message.message}</p>}
       </div>
 
-      <Button type="submit" size="lg" disabled={isSubmitting}>
+      <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={isSubmitting}>
         {isSubmitting ? t.contact.sending : t.contact.send}
       </Button>
     </form>

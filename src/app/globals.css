@@ -123,6 +123,36 @@
   );
 }
 
+/* Filter buttons: one swipeable row on phones, wrapped rows on larger screens. */
+@utility pill-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  & > * {
+    flex-shrink: 0;
+    min-height: 2.75rem;
+  }
+
+  @media (width >= 40rem) {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+
+    & > * {
+      min-height: 0;
+    }
+  }
+}
+
+/* Don't let the bar cover the form while someone is typing. */
+body:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
+  display: none;
+}
+
 .perspective-stage {
   perspective: 1400px;
 }

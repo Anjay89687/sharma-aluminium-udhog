@@ -198,13 +198,14 @@ export function QuoteForm({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-2xl border border-line bg-white p-6 sm:p-10 space-y-6"
+      className="rounded-2xl border border-line bg-white p-5 sm:p-10 space-y-6"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
           <Label htmlFor="fullName">{t.quote.fullName} *</Label>
           <Input
             id="fullName"
+            autoComplete="name"
             {...register("fullName", { required: "Full name is required." })}
             placeholder="Your full name"
           />
@@ -217,6 +218,8 @@ export function QuoteForm({
           <Label htmlFor="phone">{t.quote.phone} *</Label>
           <Input
             id="phone"
+            type="tel"
+            autoComplete="tel"
             {...register("phone", {
               required: "Phone number is required.",
               minLength: { value: 7, message: "Enter a valid phone number." },
@@ -235,6 +238,7 @@ export function QuoteForm({
           <Input
             id="email"
             type="email"
+            autoComplete="email"
             {...register("email")}
             placeholder="you@example.com"
           />
@@ -286,18 +290,18 @@ export function QuoteForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 items-end">
         <div className="space-y-2">
           <Label htmlFor="width">{t.quote.width}</Label>
-          <Input id="width" type="number" step="0.01" min="0" {...register("width")} placeholder="0.00" />
+          <Input id="width" type="number" inputMode="decimal" step="0.01" min="0" {...register("width")} placeholder="0.00" />
         </div>
         <div className="space-y-2">
           <Label htmlFor="height">{t.quote.height}</Label>
-          <Input id="height" type="number" step="0.01" min="0" {...register("height")} placeholder="0.00" />
+          <Input id="height" type="number" inputMode="decimal" step="0.01" min="0" {...register("height")} placeholder="0.00" />
         </div>
         <div className="space-y-2">
           <Label htmlFor="quantity">{t.quote.quantity} *</Label>
-          <Input id="quantity" type="number" min="1" {...register("quantity", { required: true, min: 1 })} />
+          <Input id="quantity" type="number" inputMode="numeric" min="1" {...register("quantity", { required: true, min: 1 })} />
         </div>
         <div className="space-y-2">
           <Label htmlFor="unit">{t.quote.unit}</Label>
@@ -329,7 +333,7 @@ export function QuoteForm({
               <button
                 type="button"
                 onClick={() => setRefImage(null)}
-                className="absolute top-1.5 right-1.5 rounded-lg bg-charcoal/70 p-1 text-white cursor-pointer"
+                className="absolute top-1.5 right-1.5 rounded-lg bg-charcoal/70 p-2.5 text-white cursor-pointer"
                 aria-label="Remove image"
               >
                 <X className="h-3.5 w-3.5" />

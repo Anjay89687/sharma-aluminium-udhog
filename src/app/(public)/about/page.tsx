@@ -21,7 +21,7 @@ export default async function AboutPage() {
 
   return (
     <main className="bg-background">
-      <section className="surface-deep text-white py-20 relative overflow-hidden">
+      <section className="surface-deep text-white py-12 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 glass-sheen pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="eyebrow mb-3">
@@ -36,7 +36,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-12 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <BlueprintReveal direction="left" className="lg:col-span-6">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-tint">
@@ -76,7 +76,7 @@ export default async function AboutPage() {
 
       <LeadershipSection leaders={settings.leaders} />
 
-      <section className="py-20 bg-tint border-t border-line-soft">
+      <section className="py-12 sm:py-20 bg-tint border-t border-line-soft">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-semibold text-ink mb-12">
             Our Focus

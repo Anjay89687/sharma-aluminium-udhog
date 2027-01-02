@@ -1,6 +1,7 @@
 import { Header } from "@/components/public/Header";
 import { Footer } from "@/components/public/Footer";
 import { FloatingWhatsApp } from "@/components/public/FloatingWhatsApp";
+import { MobileActionBar } from "@/components/public/MobileActionBar";
 import { ScrollProgressBar } from "@/components/public/MotionPrimitives";
 import {
   getActiveCategories,
@@ -61,6 +62,7 @@ export default async function PublicLayout({
       <div className="flex-1">{children}</div>
       <Footer settings={settings} services={services} />
       <FloatingWhatsApp settings={settings} />
+      <MobileActionBar settings={settings} />
     </div>
   );
 }

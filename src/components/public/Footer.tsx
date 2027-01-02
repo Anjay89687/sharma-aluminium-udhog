@@ -45,9 +45,9 @@ export function Footer({
   return (
     <footer className="bg-[#292B28] text-white">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 gap-y-8 lg:gap-6 items-start">
           {/* Brand */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-2 lg:col-span-3 space-y-4">
             <BrandLogo
               businessName={settings.businessName}
               logoUrl={settings.logoUrl}
@@ -66,7 +66,7 @@ export function Footer({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/85 hover:bg-[#FF6800] hover:border-[#FF6800] hover:text-white transition-colors"
+                    className="inline-flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-full border border-white/15 text-white/85 hover:bg-[#FF6800] hover:border-[#FF6800] hover:text-white transition-colors"
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </a>
@@ -77,8 +77,8 @@ export function Footer({
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold text-white mb-4">Quick Links</h3>
-            <ul className="space-y-2 text-[13px] text-[#CBD5D2]">
+            <h3 className="text-sm font-semibold text-white mb-2 lg:mb-4">Quick Links</h3>
+            <ul className="lg:space-y-2 text-sm lg:text-[13px] text-[#CBD5D2]">
               {[
                 { href: "/", label: t.nav.home },
                 { href: "/about", label: t.nav.about },
@@ -89,7 +89,7 @@ export function Footer({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-center gap-1.5 hover:text-[#FF6800] transition-colors"
+                    className="inline-flex min-h-11 lg:min-h-0 items-center gap-1.5 leading-snug hover:text-[#FF6800] transition-colors"
                   >
                     <ChevronRight className="h-3.5 w-3.5 text-[#FF6800]" />
                     {link.label}
@@ -101,10 +101,10 @@ export function Footer({
 
           {/* Our Services */}
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold text-white mb-4">
+            <h3 className="text-sm font-semibold text-white mb-2 lg:mb-4">
               {t.footer.services}
             </h3>
-            <ul className="space-y-2 text-[13px] text-[#CBD5D2]">
+            <ul className="lg:space-y-2 text-sm lg:text-[13px] text-[#CBD5D2]">
               {(services.length > 0
                 ? services.slice(0, 5).map((s) => ({
                     label: locale === "ne" && s.nameNe ? s.nameNe : s.name,
@@ -121,10 +121,10 @@ export function Footer({
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-1.5 hover:text-[#FF6800] transition-colors"
+                    className="inline-flex min-h-11 lg:min-h-0 items-center gap-1.5 leading-snug hover:text-[#FF6800] transition-colors"
                   >
                     <ChevronRight className="h-3.5 w-3.5 text-[#FF6800] shrink-0" />
-                    <span className="truncate">{item.label}</span>
+                    <span>{item.label}</span>
                   </Link>
                 </li>
               ))}
@@ -132,25 +132,25 @@ export function Footer({
           </div>
 
           {/* Contact Us */}
-          <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold text-white mb-4">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
+            <h3 className="text-sm font-semibold text-white mb-2 lg:mb-4">
               {t.footer.contact}
             </h3>
-            <ul className="space-y-2.5 text-[13px] text-[#CBD5D2]">
+            <ul className="space-y-2.5 text-sm lg:text-[13px] text-[#CBD5D2]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-[#FF6800] shrink-0 mt-0.5" />
                 <span>{settings.address || settings.city || t.brand.location}</span>
               </li>
               {settings.contacts.length > 0 && (
                 <li className="flex items-start gap-2.5">
-                  <Phone className="h-4 w-4 text-[#FF6800] shrink-0 mt-0.5" />
-                  <span className="flex flex-col gap-1.5">
+                  <Phone className="h-4 w-4 text-[#FF6800] shrink-0 mt-3.5 lg:mt-0.5" />
+                  <span className="flex flex-col lg:gap-1.5">
                     {settings.contacts.map((contact) => (
                       <a
                         key={contact.phone}
                         href={buildTelUrl(contact.phone)}
                         title={contact.name || undefined}
-                        className="whitespace-nowrap hover:text-white"
+                        className="inline-flex min-h-11 lg:min-h-0 items-center whitespace-nowrap hover:text-white"
                       >
                         {contact.phone}
                       </a>
@@ -176,9 +176,9 @@ export function Footer({
           </div>
 
           {/* Map card */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
             {embedUrl ? (
-              <div className="overflow-hidden rounded-lg border border-white/15 bg-white h-28">
+              <div className="overflow-hidden rounded-lg border border-white/15 bg-white h-44 lg:h-28">
                 <iframe
                   src={embedUrl}
                   title={`${settings.businessName} location map`}
@@ -214,18 +214,18 @@ export function Footer({
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#8E9C98]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-2 text-xs lg:text-[11px] text-[#A9B5B1]">
           <p>
             © {year} {settings.businessName}. {t.footer.rights}
           </p>
           <div className="flex items-center gap-5">
-            <Link href="/privacy" className="hover:text-white transition-colors">
+            <Link href="/privacy" className="inline-flex min-h-11 lg:min-h-0 items-center hover:text-white transition-colors">
               {t.footer.privacy}
             </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
+            <Link href="/terms" className="inline-flex min-h-11 lg:min-h-0 items-center hover:text-white transition-colors">
               {t.footer.terms}
             </Link>
-            <Link href="/admin" className="hover:text-[#FF6800] transition-colors font-medium">
+            <Link href="/admin" className="inline-flex min-h-11 lg:min-h-0 items-center hover:text-[#FF6800] transition-colors font-medium">
               Admin
             </Link>
           </div>

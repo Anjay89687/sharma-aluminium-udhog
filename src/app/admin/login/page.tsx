@@ -90,7 +90,7 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="mt-6 pt-5 border-t border-line-soft text-center">
-          <Link href="/" className="text-xs text-body hover:text-ink">
+          <Link href="/" className="inline-flex min-h-11 items-center text-xs text-body hover:text-ink">
             ← Return to Public Website
           </Link>
         </div>

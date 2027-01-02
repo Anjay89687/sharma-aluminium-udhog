@@ -15,11 +15,11 @@ export function ProjectsPortfolioClient({ projects }: { projects: ProjectDTO[] }
 
   return (
     <div>
-      <div className="mb-10 flex flex-wrap gap-2">
+      <div className="mb-8 sm:mb-10 pill-row">
         <button
           type="button"
           onClick={() => setSelected("all")}
-          className={`px-4 py-2 text-xs font-medium rounded-full border transition-colors cursor-pointer ${
+          className={`px-4 py-2 text-sm sm:text-xs font-medium rounded-full border transition-colors cursor-pointer ${
             selected === "all"
               ? "bg-primary text-white border-primary"
               : "bg-white text-body border-line hover:border-primary"
@@ -32,7 +32,7 @@ export function ProjectsPortfolioClient({ projects }: { projects: ProjectDTO[] }
             key={cat}
             type="button"
             onClick={() => setSelected(cat)}
-            className={`px-4 py-2 text-xs font-medium rounded-full border transition-colors cursor-pointer ${
+            className={`px-4 py-2 text-sm sm:text-xs font-medium rounded-full border transition-colors cursor-pointer ${
               selected === cat
                 ? "bg-primary text-white border-primary"
                 : "bg-white text-body border-line hover:border-primary"

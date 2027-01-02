@@ -28,13 +28,13 @@ export default async function ContactPage() {
 
   return (
     <main className="bg-tint">
-      <section className="surface-deep text-white py-16 relative overflow-hidden">
+      <section className="surface-deep text-white py-10 sm:py-16 relative overflow-hidden">
         <div className="absolute inset-0 glass-sheen pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="eyebrow mb-3">
             Contact
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight">Contact Us</h1>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">Contact Us</h1>
           <p className="mt-3 text-base text-mist/85 max-w-2xl">
             Reach out for product inquiries, project discussions, or scheduling a site
             measurement.
@@ -42,10 +42,10 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl border border-line bg-white p-7 space-y-6">
+            <div className="rounded-2xl border border-line bg-white p-5 sm:p-7 space-y-6">
               <h2 className="text-xl font-semibold text-ink">Business Details</h2>
 
               <div className="space-y-5 text-sm">
@@ -82,7 +82,7 @@ export default async function ContactPage() {
                                 )}
                                 <a
                                   href={buildTelUrl(contact.phone)}
-                                  className="inline-block py-0.5 text-ink hover:underline"
+                                  className="inline-flex min-h-11 items-center text-base text-ink hover:underline sm:min-h-0 sm:text-sm"
                                 >
                                   {contact.phone}
                                 </a>
@@ -92,7 +92,7 @@ export default async function ContactPage() {
                                   href={contactWhatsApp}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white hover:bg-primary-hover"
+                                  className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white hover:bg-primary-hover"
                                 >
                                   <MessageCircle className="h-4 w-4" />
                                   WhatsApp

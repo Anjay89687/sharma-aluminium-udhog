@@ -74,14 +74,26 @@ export function BlueprintReveal({
       : "inset(16% 0% 0% 0%)";
 
   return (
+    // The outer element is never clipped: a fully clipped element is never "in view",
+    // so animating it directly would leave its contents hidden for good.
     <motion.div
-      initial={{ clipPath: hiddenClip, opacity: 0.35 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+      initial="hidden"
+      whileInView="shown"
       viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.8, delay, ease: EASE_ARCH }}
       className={className}
     >
-      {children}
+      <motion.div
+        variants={{
+          hidden: { clipPath: hiddenClip, opacity: 0.35 },
+          shown: {
+            clipPath: "inset(0% 0% 0% 0%)",
+            opacity: 1,
+            transition: { duration: 0.8, delay, ease: EASE_ARCH },
+          },
+        }}
+      >
+        {children}
+      </motion.div>
     </motion.div>
   );
 }
